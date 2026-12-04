@@ -97,7 +97,8 @@ Positioning sentence (after reading EESD, BanditSpec, Dutta et al. 2026 in full)
 | K4 | 7B/8B INT8 reduced sweep + model fit (after HF approval) | ~2–3 h | R4 |
 | K5 | (stretch) 100-prompt main on T4 | ~3 h | R1 |
 
-### RTX 3050 (this laptop, Administrator shell, charger in, Best performance)
+### RTX 3050 (teammate's laptop, Administrator shell, charger in, Best performance)
+> Correction (4 Dec): the machine this plan was written on has no NVIDIA GPU. See `two_day_plan.md` for the corrected device matrix.
 | Order | `scripts\review_runs.ps1 -Stage …` | Time | Answers |
 |---|---|---|---|
 | L1 | `probe`, then commit `analysis_plan.md` | 10 min | R1 pre-registration |
