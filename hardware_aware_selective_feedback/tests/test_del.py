@@ -88,6 +88,30 @@ class DELGenerationTests(unittest.TestCase):
                     native_greedy(self.model, prompt, 20, eos=(stop,)),
                 )
 
+    def test_stop_rule_committing_nothing_ends_generation(self):
+        # Kaggle T4 crash: with task stops, a round can commit zero new tokens
+        # (the stop string was already complete), which made update() raise.
+        from hardware_aware_selective_feedback import del_policy
+        from hardware_aware_selective_feedback.stopping import apply_stop_decision_to_block
+
+        calls = {"n": 0}
+
+        def stop_on_second_round(prior_tokens, newly_committed_block, criteria, tokenizer=None):
+            calls["n"] += 1
+            committed, decision = apply_stop_decision_to_block(
+                prior_tokens=prior_tokens, newly_committed_block=newly_committed_block,
+                criteria=criteria, tokenizer=tokenizer)
+            if calls["n"] == 3:
+                decision.stopped = True
+                return [], decision
+            return committed, decision
+
+        reference = native_greedy(self.model, [1, 3, 5], 20)
+        with patch.object(del_policy, "apply_stop_decision_to_block", side_effect=stop_on_second_round):
+            output = generate_del(self.model, [1, 3, 5], 20, config=DELConfig(max_drafts=3))
+        self.assertTrue(output["tokens"])
+        self.assertEqual(output["tokens"], reference[: len(output["tokens"])])
+
     def test_changing_depth_and_ordinary_rounds_preserve_cache(self):
         prompt = [1, 3, 5]
         reference = native_greedy(self.model, prompt, 25)

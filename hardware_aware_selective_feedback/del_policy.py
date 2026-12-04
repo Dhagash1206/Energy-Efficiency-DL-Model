@@ -228,6 +228,11 @@ def generate_del(
         )
         if stop_decision.stopped:
             stopped = True
+        if not committed:
+            # A task stop string was already complete before this block, so the stop
+            # rule commits nothing new; there is no valid prefix to learn from.
+            del result, states
+            break
         predictions, confidence = shadow_predictions(
             model,
             states,
