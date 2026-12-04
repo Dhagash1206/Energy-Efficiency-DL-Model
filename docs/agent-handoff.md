@@ -1,5 +1,40 @@
 # Coding-agent handoff: publication build
 
+## Current state: review response (Thursday 4 Dec 2026, evening). Read this first.
+
+The sections below this one describe the earlier publication build. The current work is the response to the professor's review. It follows [two_day_plan.md](two_day_plan.md) and the pre-registration [analysis_plan.md](analysis_plan.md). Branch: `review_fixes`. Commits are authored as Jaykvankar only, with no co-author or "Generated with" lines.
+
+### Runs in progress or waiting
+
+| Device | Who | Status | Command | Results land in |
+|---|---|---|---|---|
+| Tesla T4 (Kaggle notebook `jayvankar/notebookddd0afa5b6`) | Kaggle | Version 4 running (started Thu evening) | One `%%bash` cell: clone `review_fixes`, then `CODE_DIR=/kaggle/working/repo bash scripts/kaggle_k2k3.sh` | `/kaggle/working/results_t4_k2k3.zip`; download by hand, then copy into `hardware_aware_selective_feedback/results/review/t4/` |
+| Intel Core Ultra CPU (this laptop) | Jay | Ready; run tonight with the charger in and everything else closed | `powershell -ExecutionPolicy Bypass -File scripts\laptop_overnight.ps1` (Administrator) | `results/review/final_cpu/` |
+| RTX 3050 Laptop | Teammate 1 | Not started | [teammate_runbook.md](teammate_runbook.md), `$T = @{ Tag = "rtx3050"; Label = "RTX 3050 Laptop" }` | `results/review/rtx3050/` (sent back as a zip, plus `decision.bundle`) |
+| RTX 4050 Laptop | Teammate 2 | Not started | [teammate_runbook.md](teammate_runbook.md), `$T = @{ Tag = "rtx4050"; Label = "RTX 4050 Laptop" }` | `results/review/rtx4050/` (sent back as a zip, plus `decision.bundle`) |
+| Intel Arc iGPU | none | Dropped: XPU torch fails to load (WinError 1920) | none | Stated as a limitation |
+
+Every device follows the same protocol: probe → micro (90-s calibration) → decide (decision committed to git **before** the sweep) → sweep → freeze (FP32 margin replay + Phase 0 under the margin rule) → main (held-out) → analyze. The CPU run has no main.
+
+### What has to happen next
+
+1. **Jay:** download the Kaggle zip when Version 4 finishes; start the CPU run tonight; make sure both teammates have Hugging Face access to `facebook/layerskip-llama3.2-1B` and start tonight.
+2. **Teammates:** follow the runbook; in the morning run `-Stage boundary` on battery; send the results zip, `nvidia_smi_q.txt`, `git_log.txt` and `decision.bundle`.
+3. **Friday 08:00, agent:** unpack every device's results; read each `*_status.txt` / log; rerun only failed stages (never overwrite a successful stage; use a new tag).
+4. **Friday 10:00–13:00, agent:** `python -m hardware_aware_selective_feedback.cross_device --device "Tesla T4=…/t4" --device "RTX 3050 Laptop=…/rtx3050" --device "RTX 4050 Laptop=…/rtx4050" --device "Intel Core Ultra CPU=…/final_cpu" --output …`; offline HumanEval scoring (Docker, `quality.py`); figures (`journal_figures`); freeze everything in `results/review/final/`.
+5. **Friday afternoon, team + agent:** fill the results and discussion from the pre-written outcome text in `analysis_plan.md` §7 (H1–H10); number audit (every number traced to a JSON file); rebuttal letter. Saturday is buffer and submission only.
+
+### Facts the next agent must not lose
+
+- **Deviation D1** (`analysis_plan.md` §10): the old greedy-exactness check kept a partial stop string in ordinary decoding but not in speculative decoding. 40 of the 52 T4 "mismatches" came from this; the other 12 were FP16 near-ties, all exact in FP32. Fixed in 59d242d; it must be disclosed in the paper. The earlier `d8_k1` freeze is withdrawn.
+- **T4 development result (old sweep, exploratory):** d4_k3 = 0.731 × ordinary J/token (95 % CI 0.664–0.851), i.e. 27 % less energy; layer-4 exits save 21–27 %, layer-12 exits 7–10 %. Version 4 re-measures this with the fixed check. The old files are kept in `results/review/t4/run1_old_stop_boundary/` on Kaggle.
+- **DEL baseline** is our greedy-only port of Zarch et al. (COLM 2025), not the authors' code. The fidelity check (`scripts/del_fidelity.py`, `results/review/del_fidelity.json`, commit 8381fca) matches the released code: same greedy outputs, acceptance 0.690 vs 0.689, exit layer 3 in 82 % vs 86 % of rounds. In the paper, call it "a DEL-style controller (our implementation)".
+- **Kaggle:** the notebook's main page shows only the last finished version; running versions appear under Your Work › Code › View Active Events. The in-app browser cannot download files; a person must download the zip.
+- **This laptop:** `.venv-cpu` has torch 2.6.0 CPU, transformers 4.50.0, matplotlib; the 1B model and datasets are cached in `layerskip/cache/`; Hugging Face login is done. All 149 tests pass, and the whole Kaggle chain passes a local smoke run on a tiny model.
+- **Progress report** for the team: <https://claude.ai/artifact/UNFsoBnqPHVFS9ET3idoP8>.
+
+## Earlier publication build
+
 Use this with Sol, Gemini, or another coding agent that can inspect this repository.
 The prompts are model-independent; they do not depend on a particular model version.
 The [research and implementation plan](publication-build-plan.md) explains the
