@@ -1,20 +1,21 @@
 # Review-response experiment runner (Windows, from repo root).
 #
-#   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1                 # RTX 3050: everything
+#   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Tag rtx3050 -Label "RTX 3050 Laptop"   # NVIDIA laptop GPU
 #   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Stage main
 #   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Device xpu     # Intel Arc iGPU
 #   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Device cpu     # CPU only
 #
 # Order (analysis_plan.md section 5): probe -> micro -> decide (prediction committed to git)
-# -> sweep -> main -> analyze. The decision is committed BEFORE the sweep runs.
+# -> sweep -> freeze (FP32 margin replay + Phase 0 under the primary rule) -> main -> analyze.
+# The decision is committed BEFORE the sweep runs; main uses the margin-rule freeze.
 #
 # Before starting: plug in the charger, set Windows power mode to "Best performance",
 # close browsers/Discord/OneDrive sync, and leave the laptop untouched on a hard surface.
 # Run from an *Administrator* PowerShell if you want the CPU (EMI) counter.
 
 param(
-    [ValidateSet("all", "probe", "micro", "decide", "sweep", "main", "headroom", "boundary", "dvfs",
-                 "quant", "analyze")]
+    [ValidateSet("all", "probe", "micro", "decide", "sweep", "freeze", "main", "headroom", "boundary",
+                 "dvfs", "quant", "analyze")]
     [string]$Stage = "all",
     # cuda = NVIDIA (NVML energy); xpu = Intel Arc iGPU, cpu = CPU only (EMI package energy).
     [ValidateSet("cuda", "xpu", "cpu")]
@@ -25,11 +26,15 @@ param(
     [int]$Tokens = 256,
     # Every stage of one study must use the same tag so results land in one folder.
     [string]$Tag = "final",
+    # Device name used in reports and in the decision commit, e.g. "RTX 4050 Laptop".
+    [string]$Label = "",
+    # Where the FP32 copy for the exactness replay runs (FP32 1B needs ~5 GB; laptop GPUs use cpu).
+    [string]$Fp32Device = "cpu",
     # DVFS study: graphics clocks (MHz) to lock, or power limits (W) if clock locking is refused.
     [int[]]$Clocks = @(1500, 1100, 800),
     [double[]]$PowerLimits = @(60, 45, 30)
 )
-# "all" = probe, micro, decide, sweep, main, analyze (cpu: no main). headroom, boundary
+# "all" = probe, micro, decide, sweep, freeze, main, analyze (cpu: no main). headroom, boundary
 # (needs battery), dvfs (needs Administrator) and quant run only when asked for by name.
 
 $ErrorActionPreference = "Stop"
@@ -53,6 +58,7 @@ if ($Device -eq "cpu") {
     $SweepConfigs = @("--configs", "d0_k0", "d4_k1", "d4_k2", "d4_k3", "d8_k1", "d8_k2", "d12_k3")
     $DeviceLabel = "Intel Core Ultra CPU"
 }
+if ($Label) { $DeviceLabel = $Label }
 if (($Device -ne "cuda") -and ($Stage -in "dvfs", "quant")) { throw "-Stage $Stage needs an NVIDIA GPU" }
 $Dev = @("--device", $Device, "--precision", $Precision, "--energy-source", $Energy)
 
@@ -124,11 +130,26 @@ if ($Stage -in "all", "sweep") {
     ) + $Dev + $SweepConfigs + $cpuFlag)
 }
 
+# 3a. Freeze the fixed baseline under the primary admission rule (analysis_plan.md
+#     sections 3-4): replay every exactness failure with an FP32 copy, then Phase 0.
+if ($Stage -in "all", "freeze") {
+    if (-not (Test-Path "$out\p4_sweep.json")) { throw "Run -Stage sweep first (no $out\p4_sweep.json)" }
+    Invoke-Py @("-m", "hardware_aware_selective_feedback.exactness_margins",
+        "--sweep", "$out\p4_sweep.json", "--device", $Device, "--fp32-device", $Fp32Device,
+        "--output", "$out\margins.json")
+    $p0 = @("-m", "hardware_aware_selective_feedback.phase0", "--sweep", "$out\p4_sweep.json",
+            "--margins", "$out\margins.json", "--rule", "margin",
+            "--write-frozen", "$out\frozen_primary.json",
+            "--title", "Phase 0: $DeviceLabel sweep", "--output", "$out\phase0.json")
+    if (Test-Path "$out\micro_raw.json") { $p0 += @("--micro", "$out\micro_raw.json") }
+    Invoke-Py $p0
+}
+
 # 4. Held-out benchmark: 30 GSM8K (5-shot) + 30 HumanEval (iGPU: 15 + 15), task stop
 #    strings, token cap, repeated measurement windows, idle calibration,
 #    temperature logging and cooldown (review points 1, 2, 5, 6). Not run on the CPU.
 if (($Stage -in "all", "main") -and ($Device -ne "cpu")) {
-    $frozen = "$out\frozen_fixed_baseline.json"
+    $frozen = if (Test-Path "$out\frozen_primary.json") { "$out\frozen_primary.json" } else { "$out\frozen_fixed_baseline.json" }
     if (-not (Test-Path $frozen)) { throw "Run -Stage sweep first (no $frozen)" }
     Invoke-Py (@(
         "-m", "hardware_aware_selective_feedback.run",
@@ -213,7 +234,7 @@ if ($Stage -eq "headroom") {
         "--split-config", "configs\review_headroom.json",
         "--tokens", "$Tokens", "--repeats", "2",
         "--task-stops", "--task-quality", "--min-measure-seconds", "1.0",
-        "--headroom-arms", "--frozen-baseline", "$out\frozen_fixed_baseline.json",
+        "--headroom-arms", "--frozen-baseline", $(if (Test-Path "$out\frozen_primary.json") { "$out\frozen_primary.json" } else { "$out\frozen_fixed_baseline.json" }),
         "--output", "$out\headroom_run.json"
     ) + $Dev + $cpuFlag)
 }

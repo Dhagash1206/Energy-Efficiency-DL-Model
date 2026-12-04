@@ -1,4 +1,4 @@
-# Setup script for an NVIDIA RTX 3050 development environment on Windows.
+# Setup script for an NVIDIA laptop GPU (RTX 3050, RTX 4050, ...) environment on Windows.
 # Run from the repository root with PowerShell:
 #   powershell -ExecutionPolicy Bypass -File .\scripts\setup_cuda_3050.ps1
 
@@ -19,7 +19,7 @@ if (-not (Test-Path .\.venv)) {
 Write-Host "Activating virtual environment..."
 . .\.venv\Scripts\Activate.ps1
 
-Write-Host "Upgrading pip and installing the RTX 3050 CUDA stack..."
+Write-Host "Upgrading pip and installing the CUDA 12.4 PyTorch stack (works on RTX 30 and 40 series)..."
 pip install --upgrade pip
 pip install --index-url https://download.pytorch.org/whl/cu124 --extra-index-url https://pypi.org/simple torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0
 pip install -r requirements.txt
@@ -29,5 +29,4 @@ Write-Host "Validation: checking CUDA capability..."
 python -m prototype.doctor
 
 Write-Host "" 
-Write-Host "You are ready to run the real backend on the NVIDIA RTX 3050."
-Write-Host "Use: python -m prototype.demo --device cuda"
+Write-Host "Ready. Next: huggingface-cli login, then follow docs\teammate_runbook.md."

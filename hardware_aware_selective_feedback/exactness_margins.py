@@ -61,6 +61,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sweep", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--fp32-device", default=None,
+                        help="Device for the FP32 copy (default: --device). Use cpu on GPUs under 8 GB.")
     parser.add_argument("--threshold", type=float, default=0.5)
     parser.add_argument("--split-config", type=Path, help="Override the sweep's split config path.")
     parser.add_argument("--output", type=Path, required=True)
@@ -86,7 +88,9 @@ def main() -> None:
     tasks = {str(t["id"]): t for t in protocol.load_dataset_splits(cfg)["calibration_prompts"]}
 
     model_lo, tokenizer, revision = run.load_model(args.device, precision)
-    model_32 = model_lo if precision == "fp32" else run.load_model(args.device, "fp32")[0]
+    fp32_device = args.fp32_device or args.device
+    model_32 = (model_lo if precision == "fp32" and fp32_device == args.device
+                else run.load_model(fp32_device, "fp32")[0])
     eos = (tokenizer.eos_token_id,) if tokenizer.eos_token_id is not None else ()
     result["revision"] = revision
 

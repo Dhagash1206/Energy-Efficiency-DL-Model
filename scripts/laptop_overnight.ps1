@@ -1,5 +1,5 @@
 # Overnight chain on the Intel Core Ultra laptop (CPU; Arc iGPU if its environment works).
-# Each device: probe -> micro -> decide (committed to git) -> sweep -> analyze.
+# Each device: probe -> micro -> decide (committed to git) -> sweep -> freeze -> analyze.
 # The iGPU held-out main (30 prompts) runs tomorrow morning: -Device xpu -Stage main.
 #
 # Run from an Administrator PowerShell in the repo root, charger plugged in,
@@ -28,5 +28,5 @@ function Invoke-Device([string]$Device, [string[]]$Stages) {
     }
 }
 
-foreach ($d in $Devices) { Invoke-Device $d @("probe", "micro", "decide", "sweep", "analyze") }
+foreach ($d in $Devices) { Invoke-Device $d @("probe", "micro", "decide", "sweep", "freeze", "analyze") }
 "done" | Tee-Object -Append $log
