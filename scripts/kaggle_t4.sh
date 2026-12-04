@@ -37,8 +37,15 @@ stage() {  # stage NAME command...
 }
 
 # ---- code -------------------------------------------------------------------
+# CODE_DIR: an already prepared checkout (e.g. cloned vinanth_patch5 + applied patch).
+if [ -n "${CODE_DIR:-}" ]; then
+  WORK="$CODE_DIR"
+elif true; then
 rm -rf "$WORK" && mkdir -p "$WORK"
-if [ -f "$HERE/energy_code.zip" ]; then
+fi
+if [ -n "${CODE_DIR:-}" ]; then
+  :
+elif [ -f "$HERE/energy_code.zip" ]; then
   unzip -q "$HERE/energy_code.zip" -d "$WORK"
 else
   cp -r "$HERE"/. "$WORK"/   # Kaggle may have auto-extracted the zip
