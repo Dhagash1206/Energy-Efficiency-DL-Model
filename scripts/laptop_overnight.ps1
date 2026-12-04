@@ -1,4 +1,4 @@
-# Overnight chain on the Intel Core Ultra laptop: Arc iGPU, then CPU.
+# Overnight chain on the Intel Core Ultra laptop (CPU; Arc iGPU if its environment works).
 # Each device: probe -> micro -> decide (committed to git) -> sweep -> analyze.
 # The iGPU held-out main (30 prompts) runs tomorrow morning: -Device xpu -Stage main.
 #
@@ -6,7 +6,13 @@
 # power mode "Best performance", everything else closed:
 #   powershell -ExecutionPolicy Bypass -File scripts\laptop_overnight.ps1
 
-param([string]$Python = ".venv-xpu\Scripts\python.exe", [string]$Tag = "final")
+param(
+    [string]$Python = ".venv-cpu\Scripts\python.exe",
+    [string]$Tag = "final",
+    # The XPU torch build fails to load on this laptop (WinError 1920), so the default is CPU only.
+    # With a working XPU environment: -Devices xpu,cpu -Python .venv-xpu\Scripts\python.exe
+    [string[]]$Devices = @("cpu")
+)
 $ErrorActionPreference = "Continue"
 $log = "hardware_aware_selective_feedback\results\review\laptop_overnight_$(Get-Date -Format yyyyMMdd_HHmm).log"
 New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
@@ -22,6 +28,5 @@ function Invoke-Device([string]$Device, [string[]]$Stages) {
     }
 }
 
-Invoke-Device "xpu" @("probe", "micro", "decide", "sweep", "analyze")
-Invoke-Device "cpu" @("probe", "micro", "decide", "sweep", "analyze")
+foreach ($d in $Devices) { Invoke-Device $d @("probe", "micro", "decide", "sweep", "analyze") }
 "done" | Tee-Object -Append $log
