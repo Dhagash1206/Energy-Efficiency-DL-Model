@@ -63,6 +63,17 @@ if ($Label) { $DeviceLabel = $Label }
 if (($Device -ne "cuda") -and ($Stage -in "dvfs", "quant")) { throw "-Stage $Stage needs an NVIDIA GPU" }
 $Dev = @("--device", $Device, "--precision", $Precision, "--energy-source", $Energy)
 
+# The Intel XPU torch wheels ship their SYCL/Level Zero runtime in <venv>\Library\bin and
+# <venv>\bin. Without these on PATH, Windows resolves umf.dll / ur_loader.dll dependencies
+# elsewhere and "import torch" fails with WinError 1920.
+$pyExe = Get-Command $Python -ErrorAction SilentlyContinue
+if ($pyExe -and $pyExe.Source) {
+    $venvRoot = Split-Path (Split-Path $pyExe.Source)
+    foreach ($dllDir in "$venvRoot\bin", "$venvRoot\Library\bin") {
+        if (Test-Path $dllDir) { $env:PATH = "$dllDir;$env:PATH" }
+    }
+}
+
 function Invoke-Py {
     param([string[]]$PyArgs)
     Write-Host ">> python $($PyArgs -join ' ')" -ForegroundColor Cyan
