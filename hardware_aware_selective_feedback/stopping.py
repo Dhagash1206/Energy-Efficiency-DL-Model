@@ -58,10 +58,9 @@ def detect_repetition(
 def _tokens_covering_text_position(tokens: Sequence[int], position: int, tokenizer: Any) -> int:
     """Smallest n such that decode(tokens[:n]) reaches character `position`.
 
-    Keeps a token that straddles the stop string (e.g. "]" + "
-" when the stop
-    string starts with "
-"), so the visible text before the stop is complete; the
+    Keeps a token that straddles the stop string (e.g. "]" followed by a newline,
+    when the stop string starts with a newline), so the visible text before the
+    stop is complete; the
     text itself is cut at the stop string by `visible_text`. Uses the decoder's own
     tokens, so the boundary is identical for every decoder that produced the same
     token stream (deviation D3 in docs/analysis_plan.md).

@@ -29,16 +29,41 @@ def rows_from_sweep(report: Dict[str, Any]) -> List[Dict[str, Any]]:
     return rows
 
 
-def gsm8k_answers(split_config: Path) -> Dict[str, str]:
+def test_tasks(split_config: Path) -> Dict[str, Dict[str, Any]]:
     from hardware_aware_selective_feedback import protocol
-    from hardware_aware_selective_feedback.quality import extract_answer
 
     cfg = protocol.SplitConfig(**json.loads(split_config.read_text(encoding="utf-8")))
-    tasks = protocol.load_dataset_splits(cfg)["test_prompts"]
-    return {t["id"]: extract_answer(t["answer"]) for t in tasks if t.get("dataset") == "gsm8k"}
+    return {t["id"]: t for t in protocol.load_dataset_splits(cfg)["test_prompts"]}
 
 
-def analyse(report: Dict[str, Any], answers: Dict[str, str] = None) -> Dict[str, Any]:
+def gsm8k_answers(tasks: Dict[str, Dict[str, Any]]) -> Dict[str, str]:
+    from hardware_aware_selective_feedback.quality import extract_answer
+
+    return {i: extract_answer(t["answer"]) for i, t in tasks.items() if t.get("dataset") == "gsm8k"}
+
+
+def humaneval_pass(rows, tasks, image: str, timeout: float = 3.0) -> Dict[str, Dict[str, Any]]:
+    """pass@1 per configuration (greedy, repeat 0) in the same sandbox as quality.py."""
+    import subprocess
+
+    from hardware_aware_selective_feedback.quality import docker_check
+
+    image_id = subprocess.run(["docker", "image", "inspect", image, "--format", "{{.Id}}"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    out: Dict[str, Dict[str, Any]] = {}
+    for r in rows:
+        if r["dataset"] != "humaneval" or "completion" not in r or r.get("repeat", 0) != 0:
+            continue
+        cell = out.setdefault(r["policy"], {"passed": 0, "tasks": 0})
+        cell["tasks"] += 1
+        cell["passed"] += bool(docker_check(tasks[r["prompt_id"]], r["completion"], image_id, timeout)["passed"])
+    for cell in out.values():
+        cell["pass_at_1"] = cell["passed"] / cell["tasks"] if cell["tasks"] else None
+    return out
+
+
+def analyse(report: Dict[str, Any], answers: Dict[str, str] = None,
+            humaneval: Dict[str, Dict[str, Any]] = None) -> Dict[str, Any]:
     rows = rows_from_sweep(report)
     tokens = int(report.get("arguments", {}).get("tokens", 0))
     key = next((k for k in ("dynamic_energy_j", "energy_j", "latency_s")
@@ -74,6 +99,9 @@ def analyse(report: Dict[str, Any], answers: Dict[str, str] = None) -> Dict[str,
                 correct = sum(extract_answer(r["completion"]) == answers.get(r["prompt_id"]) for r in scored)
                 info["gsm8k_accuracy"] = correct / len(scored)
                 info["gsm8k_scored"] = len(scored)
+        if humaneval and name in humaneval:
+            info["humaneval_pass_at_1"] = humaneval[name]["pass_at_1"]
+            info["humaneval_scored"] = humaneval[name]["tasks"]
         out["by_policy"][name] = info
     return out
 
@@ -91,13 +119,15 @@ def markdown(result: Dict[str, Any], title: str) -> str:
         lo, hi = c["ci95"]
         lines.append(f"| {c['candidate']} | {c['dataset']} | {c['view']} | {c['ratio']:.3f} | "
                      f"{lo:.3f}–{hi:.3f} | {c['verdict']} |")
-    lines += ["", "| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | Mean tokens |",
-              "|---|---:|---:|---:|---:|---:|---|"]
+    lines += ["", "| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |",
+              "|---|---:|---:|---:|---:|---:|---:|---|"]
     for name, i in result["by_policy"].items():
         acc = f"{i['gsm8k_accuracy']:.3f} ({i['gsm8k_scored']})" if "gsm8k_accuracy" in i else "n/a"
+        he = (f"{i['humaneval_pass_at_1']:.3f} ({i['humaneval_scored']})"
+              if i.get("humaneval_pass_at_1") is not None else "n/a")
         mt = ", ".join(f"{d} {v:.0f}" for d, v in i["mean_tokens_by_dataset"].items())
         lines.append(f"| {name} | {i['requests']} | {i['capped']} | {i['greedy_mismatches']} | "
-                     f"{i['j_per_token']:.4f} | {acc} | {mt} |")
+                     f"{i['j_per_token']:.4f} | {acc} | {he} | {mt} |")
     return "\n".join(lines) + "\n"
 
 
@@ -106,15 +136,20 @@ def main() -> None:
     parser.add_argument("report", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--title", default="Exploratory held-out comparison")
+    parser.add_argument("--docker-image", default=None,
+                        help="Score HumanEval pass@1 in this local Docker image (e.g. python:3.12-slim).")
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding="utf-8"))
-    answers = None
+    answers = humaneval = None
     split = report.get("arguments", {}).get("split_config")
     try:
-        answers = gsm8k_answers(Path(split)) if split else None
-    except Exception as exc:  # scoring is optional
-        print(f"GSM8K scoring skipped: {exc}")
-    result = analyse(report, answers)
+        tasks = test_tasks(Path(split)) if split else {}
+        answers = gsm8k_answers(tasks)
+        if args.docker_image:
+            humaneval = humaneval_pass(rows_from_sweep(report), tasks, args.docker_image)
+    except Exception as exc:  # scoring is optional; energy results do not depend on it
+        print(f"Quality scoring skipped: {exc}")
+    result = analyse(report, answers, humaneval)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     args.output.with_suffix(".md").write_text(markdown(result, args.title), encoding="utf-8")

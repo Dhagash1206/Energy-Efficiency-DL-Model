@@ -15,7 +15,7 @@
 
 param(
     [ValidateSet("all", "probe", "micro", "decide", "sweep", "freeze", "main", "headroom", "boundary",
-                 "dvfs", "quant", "analyze")]
+                 "dvfs", "quant", "analyze", "fair", "cap")]
     [string]$Stage = "all",
     # cuda = NVIDIA (NVML energy); xpu = Intel Arc iGPU, cpu = CPU only (EMI package energy).
     [ValidateSet("cuda", "xpu", "cpu")]
@@ -34,8 +34,9 @@ param(
     [int[]]$Clocks = @(1500, 1100, 800),
     [double[]]$PowerLimits = @(60, 45, 30)
 )
-# "all" = probe, micro, decide, sweep, freeze, main, analyze (cpu: no main). headroom, boundary
-# (needs battery), dvfs (needs Administrator) and quant run only when asked for by name.
+# "all" = probe, micro, decide, sweep, freeze, main, analyze, fair, cap (cpu: no main, fair, cap).
+# headroom, boundary (needs battery), dvfs (needs Administrator) and quant run only when asked
+# for by name. fair and cap are exploratory checks (analysis_plan.md section 10, E1 and E2).
 
 $ErrorActionPreference = "Stop"
 $out = if ($Device -eq "cuda") { "hardware_aware_selective_feedback\results\review\$Tag" } else { "hardware_aware_selective_feedback\results\review\$Tag`_$Device" }
@@ -83,7 +84,7 @@ if (($Device -ne "cuda") -and ($Stage -in "all", "probe", "micro", "sweep", "mai
         throw "EMI package energy unavailable: run from an Administrator PowerShell."
     }
 }
-if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant")) {
+if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant", "fair", "cap")) {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.measurement", "--device", "cuda", "--energy-source", "nvml")
     & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true') {
@@ -285,4 +286,60 @@ if ($Stage -in "all", "analyze") {
     }
     Invoke-Py @("-m", "hardware_aware_selective_feedback.journal_figures", "$out")
     Write-Host "Done. Read the .md files in $out" -ForegroundColor Green
+}
+
+# 5. Exploratory E1 (analysis_plan.md section 10): the held-out run again, with the
+#    controllers admitted under the same margin rule as the frozen baseline, so a
+#    near-tie mismatch no longer removes a configuration from them (review point 2).
+if (($Stage -in "all", "fair") -and ($Device -ne "cpu")) {
+    if (-not (Test-Path "$out\phase0.json")) { throw "Run -Stage freeze first (no $out\phase0.json)" }
+    $frozen = if (Test-Path "$out\frozen_primary.json") { "$out\frozen_primary.json" } else { "$out\frozen_fixed_baseline.json" }
+    $admitted = (& $Python -m hardware_aware_selective_feedback.admitted admitted "$out\phase0.json").Trim()
+    if ($LASTEXITCODE -ne 0) { throw "could not read the admitted configurations" }
+    Write-Host "Margin-admitted configurations: $admitted" -ForegroundColor Green
+    if (-not (Test-Path "$out\p5_fair.json")) {
+        Invoke-Py (@(
+            "-m", "hardware_aware_selective_feedback.run",
+            "--split-config", $MainSplit,
+            "--tokens", "$Tokens", "--repeats", "$Repeats",
+            "--task-stops", "--task-quality",
+            "--min-measure-seconds", "1.0",
+            "--idle-seconds", "2", "--idle-samples", "5",
+            "--cooldown-seconds", "5",
+            "--observer-pairs", "8",
+            "--include-del", "--controller-study", "--published-baselines",
+            "--frozen-baseline", $frozen, "--admitted-configs", $admitted,
+            "--output", "$out\p5_fair.json"
+        ) + $Dev + $cpuFlag)
+    }
+    Invoke-Py @("-m", "hardware_aware_selective_feedback.review_analysis",
+        "$out\p5_fair.json", "--output", "$out\review_stats_fair.json")
+    Invoke-Py @("-m", "hardware_aware_selective_feedback.controller_study",
+        "--experiment-file", "$out\p5_fair.json", "--output", "$out\p6_fair.json")
+}
+
+# 6. Exploratory E2: ordinary vs the frozen and the decided configuration on the
+#    held-out prompts with a 512-token cap, so few runs hit the cap (review point 5).
+if (($Stage -in "all", "cap") -and ($Device -ne "cpu")) {
+    $frozen = if (Test-Path "$out\frozen_primary.json") { "$out\frozen_primary.json" } else { "$out\frozen_fixed_baseline.json" }
+    if (-not (Test-Path $frozen)) { throw "Run -Stage freeze first (no $frozen)" }
+    $capConfigs = @("d0_k0", (& $Python -m hardware_aware_selective_feedback.admitted frozen $frozen).Trim())
+    if (Test-Path "$out\decision.json") {
+        $decided = (& $Python -m hardware_aware_selective_feedback.admitted decision "$out\decision.json").Trim()
+        if ($capConfigs -notcontains $decided) { $capConfigs += $decided }
+    }
+    $capConfigs = @($capConfigs | Select-Object -Unique)
+    Write-Host "512-token cap configurations: $($capConfigs -join ' ')" -ForegroundColor Green
+    if (-not (Test-Path "$out\cap512_heldout.json")) {
+        Invoke-Py (@(
+            "-m", "hardware_aware_selective_feedback.baseline_selection",
+            "--split-config", $MainSplit, "--split", "test", "--max-prompt-tokens", "2048",
+            "--tokens", "512", "--repeats", "1", "--task-stops", "--min-measure-seconds", "1.0",
+            "--idle-seconds", "2", "--idle-samples", "5",
+            "--output-frozen", "$out\cap512_unused_frozen.json", "--output-report", "$out\cap512_heldout.json",
+            "--configs") + $capConfigs + $Dev + $cpuFlag)
+    }
+    Invoke-Py @("-m", "hardware_aware_selective_feedback.explore_analysis",
+        "$out\cap512_heldout.json", "--output", "$out\cap512_analysis.json",
+        "--title", "$DeviceLabel held-out, 512-token cap (exploratory)")
 }

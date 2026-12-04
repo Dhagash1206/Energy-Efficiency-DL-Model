@@ -1,6 +1,6 @@
 # Laptop-GPU runbook (teammates): RTX 3050 and RTX 4050
 
-Two teammates run the same protocol, one on an **RTX 3050 Laptop GPU** and one on an **RTX 4050 Laptop GPU**. The only difference is one settings line (table below). Total: about 5–8 h unattended tonight, then about 1 h on battery tomorrow morning. You only type the commands in this file.
+Two teammates run the same protocol, one on an **RTX 3050 Laptop GPU** and one on an **RTX 4050 Laptop GPU**. The only difference is one settings line (table below). Total: about 7–10 h unattended tonight, then about 1 h on battery tomorrow morning. Start as early in the evening as you can. You only type the commands in this file.
 
 | Your laptop | Your settings line (step 3) | Results folder |
 |---|---|---|
@@ -20,6 +20,14 @@ git clone -b review_fixes https://github.com/Dhagash1206/Energy-Efficiency-DL-Mo
 cd Energy-Efficiency-DL-Model
 git log --oneline -3
 ```
+**Already cloned earlier?** Get the latest code instead (it fixes how HumanEval answers are scored and adds two checks):
+```powershell
+cd <path>\Energy-Efficiency-DL-Model
+git pull --no-edit
+git log --oneline | Select-String "fair-controller"
+```
+The last command must print a line containing `Laptop runs: fair-controller and 512-token-cap stages`. If it prints nothing, the pull did not work: ask before running anything. **If your run has already started with the old code, do not stop it:** let it finish, then do the pull above and run only `.\scripts\review_runs.ps1 -Stage fair @T` and `.\scripts\review_runs.ps1 -Stage cap @T` (step 3 first, in an Administrator window).
+
 The run commits its pre-registered decision to your **local** copy (nothing is pushed), so git needs a name in this folder:
 ```powershell
 git config user.name "Your Name"; git config user.email "you@example.com"
@@ -67,7 +75,11 @@ It must say NVML energy is available. "CPU package counter (EMI) available" is w
 3. sweep: 13 configurations × 16 prompts × 3 repeats;
 4. **freeze**: replays every exactness failure with an FP32 copy on the CPU, then freezes the fixed baseline under the pre-registered margin rule;
 5. held-out main: 60 prompts × 2 repeats, with DEL and the published controllers;
-6. analyses.
+6. analyses;
+7. **fair**: the held-out run again, with the adaptive controllers allowed to use every configuration the freeze admitted (review point 2);
+8. **cap**: ordinary vs the chosen configurations on the held-out prompts with a 512-token limit (review point 5).
+
+If the window closes or something fails during steps 7–8, the earlier results are already saved: just run the missing step again, e.g. `.\scripts\review_runs.ps1 -Stage cap @T`.
 
 **Then, still tonight (about 1 h):**
 ```powershell
