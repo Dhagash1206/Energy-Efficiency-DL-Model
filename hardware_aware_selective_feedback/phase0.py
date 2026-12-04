@@ -183,6 +183,7 @@ def analyse(
             "top": top,
             "top_share": top_share,
             "freeze": top_share >= freeze_share,
+            "frozen": top if top_share >= freeze_share else selection[rule],
             "decision": top if top_share >= freeze_share
             else f"{selection[rule]} (unstable: top share {top_share:.2f} < {freeze_share:.2f}; tie reported)",
         }
@@ -300,6 +301,10 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--title", default="Phase 0: development sweep re-read")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--rule", choices=("strict", "margin", "unfiltered"), default="margin",
+                        help="Primary admission rule (analysis_plan.md section 3) for --write-frozen.")
+    parser.add_argument("--write-frozen", type=Path,
+                        help="Write the baseline frozen under --rule in run.py's --frozen-baseline format.")
     args = parser.parse_args()
 
     sweep = json.loads(args.sweep.read_text(encoding="utf-8"))
@@ -315,6 +320,27 @@ def main() -> None:
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     args.output.with_suffix(".md").write_text(markdown(result, args.title), encoding="utf-8")
     print(markdown(result, args.title))
+    if args.write_frozen:
+        write_frozen(result, args.rule, args.write_frozen)
+
+
+def write_frozen(result: Dict[str, Any], rule: str, path: Path) -> Dict[str, Any]:
+    stability = result["selection_stability"][rule]
+    name = stability["frozen"]
+    depth, length = (int(x) for x in name.lstrip("d").split("_k"))
+    value = next((c["j_per_token"] for c in result["configs"] if c["config"] == name), None)
+    manifest = {
+        "chosen_fixed_action": {"depth": depth, "draft_length": length, "name": f"fixed_d{depth}_k{length}",
+                                "metric_value": value},
+        "selection_objective": "energy_j_per_token",
+        "admission_rule": rule,
+        "bootstrap_top_share": stability["top_share"],
+        "stable": stability["freeze"],
+        "source": "phase0.py (analysis_plan.md sections 3-4)",
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
 
 
 if __name__ == "__main__":

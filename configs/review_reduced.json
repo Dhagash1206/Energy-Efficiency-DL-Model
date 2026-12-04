@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "gsm8k_calibration": 6,
+  "gsm8k_test": 15,
+  "humaneval_calibration": 6,
+  "humaneval_test": 15,
+  "calibration_ids": null,
+  "test_ids": null,
+  "exclude_exposed_from_test": true,
+  "fewshot_k": 5,
+  "strict_disjoint_check": true
+}

@@ -48,6 +48,17 @@ class Phase0Tests(unittest.TestCase):
         self.assertLess(shares.get("d4_k2", 0), 0.5)
         self.assertTrue(r["selection_stability"]["unfiltered"]["freeze"])
 
+    def test_write_frozen_matches_runner_format(self):
+        import json, tempfile
+        from pathlib import Path
+        r = phase0.analyse(self.report, bootstraps=200)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "frozen.json"
+            phase0.write_frozen(r, "strict", path)
+            action = json.loads(path.read_text())["chosen_fixed_action"]
+        self.assertEqual((action["depth"], action["draft_length"]), (8, 2))
+        self.assertEqual(action["name"], "fixed_d8_k2")
+
     def test_markdown_renders(self):
         text = phase0.markdown(phase0.analyse(self.report, bootstraps=50), "T")
         self.assertIn("| d4_k2 |", text)

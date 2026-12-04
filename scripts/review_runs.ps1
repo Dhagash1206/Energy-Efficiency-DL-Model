@@ -1,16 +1,26 @@
-# Review-response experiment runner (RTX 3050 laptop, Windows, from repo root).
+# Review-response experiment runner (Windows, from repo root).
 #
-#   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1            # everything
+#   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1                 # RTX 3050: everything
 #   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Stage main
+#   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Device xpu     # Intel Arc iGPU
+#   powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Device cpu     # CPU only
+#
+# Order (analysis_plan.md section 5): probe -> micro -> decide (prediction committed to git)
+# -> sweep -> main -> analyze. The decision is committed BEFORE the sweep runs.
 #
 # Before starting: plug in the charger, set Windows power mode to "Best performance",
 # close browsers/Discord/OneDrive sync, and leave the laptop untouched on a hard surface.
 # Run from an *Administrator* PowerShell if you want the CPU (EMI) counter.
 
 param(
-    [ValidateSet("all", "probe", "sweep", "micro", "main", "headroom", "boundary", "dvfs", "quant",
-                 "analyze")]
+    [ValidateSet("all", "probe", "micro", "decide", "sweep", "main", "headroom", "boundary", "dvfs",
+                 "quant", "analyze")]
     [string]$Stage = "all",
+    # cuda = NVIDIA (NVML energy); xpu = Intel Arc iGPU, cpu = CPU only (EMI package energy).
+    [ValidateSet("cuda", "xpu", "cpu")]
+    [string]$Device = "cuda",
+    # Interpreter, e.g. .venv-xpu\Scripts\python.exe
+    [string]$Python = "python",
     [int]$Repeats = 2,
     [int]$Tokens = 256,
     # Every stage of one study must use the same tag so results land in one folder.
@@ -19,17 +29,37 @@ param(
     [int[]]$Clocks = @(1500, 1100, 800),
     [double[]]$PowerLimits = @(60, 45, 30)
 )
-# "all" = probe, sweep, micro, main, analyze. headroom, boundary (needs battery),
-# dvfs (needs Administrator) and quant run only when asked for by name.
+# "all" = probe, micro, decide, sweep, main, analyze (cpu: no main). headroom, boundary
+# (needs battery), dvfs (needs Administrator) and quant run only when asked for by name.
 
 $ErrorActionPreference = "Stop"
-$out = "hardware_aware_selective_feedback\results\review\$Tag"
+$out = if ($Device -eq "cuda") { "hardware_aware_selective_feedback\results\review\$Tag" } else { "hardware_aware_selective_feedback\results\review\$Tag`_$Device" }
 New-Item -ItemType Directory -Force $out | Out-Null
+
+# Per-device protocol (docs/two_day_plan.md section 2).
+$Precision = if ($Device -eq "cpu") { "fp32" } else { "fp16" }
+$Energy = if ($Device -eq "cuda") { "nvml" } else { "emi" }   # EMI package includes the iGPU
+$SweepSplit = "configs\review_heldout.json"                     # 16 development prompts
+$MainSplit = "configs\review_heldout.json"                      # 60 held-out prompts
+$SweepRepeats = 3
+$SweepConfigs = @()                                             # empty = full 13-config grid
+$DeviceLabel = "NVIDIA GPU"
+if ($Device -eq "xpu") {
+    $SweepRepeats = 2; $MainSplit = "configs\review_reduced.json"; $Repeats = 1
+    $DeviceLabel = "Intel Arc iGPU"
+}
+if ($Device -eq "cpu") {
+    $SweepRepeats = 1; $SweepSplit = "configs\review_reduced.json"; $Tokens = [Math]::Min($Tokens, 128)
+    $SweepConfigs = @("--configs", "d0_k0", "d4_k1", "d4_k2", "d4_k3", "d8_k1", "d8_k2", "d12_k3")
+    $DeviceLabel = "Intel Core Ultra CPU"
+}
+if (($Device -ne "cuda") -and ($Stage -in "dvfs", "quant")) { throw "-Stage $Stage needs an NVIDIA GPU" }
+$Dev = @("--device", $Device, "--precision", $Precision, "--energy-source", $Energy)
 
 function Invoke-Py {
     param([string[]]$PyArgs)
     Write-Host ">> python $($PyArgs -join ' ')" -ForegroundColor Cyan
-    & python @PyArgs
+    & $Python @PyArgs
     if ($LASTEXITCODE -ne 0) { throw "python exited with $LASTEXITCODE" }
 }
 
@@ -40,9 +70,16 @@ $cpuFlag = @()
 if ($Stage -in "all", "probe") {
     Invoke-Py @("-c", "from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('gsm8k','test'); source_file('humaneval'); print('datasets cached')")
 }
-if ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant") {
+if (($Device -ne "cuda") -and ($Stage -in "all", "probe", "micro", "sweep", "main")) {
+    # On the iGPU and CPU, package energy (EMI) is the primary meter: it must work.
+    & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
+    if (-not ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true')) {
+        throw "EMI package energy unavailable: run from an Administrator PowerShell."
+    }
+}
+if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant")) {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.measurement", "--device", "cuda", "--energy-source", "nvml")
-    & python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
+    & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true') {
         $cpuFlag = @("--cpu-energy-source", "emi")
         Write-Host "CPU package counter (EMI) available: CPU energy will be recorded." -ForegroundColor Green
@@ -51,29 +88,51 @@ if ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", 
     }
 }
 
-# 2. Development sweep with repeats and randomised order (review point 6).
+# 2. Calibrate-then-decide (analysis_plan.md section 5): 6 design configs x 6 prompts.
+if ($Stage -in "all", "micro") {
+    Invoke-Py (@(
+        "-m", "hardware_aware_selective_feedback.micro_calibrate",
+        "--split-config", $SweepSplit, "--prompts", "6", "--tokens", "$Tokens",
+        "--task-stops", "--min-measure-seconds", "1.0",
+        "--output", "$out\micro.json"
+    ) + $Dev + $cpuFlag)
+}
+
+# 2a. Commit the decision BEFORE the sweep, so the sweep is a confirmatory test.
+if ($Stage -in "all", "decide") {
+    Invoke-Py @("-m", "hardware_aware_selective_feedback.decide",
+        "--micro", "$out\micro_raw.json", "--device-label", $DeviceLabel,
+        "--output", "$out\decision.json")
+    & git add -f "$out\decision.json" "$out\micro.json" "$out\micro_raw.json"
+    & git commit -m "Pre-registered decision for $DeviceLabel ($Tag)" -- "$out\decision.json" "$out\micro.json" "$out\micro_raw.json"
+    if ($LASTEXITCODE -ne 0) { throw "git commit of the decision failed; do not run the sweep before it is committed" }
+    $hash = (& git rev-parse HEAD).Trim()
+    Set-Content -Encoding utf8 "$out\decision_commit.txt" $hash
+    Write-Host "Decision committed as $hash" -ForegroundColor Green
+}
+
+# 3. Development sweep with repeats and randomised order (review point 6).
 if ($Stage -in "all", "sweep") {
-    Invoke-Py @(
+    if (($Stage -eq "all") -and -not (Test-Path "$out\decision_commit.txt")) { throw "No committed decision" }
+    Invoke-Py (@(
         "-m", "hardware_aware_selective_feedback.baseline_selection",
-        "--split-config", "configs\review_heldout.json",
-        "--device", "cuda", "--precision", "fp16",
-        "--tokens", "$Tokens", "--repeats", "3",
+        "--split-config", $SweepSplit,
+        "--tokens", "$Tokens", "--repeats", "$SweepRepeats",
         "--task-stops", "--min-measure-seconds", "1.0",
         "--output-frozen", "$out\frozen_fixed_baseline.json",
         "--output-report", "$out\p4_sweep.json"
-    )
+    ) + $Dev + $SweepConfigs + $cpuFlag)
 }
 
-# 3. Held-out 60-prompt benchmark: 30 GSM8K (5-shot) + 30 HumanEval, task stop
-#    strings, 256-token cap, repeated measurement windows, idle calibration,
-#    GPU temperature logging and cooldown (review points 1, 2, 5, 6).
-if ($Stage -in "all", "main") {
+# 4. Held-out benchmark: 30 GSM8K (5-shot) + 30 HumanEval (iGPU: 15 + 15), task stop
+#    strings, token cap, repeated measurement windows, idle calibration,
+#    temperature logging and cooldown (review points 1, 2, 5, 6). Not run on the CPU.
+if (($Stage -in "all", "main") -and ($Device -ne "cpu")) {
     $frozen = "$out\frozen_fixed_baseline.json"
-    if (-not (Test-Path $frozen)) { $frozen = "data_splits\frozen_fixed_baseline.json" }
+    if (-not (Test-Path $frozen)) { throw "Run -Stage sweep first (no $frozen)" }
     Invoke-Py (@(
         "-m", "hardware_aware_selective_feedback.run",
-        "--split-config", "configs\review_heldout.json",
-        "--device", "cuda", "--precision", "fp16",
+        "--split-config", $MainSplit,
         "--tokens", "$Tokens", "--repeats", "$Repeats",
         "--task-stops", "--task-quality",
         "--min-measure-seconds", "1.0",
@@ -83,18 +142,7 @@ if ($Stage -in "all", "main") {
         "--include-del", "--controller-study", "--published-baselines",
         "--frozen-baseline", $frozen,
         "--output", "$out\p5_live.json"
-    ) + $cpuFlag)
-}
-
-# 2b. Zero-sweep micro-calibration (A2): 6 design configs x 6 prompts, ~2-3 min.
-if ($Stage -in "all", "micro") {
-    Invoke-Py (@(
-        "-m", "hardware_aware_selective_feedback.micro_calibrate",
-        "--split-config", "configs\review_heldout.json", "--prompts", "6",
-        "--device", "cuda", "--precision", "fp16", "--tokens", "$Tokens",
-        "--task-stops", "--min-measure-seconds", "1.0",
-        "--output", "$out\micro.json"
-    ) + $cpuFlag)
+    ) + $Dev + $cpuFlag)
 }
 
 # 3c. Measurement-boundary study (A3): UNPLUG THE CHARGER FIRST. ~45-60 min.
@@ -103,7 +151,7 @@ if ($Stage -eq "boundary") {
     Invoke-Py @(
         "-m", "hardware_aware_selective_feedback.boundary_study",
         "--split-config", "configs\review_heldout.json", "--block-prompts", "12",
-        "--rounds", "2", "--device", "cuda", "--precision", "fp16", "--tokens", "$Tokens",
+        "--rounds", "2", "--device", $Device, "--precision", $Precision, "--tokens", "$Tokens",
         "--cpu-energy-source", $(if ($cpuFlag) { "emi" } else { "none" }),
         "--output", "$out\boundary.json"
     )
@@ -163,23 +211,31 @@ if ($Stage -eq "headroom") {
     Invoke-Py (@(
         "-m", "hardware_aware_selective_feedback.run",
         "--split-config", "configs\review_headroom.json",
-        "--device", "cuda", "--precision", "fp16",
         "--tokens", "$Tokens", "--repeats", "2",
         "--task-stops", "--task-quality", "--min-measure-seconds", "1.0",
         "--headroom-arms", "--frozen-baseline", "$out\frozen_fixed_baseline.json",
         "--output", "$out\headroom_run.json"
-    ) + $cpuFlag)
+    ) + $Dev + $cpuFlag)
 }
 
 # 4. Statistics for the response (CPU-only, can run on any machine).
 if ($Stage -in "all", "analyze") {
+  if (Test-Path "$out\p4_sweep.json") {
+    $p0 = @("-m", "hardware_aware_selective_feedback.phase0", "--sweep", "$out\p4_sweep.json",
+            "--title", "Phase 0: $DeviceLabel sweep", "--output", "$out\phase0.json")
+    if (Test-Path "$out\micro_raw.json") { $p0 += @("--micro", "$out\micro_raw.json") }
+    if (Test-Path "$out\margins.json") { $p0 += @("--margins", "$out\margins.json") }
+    Invoke-Py $p0
+  }
+  if (Test-Path "$out\p5_live.json") {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.controller_study",
         "--experiment-file", "$out\p5_live.json", "--output", "$out\p6_controller.json")
     Invoke-Py @("-m", "hardware_aware_selective_feedback.paired_analysis",
         "--report", "$out\p5_live.json", "--output", "$out\p7_paired.json")
     Invoke-Py @("-m", "hardware_aware_selective_feedback.review_analysis",
         "$out\p5_live.json", "--output", "$out\review_stats.json")
-    if (Test-Path "$out\p4_sweep.json") {
+  }
+    if ((Test-Path "$out\p4_sweep.json") -and (Test-Path "$out\p5_live.json")) {
         Invoke-Py @("-m", "hardware_aware_selective_feedback.headroom",
             "$out\p4_sweep.json", "--output", "$out\headroom_dev.json")
         Invoke-Py @("-m", "hardware_aware_selective_feedback.energy_model",
