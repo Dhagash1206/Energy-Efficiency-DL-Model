@@ -1,0 +1,78 @@
+{
+  "layers": 16,
+  "coefficients": {
+    "draft_layer_passes": 2.0181845891398904,
+    "verify_passes": 2.5465010873388154,
+    "draft_positions": 0.44108733445456816,
+    "prompt_tokens": 0.020242340796407535,
+    "intercept": -1.628343084720142
+  },
+  "r2_in_sample": 0.9990850480309326,
+  "r2_leave_one_prompt_out": 0.998865389854081,
+  "alpha_by_depth": {
+    "4": 0.8744758918374375,
+    "8": 0.8975825281511428,
+    "12": 0.9494521896531412
+  },
+  "configs": [
+    {
+      "config": "d0_k0",
+      "measured_j_per_token": 2.5316540793825792,
+      "predicted_j_per_token": 2.551094847377967,
+      "alpha": null,
+      "break_even_alpha": null
+    },
+    {
+      "config": "d4_k1",
+      "measured_j_per_token": 1.9139554640718563,
+      "predicted_j_per_token": 1.8675862819943012,
+      "alpha": 0.8744758918374375,
+      "break_even_alpha": 0.371346192012728
+    },
+    {
+      "config": "d4_k2",
+      "measured_j_per_token": 1.6718757744733586,
+      "predicted_j_per_token": 1.6860862551000362,
+      "alpha": 0.8744758918374375,
+      "break_even_alpha": 0.49633949235461705
+    },
+    {
+      "config": "d4_k3",
+      "measured_j_per_token": 1.4955096153846155,
+      "predicted_j_per_token": 1.632030211327456,
+      "alpha": 0.8744758918374375,
+      "break_even_alpha": 0.5807966794331967
+    },
+    {
+      "config": "d8_k1",
+      "measured_j_per_token": 2.1123819785096942,
+      "predicted_j_per_token": 2.1107897526094366,
+      "alpha": 0.8975825281511428,
+      "break_even_alpha": 0.5694792891449352
+    },
+    {
+      "config": "d8_k2",
+      "measured_j_per_token": 2.059770707070707,
+      "predicted_j_per_token": 2.019533811744439,
+      "alpha": 0.8975825281511428,
+      "break_even_alpha": 0.6785408683155074
+    },
+    {
+      "config": "d12_k3",
+      "measured_j_per_token": 2.2605592403628116,
+      "predicted_j_per_token": 2.2735774224782968,
+      "alpha": 0.9494521896531412,
+      "break_even_alpha": 0.873470699075829
+    }
+  ],
+  "spearman_rank": 1.0,
+  "mean_abs_pct_error": 0.022534276046281592,
+  "best_measured": "d4_k3",
+  "best_predicted": "d4_k3",
+  "fit_requests": 126,
+  "eval_requests": 126,
+  "inputs": {
+    "fit": "hardware_aware_selective_feedback/results/review/t4/quant_int8.json",
+    "eval": "None"
+  }
+}

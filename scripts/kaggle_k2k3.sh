@@ -9,6 +9,8 @@
 #     (p4_sweep.json, micro.json, micro_raw.json, ...).
 # Notebook cell:
 #   !find /kaggle/input -name kaggle_k2k3.sh -exec bash {} \;
+# or, without a dataset (code from GitHub):
+#   !git clone -q -b review_fixes https://github.com/Dhagash1206/Energy-Efficiency-DL-Model.git /kaggle/working/repo #      && CODE_DIR=/kaggle/working/repo bash /kaggle/working/repo/scripts/kaggle_k2k3.sh
 # Then "Save Version > Save & Run All (Commit)".
 #
 # Order matters (analysis_plan.md section 3): the T4 baseline is frozen from the
@@ -39,17 +41,20 @@ stage() {  # stage NAME command...
 }
 
 # ---- code ---------------------------------------------------------------------
-ZIP="$(find /kaggle/input -name kaggle_code.zip | head -1)"
-rm -rf "$WORK" && mkdir -p "$WORK"
-if [ -n "$ZIP" ]; then
+ZIP="$(find /kaggle/input -name kaggle_code.zip 2>/dev/null | head -1)"
+if [ -n "${CODE_DIR:-}" ]; then
+  WORK="$CODE_DIR"   # e.g. a fresh `git clone -b review_fixes` (results/review/t4 is committed)
+elif [ -n "$ZIP" ]; then
+  rm -rf "$WORK" && mkdir -p "$WORK"
   unzip -q "$ZIP" -d "$WORK"
 else
   SRC="$(dirname "$(find /kaggle/input -name pyproject.toml | head -1)")"
+  rm -rf "$WORK" && mkdir -p "$WORK"
   cp -r "$SRC"/. "$WORK"/   # Kaggle auto-extracted the zip
 fi
 cd "$WORK"
 [ -d hardware_aware_selective_feedback ] || cd "$(dirname "$(find "$WORK" -maxdepth 3 -name pyproject.toml | head -1)")"
-echo "code at $(pwd), commit $(cat COMMIT 2>/dev/null)" | tee -a "$LOG"
+echo "code at $(pwd), commit $(cat COMMIT 2>/dev/null || git rev-parse HEAD)" | tee -a "$LOG"
 [ -f "$OUT/p4_sweep.json" ] || { echo "missing $OUT/p4_sweep.json in the zip" | tee -a "$STATUS"; exit 1; }
 
 # ---- environment ----------------------------------------------------------------

@@ -1,0 +1,278 @@
+code at /kaggle/working/src
+=== [07:24:14] pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== [07:24:29] hf_login
+HF login ok
+Fri Dec  4 07:24:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   50C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   55C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== [07:24:30] datasets
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796369100.318780     112 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+datasets cached
+=== [07:25:08] probe
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+=== [07:25:10] model_download
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796369118.143970     145 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  3.13it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:22<00:42,  8.42s/it]Fetching 8 files: 100%|██████████| 8/8 [00:22<00:00,  2.85s/it]
+model ok 81deb0f88734409cca506bcefcfb5c6bd2667565
+=== [07:25:47] sweep
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796369154.713688     179 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4/frozen_fixed_baseline.json", "report_output": "hardware_aware_selective_feedback/results/review/t4/p4_sweep.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 1.3569644602664215}}
+=== [07:40:47] micro
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796370054.384665     207 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"output": "hardware_aware_selective_feedback/results/review/t4/micro.json", "predicted_best": "d4_k2"}
+=== [07:42:19] main
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796370146.481038     232 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+Greedy mismatch: excluding depth=4, length=1 from adaptive selection
+Greedy mismatch: excluding depth=4, length=3 from adaptive selection
+Greedy mismatch: excluding depth=8, length=1 from adaptive selection
+Greedy mismatch: excluding depth=8, length=3 from adaptive selection
+Greedy mismatch: excluding depth=12, length=1 from adaptive selection
+Greedy mismatch: excluding depth=12, length=3 from adaptive selection
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/src/hardware_aware_selective_feedback/run.py", line 1366, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/run.py", line 1031, in main
+    policies.append(("dynamic_k", Action(frozen_action.depth, 4)))
+                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "/kaggle/working/src/hardware_aware_selective_feedback/selector.py", line 41, in __post_init__
+    raise ValueError("Ordinary decoding requires depth=0 and length=0.")
+ValueError: Ordinary decoding requires depth=0 and length=0.
+=== [07:47:25] headroom
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796370452.308252     263 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+Greedy mismatch: excluding depth=4, length=1 from adaptive selection
+Greedy mismatch: excluding depth=4, length=3 from adaptive selection
+Greedy mismatch: excluding depth=8, length=1 from adaptive selection
+Greedy mismatch: excluding depth=8, length=3 from adaptive selection
+Greedy mismatch: excluding depth=12, length=1 from adaptive selection
+Greedy mismatch: excluding depth=12, length=3 from adaptive selection
+Greedy mismatch: excluding depth=12, length=4 from adaptive selection
+Greedy mismatch: excluding depth=8, length=4 from adaptive selection
+Greedy mismatch: excluding depth=4, length=4 from adaptive selection
+Greedy mismatch: excluding depth=4, length=2 from adaptive selection
+Completed test prompt 1/20
+Greedy mismatch: excluding depth=8, length=2 from adaptive selection
+Completed test prompt 2/20
+Completed test prompt 3/20
+Greedy mismatch: excluding depth=12, length=2 from adaptive selection
+Completed test prompt 4/20
+Completed test prompt 5/20
+Completed test prompt 6/20
+Completed test prompt 7/20
+Completed test prompt 8/20
+Completed test prompt 9/20
+Completed test prompt 10/20
+Completed test prompt 11/20
+Completed test prompt 12/20
+Completed test prompt 13/20
+Completed test prompt 14/20
+Completed test prompt 15/20
+Completed test prompt 16/20
+Completed test prompt 17/20
+Completed test prompt 18/20
+Completed test prompt 19/20
+Completed test prompt 20/20
+{"result": "hardware_aware_selective_feedback/results/review/t4/headroom_run.json", "runs": 849, "objective": "energy", "greedy_matches": 581}
+=== [08:16:21] quant_int8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796372189.923212     296 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
+`low_cpu_mem_usage` was None, now default to True since model is quantized.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4/quant_int8_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4/quant_int8.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 2.53165407938258}}
+=== [08:40:40] quant_int4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796373648.070078     324 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
+`low_cpu_mem_usage` was None, now default to True since model is quantized.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4/quant_int4_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4/quant_int4.json", "winner": {"depth": 4, "draft_length": 1, "name": "fixed_d4_k1", "metric_value": 1.1548576609745382}}
+=== [08:56:36] dvfs_power50
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796374604.660451     352 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Traceback (most recent call last):
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 26, in _nvidia_smi
+    completed = runner([executable, *arguments], check=True, capture_output=True, text=True)
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/bin/nvidia-smi', '-i', '0', '-pl', '50']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 63, in pinned_gpu
+    _nvidia_smi(runner, "-i", index, "-pl", f"{power_limit_w:g}")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 29, in _nvidia_smi
+    raise RuntimeError(
+    ...<2 lines>...
+    ) from error
+RuntimeError: nvidia-smi -i 0 -pl 50 failed (Provided power limit 50.00 W is not a valid power limit which should be between 60.00 W and 70.00 W for GPU 00000000:00:04.0
+Terminating early due to previous errors.). Run as administrator/root, or check that this GPU supports the setting.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/src/hardware_aware_selective_feedback/baseline_selection.py", line 439, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/baseline_selection.py", line 390, in main
+    with Meter(args.device, args.energy_source) as meter, pinned_gpu(
+                                                          ~~~~~~~~~~^
+        args.gpu_clock_mhz, args.gpu_power_limit_w
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as gpu_settings:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 86, in pinned_gpu
+    raise RuntimeError("Could not restore GPU settings: " + "; ".join(restore_errors))
+RuntimeError: Could not restore GPU settings: nvidia-smi -i 0 -pl 70 failed (Failed to set power management limit for GPU 00000000:00:04.0: Insufficient Permissions
+Terminating early due to previous errors.). Run as administrator/root, or check that this GPU supports the setting.
+=== [08:56:51] dvfs_power35
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796374618.827092     384 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Traceback (most recent call last):
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 26, in _nvidia_smi
+    completed = runner([executable, *arguments], check=True, capture_output=True, text=True)
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/bin/nvidia-smi', '-i', '0', '-pl', '35']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 63, in pinned_gpu
+    _nvidia_smi(runner, "-i", index, "-pl", f"{power_limit_w:g}")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 29, in _nvidia_smi
+    raise RuntimeError(
+    ...<2 lines>...
+    ) from error
+RuntimeError: nvidia-smi -i 0 -pl 35 failed (Provided power limit 35.00 W is not a valid power limit which should be between 60.00 W and 70.00 W for GPU 00000000:00:04.0
+Terminating early due to previous errors.). Run as administrator/root, or check that this GPU supports the setting.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/src/hardware_aware_selective_feedback/baseline_selection.py", line 439, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/baseline_selection.py", line 390, in main
+    with Meter(args.device, args.energy_source) as meter, pinned_gpu(
+                                                          ~~~~~~~~~~^
+        args.gpu_clock_mhz, args.gpu_power_limit_w
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as gpu_settings:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/kaggle/working/src/hardware_aware_selective_feedback/gpu_clocks.py", line 86, in pinned_gpu
+    raise RuntimeError("Could not restore GPU settings: " + "; ".join(restore_errors))
+RuntimeError: Could not restore GPU settings: nvidia-smi -i 0 -pl 70 failed (Failed to set power management limit for GPU 00000000:00:04.0: Insufficient Permissions
+Terminating early due to previous errors.). Run as administrator/root, or check that this GPU supports the setting.
+=== [08:57:05] p6
+usage: controller_study.py [-h] [--experiment-file EXPERIMENT_FILE]
+                           [--output OUTPUT]
+controller_study.py: error: Experiment file hardware_aware_selective_feedback/results/review/t4/p5_live.json does not exist
+=== [08:57:05] p7
+usage: paired_analysis.py [-h] [--report REPORT] [--output OUTPUT]
+                          [--samples SAMPLES]
+paired_analysis.py: error: Report file hardware_aware_selective_feedback/results/review/t4/p5_live.json does not exist
+=== [08:57:05] stats
+/usr/bin/python3: No module named hardware_aware_selective_feedback.review_analysis
+=== [08:57:05] headroom_dev
+{"output": "hardware_aware_selective_feedback/results/review/t4/headroom_dev.json"}
+=== [08:57:05] headroom_heldout
+{"output": "hardware_aware_selective_feedback/results/review/t4/headroom_heldout.json"}
+=== [08:57:06] energy_model
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/src/hardware_aware_selective_feedback/energy_model.py", line 301, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/energy_model.py", line 289, in main
+    load_requests(json.loads(args.eval_report.read_text(encoding="utf-8")))
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'hardware_aware_selective_feedback/results/review/t4/p5_live.json'
+=== [08:57:06] theory
+/usr/bin/python3: No module named hardware_aware_selective_feedback.headroom_theory
+=== [08:57:06] micro_score
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/src/hardware_aware_selective_feedback/micro_calibrate.py", line 233, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/src/hardware_aware_selective_feedback/micro_calibrate.py", line 214, in main
+    result = score(micro, json.loads(args.against.read_text(encoding="utf-8")), args.layers)
+  File "/kaggle/working/src/hardware_aware_selective_feedback/micro_calibrate.py", line 86, in score
+    winner = min(speculative, key=speculative.get)
+ValueError: min() iterable argument is empty
+=== [08:57:06] model_quant_int8
+{"output": "hardware_aware_selective_feedback/results/review/t4/quant_int8_model.json"}
+=== [08:57:06] model_quant_int4
+{"output": "hardware_aware_selective_feedback/results/review/t4/quant_int4_model.json"}
+=== [08:57:07] figures
+/usr/bin/python3: No module named hardware_aware_selective_feedback.journal_figures

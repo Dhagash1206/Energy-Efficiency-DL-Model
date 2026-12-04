@@ -1,0 +1,24 @@
+pip OK 15s
+hf_login OK 1s
+datasets OK 38s
+probe OK 2s
+model_download OK 37s
+sweep OK 900s
+micro OK 92s
+main FAILED 306s (see t4_log.txt)
+headroom OK 1736s
+quant_int8 OK 1459s
+quant_int4 OK 956s
+dvfs_power50 FAILED 15s (see t4_log.txt)
+dvfs_power35 FAILED 14s (see t4_log.txt)
+p6 FAILED 0s (see t4_log.txt)
+p7 FAILED 0s (see t4_log.txt)
+stats FAILED 0s (see t4_log.txt)
+headroom_dev OK 0s
+headroom_heldout OK 1s
+energy_model FAILED 0s (see t4_log.txt)
+theory FAILED 0s (see t4_log.txt)
+micro_score FAILED 0s (see t4_log.txt)
+model_quant_int8 OK 0s
+model_quant_int4 OK 1s
+figures FAILED 0s (see t4_log.txt)
