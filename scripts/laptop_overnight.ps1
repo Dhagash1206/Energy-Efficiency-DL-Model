@@ -1,0 +1,27 @@
+# Overnight chain on the Intel Core Ultra laptop: Arc iGPU, then CPU.
+# Each device: probe -> micro -> decide (committed to git) -> sweep -> analyze.
+# The iGPU held-out main (30 prompts) runs tomorrow morning: -Device xpu -Stage main.
+#
+# Run from an Administrator PowerShell in the repo root, charger plugged in,
+# power mode "Best performance", everything else closed:
+#   powershell -ExecutionPolicy Bypass -File scripts\laptop_overnight.ps1
+
+param([string]$Python = ".venv-xpu\Scripts\python.exe", [string]$Tag = "final")
+$ErrorActionPreference = "Continue"
+$log = "hardware_aware_selective_feedback\results\review\laptop_overnight_$(Get-Date -Format yyyyMMdd_HHmm).log"
+New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
+
+function Invoke-Device([string]$Device, [string[]]$Stages) {
+    foreach ($stage in $Stages) {
+        $start = Get-Date
+        "[$($start.ToString('HH:mm:ss'))] $Device $stage" | Tee-Object -Append $log
+        & powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Device $Device -Stage $stage -Tag $Tag -Python $Python *>> $log
+        $ok = $LASTEXITCODE -eq 0
+        "[$((Get-Date).ToString('HH:mm:ss'))] $Device $stage $(if ($ok) {'OK'} else {'FAILED'}) $([int]((Get-Date) - $start).TotalSeconds)s" | Tee-Object -Append $log
+        if (-not $ok -and $stage -in "probe", "micro", "decide") { return }   # never sweep without a committed decision
+    }
+}
+
+Invoke-Device "xpu" @("probe", "micro", "decide", "sweep", "analyze")
+Invoke-Device "cpu" @("probe", "micro", "decide", "sweep", "analyze")
+"done" | Tee-Object -Append $log
