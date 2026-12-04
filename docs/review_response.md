@@ -82,7 +82,7 @@ Pick what fits in the time available. Each option adds evidence, and the text sh
 
 | When | Who | Task |
 |---|---|---|
-| Day 1 morning | anyone | Review and merge `review_fixes`; `pip install -e .`. On the RTX 3050 laptop: `huggingface-cli login`, start Docker Desktop. |
+| Day 1 morning | anyone | Check out `review_fixes`; `pip install -r requirements.txt` (run everything from the repo root). On the RTX 3050 laptop: `huggingface-cli login`, start Docker Desktop. |
 | Day 1 midday | 3050 owner | `powershell -ExecutionPolicy Bypass -File scripts\review_runs.ps1 -Stage probe`, then `-Stage sweep` (about 35 min). |
 | Day 1 afternoon → night | 3050 owner | `-Stage main` (about 1.5–2.5 h). Keep the laptop plugged in and untouched. |
 | Day 1 parallel | second person | Kaggle/Colab T4: same sweep + main on Linux (comment 4); 7B if access is granted. |

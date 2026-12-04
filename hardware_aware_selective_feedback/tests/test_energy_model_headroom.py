@@ -77,3 +77,14 @@ class HeadroomTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeadroomTheoryTests(unittest.TestCase):
+    def test_zero_spread_means_zero_headroom_and_curve_is_monotone(self):
+        from hardware_aware_selective_feedback import headroom_theory
+
+        result = headroom_theory.analyze(energy_model.load_requests(simulate()), samples=50)
+        curve = {c["scale"]: c["headroom"] for c in result["variance_curve"]}
+        self.assertAlmostEqual(curve[0.0], 0.0, places=9)
+        self.assertLess(result["predicted"]["headroom"], 0.05)  # identical alpha: only noise
+        self.assertLessEqual(curve[0.5], curve[2.0] + 1e-9)

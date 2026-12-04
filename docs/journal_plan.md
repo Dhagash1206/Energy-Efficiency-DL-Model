@@ -34,7 +34,7 @@ Check on synthetic data: the naive per-prompt oracle claimed +7% while the cross
 ### Day 1 (today)
 | Time | Machine | Command / task | Output |
 |---|---|---|---|
-| now | any | merge `review_fixes`; `pip install -e .` | — |
+| now | any | check out `review_fixes`; `pip install -r requirements.txt` (run everything from the repo root) | — |
 | +15 min | RTX 3050 | `scripts\review_runs.ps1 -Stage probe` (counters + dataset cache) | `cpu_probe.json` |
 | +20 min → +1 h | RTX 3050 | `-Stage sweep -Tag final` (13 configs × 16 prompts × 3 repeats) | `p4_sweep.json`, frozen config |
 | +1 h → +4 h | RTX 3050 | `-Stage main -Tag final` (60 prompts × 2 repeats × 13 policies) | `p5_live.json` |
@@ -56,7 +56,7 @@ GPU budget on the RTX 3050 is about 4–5 h for sweep + main, plus about 1 h for
 
 ```bash
 git clone -b review_fixes <repo-url> && cd Energy-Efficiency-DL-Model
-pip install -e . && huggingface-cli login   # token with LayerSkip access
+pip install -r requirements.txt && huggingface-cli login   # token with LayerSkip access
 python -c "from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('gsm8k','test'); source_file('humaneval')"
 OUT=hardware_aware_selective_feedback/results/review/t4
 python -m hardware_aware_selective_feedback.baseline_selection --split-config configs/review_heldout.json --device cuda --precision fp16 --tokens 256 --repeats 2 --task-stops --min-measure-seconds 1.0 --output-frozen $OUT/frozen.json --output-report $OUT/p4_sweep.json

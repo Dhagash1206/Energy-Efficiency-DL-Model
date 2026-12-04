@@ -148,6 +148,8 @@ def run_development_baseline_sweep(
     task_stops: bool = False,
     min_seconds: float = 0.0,
     seed: int = 42,
+    actions: Optional[Sequence[Tuple[int, int]]] = None,
+    select: bool = True,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Execute fixed configuration sweep on development/calibration prompts only.
 
@@ -157,7 +159,10 @@ def run_development_baseline_sweep(
     eos = (eos_id,)
 
     # Candidate actions: ordinary (0, 0) + (d, k) for d in depths for k in lengths
-    actions = [Action(0, 0)] + [Action(d, k) for d in depths for k in lengths]
+    if actions is not None:
+        actions = [Action(d, k) for d, k in actions]
+    else:
+        actions = [Action(0, 0)] + [Action(d, k) for d in depths for k in lengths]
     num_layers = (
         len(model.model.layers)
         if hasattr(model, "model") and hasattr(model.model, "layers")
@@ -230,6 +235,9 @@ def run_development_baseline_sweep(
                     "repeat": repeat,
                     "energy_j": measured.get("energy_j"),
                     "latency_s": measured["latency_s"],
+                    "cpu_energy_j": measured.get("secondary_energy_j"),
+                    "gpu_temp_c_end": measured.get("gpu_temp_c_end"),
+                    "gpu_clock_mhz": measured.get("gpu_clock_mhz_end"),
                     "generated_tokens": len(output["tokens"]),
                     "prompt_tokens": len(task_info["ids"]),
                     "cycles": len(cycles),
@@ -270,6 +278,9 @@ def run_development_baseline_sweep(
             }
         )
 
+    if not select:
+        # Micro-calibration only needs the records; the winner comes from the model.
+        return None, sweep_records
     manifest = select_best_fixed_baseline(sweep_records, objective=objective)
     return manifest, sweep_records
 
@@ -333,6 +344,18 @@ def main():
     parser.add_argument("--min-measure-seconds", type=float, default=1.0,
                         help="Repeat each request until this window elapses (NVML resolution).")
     parser.add_argument("--objective", default="energy_j_per_token")
+    parser.add_argument("--configs", nargs="+", default=None,
+                        help="Explicit configs as d4_k1 d0_k0 ... (overrides --depths/--lengths).")
+    parser.add_argument("--quantize", choices=("int4", "int8"), default=None,
+                        help="bitsandbytes weight quantisation (CUDA only); study B2.")
+    parser.add_argument("--gpu-clock-mhz", type=int, default=None,
+                        help="Lock the NVIDIA graphics clock (admin); study B1.")
+    parser.add_argument("--gpu-power-limit-w", type=float, default=None,
+                        help="Cap NVIDIA board power (admin); study B1.")
+    parser.add_argument("--energy-source", default="auto",
+                        choices=("auto", "none", "nvml", "rapl", "emi", "file"))
+    parser.add_argument("--cpu-energy-source", choices=("none", "emi", "rapl"), default="none",
+                        help="Also record host CPU-package energy over the same window.")
     parser.add_argument(
         "--output-frozen",
         type=Path,
@@ -355,9 +378,20 @@ def main():
     splits = protocol.load_dataset_splits(cfg)
     calib_tasks = splits["calibration_prompts"]
 
-    model, tokenizer, _ = run.load_model(device=args.device, precision=args.precision)
+    model, tokenizer, _ = run.load_model(
+        device=args.device, precision=args.precision, quantize=args.quantize
+    )
+    actions = None
+    if args.configs:
+        actions = [tuple(int(x) for x in c.lstrip("d").split("_k")) for c in args.configs]
 
-    with Meter(args.device) as meter:
+    from hardware_aware_selective_feedback.gpu_clocks import pinned_gpu
+
+    with Meter(args.device, args.energy_source) as meter, pinned_gpu(
+        args.gpu_clock_mhz, args.gpu_power_limit_w
+    ) as gpu_settings:
+        if args.cpu_energy_source != "none":
+            meter.secondary = Meter("cpu", args.cpu_energy_source)
         manifest, sweep_records = run_development_baseline_sweep(
             model=model,
             tokenizer=tokenizer,
@@ -370,7 +404,9 @@ def main():
             objective=args.objective,
             task_stops=args.task_stops,
             min_seconds=args.min_measure_seconds,
+            actions=actions,
         )
+        meter_description = meter.describe()
 
     # Save frozen baseline state
     save_frozen_baseline(manifest, args.output_frozen)
@@ -379,6 +415,8 @@ def main():
     report = {
         "frozen_baseline": manifest,
         "sweep_records": sweep_records,
+        "gpu_settings": gpu_settings,
+        "meter": meter_description,
         "environment_provenance": run_manifest.get_environment_provenance(),
         "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
     }

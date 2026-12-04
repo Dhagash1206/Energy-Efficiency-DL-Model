@@ -181,7 +181,7 @@ class Meter:
         return output.raw
 
     def _init_emi(self):
-        if self.device.type != "cpu" or platform.system() != "Windows":
+        if self.device.type not in ("cpu", "xpu") or platform.system() != "Windows":
             self.reason = "Windows EMI package counter requires Windows CPU inference"
             return
         try:
@@ -305,6 +305,15 @@ class Meter:
         except Exception:  # noqa: BLE001 - temperature is diagnostic only
             return None
 
+    def gpu_clock_mhz(self):
+        """Current graphics clock (MHz) when NVML is active, else None (DVFS audit)."""
+        if self.backend != "nvml":
+            return None
+        try:
+            return int(self.nvml.nvmlDeviceGetClockInfo(self.handle, 0))
+        except Exception:  # noqa: BLE001 - diagnostic only
+            return None
+
     def sync(self):
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
@@ -386,6 +395,7 @@ class Meter:
             "secondary_boundary": self.secondary.scope if self.secondary is not None else None,
             "gpu_temp_c_start": temp_start,
             "gpu_temp_c_end": self.gpu_temperature(),
+            "gpu_clock_mhz_end": self.gpu_clock_mhz(),
             "boundary": self.scope if self.available else "unavailable",
             "energy_reason": self.reason,
             "source": self.source,

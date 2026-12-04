@@ -108,8 +108,9 @@ def resolve_dtype(precision, device):
     if precision == "fp32":
         return torch.float32
     if precision == "fp16":
-        if device != "cuda":
-            raise ValueError("FP16 is currently supported only on CUDA")
+        # Intel Arc (XPU) supports FP16 matmuls; CPU FP16 is too slow to be meaningful.
+        if device not in ("cuda", "xpu"):
+            raise ValueError("FP16 is currently supported only on CUDA and Intel XPU")
         return torch.float16
     raise ValueError(f"Unsupported precision: {precision}")
 
@@ -389,6 +390,7 @@ def row(prompt, policy, action, output, measured, split, repeat=0, order=0):
         "cpu_energy_boundary": measured.get("secondary_boundary"),
         "gpu_temp_c_start": measured.get("gpu_temp_c_start"),
         "gpu_temp_c_end": measured.get("gpu_temp_c_end"),
+        "gpu_clock_mhz": measured.get("gpu_clock_mhz_end"),
         "energy_boundary": measured["boundary"],
         "energy_source": measured["source"],
         "energy_reason": measured["energy_reason"],
