@@ -53,7 +53,13 @@ from hardware_aware_selective_feedback.engine import generate, native_greedy
 from hardware_aware_selective_feedback.gpu_clocks import pinned_gpu
 from hardware_aware_selective_feedback.graph_drafter import GraphDrafter
 from hardware_aware_selective_feedback.measurement import Meter
-from hardware_aware_selective_feedback.selector import Action, CostBandit, Selector
+from hardware_aware_selective_feedback.selector import (
+    Action,
+    CostBandit,
+    Exp3Bandit,
+    Selector,
+    ThompsonBandit,
+)
 from hardware_aware_selective_feedback.stopping import StopCriteria
 
 # Task stop strings (lm-evaluation-harness conventions). Applied identically to
@@ -391,6 +397,7 @@ def row(prompt, policy, action, output, measured, split, repeat=0, order=0):
         "observer_probe_cycles": sum(bool(c["observations"]) for c in output["cycles"]),
         "accepted_drafts": sum(c["accepted"] for c in output["cycles"]),
         "drafted_tokens": sum(len(c["draft"]) for c in output["cycles"]),
+        "cycles": len(output["cycles"]),
         "greedy_match": output.get("greedy_match", True),
     }
 
@@ -536,6 +543,19 @@ def main():
         action="store_true",
         help="Apply task stop strings (GSM8K 'Question:', HumanEval top-level def/class/"
         "if/print/#) to every decoder via the committed-output contract.",
+    )
+    parser.add_argument(
+        "--published-baselines",
+        action="store_true",
+        help="Add published-style adaptive baselines: Thompson sampling (EESD), EXP3 "
+        "(BanditSpec EXP3Spec) and dynamic_k (in-request draft-length adaptation at the "
+        "frozen depth). 'bandit' is the UCB baseline (BanditSpec UCBSpec).",
+    )
+    parser.add_argument(
+        "--headroom-arms",
+        action="store_true",
+        help="Also run every fixed (depth, length) arm on each held-out prompt "
+        "(policies arm_dX_kY) so headroom.py can compute the per-prompt oracle.",
     )
     parser.add_argument(
         "--cooldown-seconds",
@@ -748,6 +768,18 @@ def main():
         else None
     )
     bandit = CostBandit(selector.arms, objective=objective)
+    extra_bandits = (
+        {
+            "thompson": ThompsonBandit(selector.arms, objective=objective, seed=args.seed),
+            "exp3": Exp3Bandit(selector.arms, objective=objective, seed=args.seed),
+        }
+        if args.published_baselines
+        else {}
+    )
+    # Full sweep grid (not just the selector's arms) so the oracle is a true ceiling.
+    headroom_arms = (
+        [Action(d, k) for d in (4, 8, 12) for k in (1, 2, 3, 4)] if args.headroom_arms else []
+    )
     rows = []
     mismatches = []
     excluded = set()
@@ -778,6 +810,10 @@ def main():
         policy_names.append("frozen_context")
     if args.include_del:
         policy_names += ["del"]
+    policy_names += list(extra_bandits)
+    if args.published_baselines:
+        policy_names.append("dynamic_k")
+    policy_names += [f"arm_d{arm.depth}_k{arm.length}" for arm in headroom_arms]
 
     frozen_context_selector = None
     if args.controller_study:
@@ -810,7 +846,7 @@ def main():
                 action,
                 eos,
                 reference,
-                args.adaptive_drafts,
+                args.adaptive_drafts or policy == "dynamic_k",
                 drafters,
                 args.stop_on_mismatch,
                 args.observer_period,
@@ -869,6 +905,8 @@ def main():
                 excluded.add(action.key)
                 selector.exclude(action.key)
                 bandit.exclude(action.key)
+                for extra in extra_bandits.values():
+                    extra.exclude(action.key)
                 print(
                     f"Greedy mismatch: excluding depth={action.depth}, "
                     f"length={action.length} from adaptive selection",
@@ -895,6 +933,8 @@ def main():
             if result[0]["greedy_match"]:
                 selector.update(arm, result[1], result[0], prompt_context(first))
                 bandit.update(arm, result[1], result[0])
+                for extra in extra_bandits.values():
+                    extra.update(arm, result[1], result[0])
         observed_arm = Action(8, 3, (4,))
         all_arm = Action(8, 3, (4, 12))
         pair_prompt_ids = []
@@ -945,6 +985,14 @@ def main():
             )
             if bandit_result[0]["greedy_match"]:
                 bandit.update(bandit_action, bandit_result[1], bandit_result[0])
+            # Published-style baselines get the same calibration budget as 'bandit'.
+            for extra_name, extra in extra_bandits.items():
+                extra_action = extra.choose()
+                extra_result = execute(
+                    prompt, extra_name + "_calibration", extra_action, reference, "calibration"
+                )
+                if extra_result[0]["greedy_match"]:
+                    extra.update(extra_action, extra_result[1], extra_result[0])
 
         # Test: same prompt/reference for every policy. Online selector may
         # learn from previous test requests, but no parameters are retuned.
@@ -975,6 +1023,12 @@ def main():
                     policies.append(("frozen_context", frozen_context_selector.select(features)))
                 if args.include_del:
                     policies.append(("del", Action()))
+                for extra_name, extra in extra_bandits.items():
+                    policies.append((extra_name, extra.choose()))
+                if args.published_baselines:
+                    policies.append(("dynamic_k", Action(frozen_action.depth, 4)))
+                for arm in headroom_arms:
+                    policies.append((f"arm_d{arm.depth}_k{arm.length}", arm))
                 rng.shuffle(policies)
                 for order, (name, action) in enumerate(policies):
                     result = execute(prompt, name, action, reference, "test", repeat, order)
@@ -984,6 +1038,8 @@ def main():
                         selector.update(action, result[1], result[0], prompt_context(prompt))
                     elif name == "bandit":
                         bandit.update(action, result[1], result[0])
+                    elif name in extra_bandits:
+                        extra_bandits[name].update(action, result[1], result[0])
                 request_index += 1
             print(f"Completed test prompt {prompt_index + 1}/{len(heldout)}", flush=True)
             if args.cooldown_seconds:
@@ -1141,6 +1197,7 @@ def main():
         "gpu_pinning": gpu_settings,
         "selector": selector.summary(),
         "bandit": bandit.summary(),
+        "published_baselines": {name: b.summary() for name, b in extra_bandits.items()},
         "aggregates": aggregates,
         "rows": rows,
         "interpretation": "Measured implementation check; small samples do not establish energy savings, superiority, or novelty.",

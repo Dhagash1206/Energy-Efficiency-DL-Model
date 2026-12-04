@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+import math
 from math import log, sqrt
 from statistics import mean, stdev
 from typing import Optional
@@ -310,3 +311,131 @@ class CostBandit:
 
     def summary(self) -> dict:
         return {str(k): {"mean": mean(v), "n": len(v)} for k, v in self._costs.items() if v}
+
+
+# ---------------------------------------------------------------------------
+# Published-style adaptive baselines (same interface as CostBandit)
+# ---------------------------------------------------------------------------
+
+
+class ThompsonBandit:
+    """Gaussian Thompson sampling over (depth, length) arms on cost per token.
+
+    Mirrors the Thompson-sampling draft controller of EESD (Liu et al., 2024)
+    applied to whole-request configurations; costs are executed energy (or
+    latency) per committed token, so the comparison with CostBandit (UCB, as in
+    BanditSpec's UCBSpec) differs only in the exploration rule.
+    """
+
+    def __init__(self, arms, objective="latency", prior_sd_fraction=0.25, seed=0):
+        import random as _random
+
+        self.arms = tuple(arms)
+        self.objective = objective
+        self.prior_sd_fraction = prior_sd_fraction
+        self._costs: dict[tuple, list[float]] = defaultdict(list)
+        self._rng = _random.Random(seed)
+
+    def exclude(self, key):
+        if key != (0, 0):
+            self.arms = tuple(arm for arm in self.arms if arm.key != key)
+
+    def update(self, action, measured, output):
+        key = "energy_j" if self.objective == "energy" else "latency_s"
+        if measured[key] is None or not output["tokens"]:
+            raise ValueError("ThompsonBandit requires measured cost and generated tokens.")
+        self._costs[action.key].append(measured[key] / len(output["tokens"]))
+
+    def choose(self):
+        for arm in self.arms:
+            if not self._costs[arm.key]:
+                return arm
+        # Noise = pooled within-arm SD (between-arm differences are the signal);
+        # before any arm has two samples, use a prior of prior_sd_fraction x mean.
+        residuals = [
+            c - mean(self._costs[arm.key])
+            for arm in self.arms
+            for c in self._costs[arm.key]
+            if len(self._costs[arm.key]) > 1
+        ]
+        scale = mean(c for arm in self.arms for c in self._costs[arm.key])
+        if len(residuals) > 2:
+            noise = (sum(r * r for r in residuals) / (len(residuals) - 1)) ** 0.5
+        else:
+            noise = self.prior_sd_fraction * scale
+        noise = max(noise, 1e-9)
+
+        def sample(arm):
+            values = self._costs[arm.key]
+            return self._rng.gauss(mean(values), noise / sqrt(len(values)))
+
+        return min(self.arms, key=sample)
+
+    def summary(self):
+        return {str(k): {"mean": mean(v), "n": len(v)} for k, v in self._costs.items() if v}
+
+
+class Exp3Bandit:
+    """EXP3 over arms (BanditSpec's EXP3Spec), robust to non-stationary costs.
+
+    Reward = (max seen cost - cost) / (max - min seen cost) in [0, 1], so the
+    small relative cost gaps between arms still separate their weights.
+    """
+
+    def __init__(self, arms, objective="latency", gamma=0.1, seed=0):
+        import random as _random
+
+        self.arms = tuple(arms)
+        self.objective = objective
+        self.gamma = gamma
+        self._weights = {arm.key: 1.0 for arm in self.arms}
+        self._rng = _random.Random(seed)
+        self._seen: list[float] = []
+        self._last_probs: dict[tuple, float] = {}
+        self._counts: dict[tuple, int] = defaultdict(int)
+
+    def exclude(self, key):
+        if key != (0, 0):
+            self.arms = tuple(arm for arm in self.arms if arm.key != key)
+            self._weights.pop(key, None)
+
+    def _probs(self):
+        total = sum(self._weights[a.key] for a in self.arms)
+        k = len(self.arms)
+        return {
+            a.key: (1 - self.gamma) * self._weights[a.key] / total + self.gamma / k
+            for a in self.arms
+        }
+
+    def choose(self):
+        probs = self._probs()
+        self._last_probs = probs
+        draw, cumulative = self._rng.random(), 0.0
+        for arm in self.arms:
+            cumulative += probs[arm.key]
+            if draw <= cumulative:
+                return arm
+        return self.arms[-1]
+
+    def update(self, action, measured, output):
+        key = "energy_j" if self.objective == "energy" else "latency_s"
+        if measured[key] is None or not output["tokens"]:
+            raise ValueError("Exp3Bandit requires measured cost and generated tokens.")
+        if action.key not in self._weights:
+            return
+        cost = measured[key] / len(output["tokens"])
+        self._seen.append(cost)
+        low, high = min(self._seen), max(self._seen)
+        reward = 0.5 if high == low else (high - cost) / (high - low)
+        prob = (self._last_probs or self._probs()).get(action.key) or self._probs()[action.key]
+        estimate = reward / prob
+        self._weights[action.key] *= math.exp(self.gamma * estimate / len(self.arms))
+        # renormalise to avoid overflow over long runs
+        top = max(self._weights.values())
+        for k in self._weights:
+            self._weights[k] /= top
+        self._counts[action.key] += 1
+
+    def summary(self):
+        probs = self._probs()
+        return {str(k): {"prob": probs.get(k), "n": n} for k, n in self._counts.items()}

@@ -186,13 +186,14 @@ def run_development_baseline_sweep(
             model, p_ids, limit=tokens, eos=eos, stop_criteria=criteria,
             tokenizer=tokenizer if stops else None,
         )
-        task_prompts.append({"task_id": t["id"], "ids": p_ids, "ref": ref_tokens, "stop": criteria})
+        task_prompts.append({"task_id": t["id"], "dataset": t.get("dataset", ""), "ids": p_ids,
+                             "ref": ref_tokens, "stop": criteria})
 
     # Per (action, repeat) accumulators. Actions are shuffled for every
     # (repeat, prompt) so no configuration systematically runs hotter or later.
     acc = {
         (a, r): {"tokens": 0, "lat": 0.0, "energy": 0.0 if meter.available else None,
-                 "runs": 0, "mismatches": 0}
+                 "runs": 0, "mismatches": 0, "requests": []}
         for a in actions for r in range(repeats)
     }
     rng = random.Random(seed)
@@ -222,6 +223,20 @@ def run_development_baseline_sweep(
                     cell["energy"] += measured["energy_j"]
                 if output["tokens"] != task_info["ref"]:
                     cell["mismatches"] += 1
+                cycles = output.get("cycles") or []
+                cell["requests"].append({
+                    "prompt_id": task_info["task_id"],
+                    "dataset": task_info["dataset"],
+                    "repeat": repeat,
+                    "energy_j": measured.get("energy_j"),
+                    "latency_s": measured["latency_s"],
+                    "generated_tokens": len(output["tokens"]),
+                    "prompt_tokens": len(task_info["ids"]),
+                    "cycles": len(cycles),
+                    "drafted_tokens": sum(len(c.get("draft", ())) for c in cycles),
+                    "accepted_drafts": sum(c.get("accepted", 0) for c in cycles),
+                    "greedy_match": output["tokens"] == task_info["ref"],
+                })
 
     for action in actions:
         cells = [acc[(action, r)] for r in range(repeats)]
@@ -251,6 +266,7 @@ def run_development_baseline_sweep(
                 "total_energy_j": total_energy,
                 "total_latency_s": total_lat,
                 "total_generated_tokens": total_gen_tokens,
+                "requests": [req for c in cells for req in c["requests"]],
             }
         )
 

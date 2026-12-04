@@ -216,6 +216,21 @@ class MismatchHandlingTests(unittest.TestCase):
         fc_rows = [r for r in report["rows"] if r["policy"] == "frozen_context"]
         self.assertTrue(len(fc_rows) > 0)
 
+    def test_published_baselines_headroom_and_task_stops_wired(self):
+        report, markdown = self._run(
+            "--published-baselines", "--headroom-arms", "--task-stops", "--include-del",
+            "--controller-study",
+        )
+        for name in ("thompson", "exp3", "dynamic_k", "arm_d4_k1", "arm_d12_k4"):
+            self.assertIn(name, report["aggregates"])
+            self.assertTrue(any(r["policy"] == name and r["split"] == "test" for r in report["rows"]))
+        dyn = [r for r in report["rows"] if r["policy"] == "dynamic_k"]
+        self.assertTrue(all(r["draft_length"] == 4 for r in dyn))
+        calib = {r["policy"] for r in report["rows"] if r["split"] == "calibration"}
+        self.assertIn("thompson_calibration", calib)
+        self.assertIn("exp3_calibration", calib)
+        self.assertTrue(report["arguments"]["task_stops"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,7 @@
 # Run from an *Administrator* PowerShell if you want the CPU (EMI) counter.
 
 param(
-    [ValidateSet("all", "probe", "sweep", "main", "analyze")]
+    [ValidateSet("all", "probe", "sweep", "main", "headroom", "analyze")]
     [string]$Stage = "all",
     [int]$Repeats = 2,
     [int]$Tokens = 256,
@@ -27,8 +27,13 @@ function Invoke-Py {
 }
 
 # 1. Which counters work? GPU (NVML) is required; CPU package (EMI) is optional.
+#    Also make sure the pinned GSM8K/HumanEval files are in the local cache
+#    (the split loader only reads the cache; run.source_file downloads them).
 $cpuFlag = @()
-if ($Stage -in "all", "probe", "main") {
+if ($Stage -in "all", "probe") {
+    Invoke-Py @("-c", "from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('gsm8k','test'); source_file('humaneval'); print('datasets cached')")
+}
+if ($Stage -in "all", "probe", "main", "headroom") {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.measurement", "--device", "cuda", "--energy-source", "nvml")
     & python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true') {
@@ -68,9 +73,23 @@ if ($Stage -in "all", "main") {
         "--idle-seconds", "2", "--idle-samples", "5",
         "--cooldown-seconds", "5",
         "--observer-pairs", "8",
-        "--include-del", "--controller-study",
+        "--include-del", "--controller-study", "--published-baselines",
         "--frozen-baseline", $frozen,
         "--output", "$out\p5_live.json"
+    ) + $cpuFlag)
+}
+
+# 3b. OPTIONAL held-out oracle: every fixed arm on 20 held-out prompts (about 1 h).
+#     The sweep already gives the development-set oracle at no extra GPU cost.
+if ($Stage -eq "headroom") {
+    Invoke-Py (@(
+        "-m", "hardware_aware_selective_feedback.run",
+        "--split-config", "configs\review_headroom.json",
+        "--device", "cuda", "--precision", "fp16",
+        "--tokens", "$Tokens", "--repeats", "2",
+        "--task-stops", "--task-quality", "--min-measure-seconds", "1.0",
+        "--headroom-arms", "--frozen-baseline", "$out\frozen_fixed_baseline.json",
+        "--output", "$out\headroom_run.json"
     ) + $cpuFlag)
 }
 
@@ -82,5 +101,16 @@ if ($Stage -in "all", "analyze") {
         "--report", "$out\p5_live.json", "--output", "$out\p7_paired.json")
     Invoke-Py @("-m", "hardware_aware_selective_feedback.review_analysis",
         "$out\p5_live.json", "--output", "$out\review_stats.json")
-    Write-Host "Done. Read $out\review_stats.md and $out\p6_controller.md" -ForegroundColor Green
+    if (Test-Path "$out\p4_sweep.json") {
+        Invoke-Py @("-m", "hardware_aware_selective_feedback.headroom",
+            "$out\p4_sweep.json", "--output", "$out\headroom_dev.json")
+        Invoke-Py @("-m", "hardware_aware_selective_feedback.energy_model",
+            "$out\p4_sweep.json", "--eval-report", "$out\p5_live.json",
+            "--output", "$out\energy_model.json")
+    }
+    if (Test-Path "$out\headroom_run.json") {
+        Invoke-Py @("-m", "hardware_aware_selective_feedback.headroom",
+            "$out\headroom_run.json", "--output", "$out\headroom_heldout.json")
+    }
+    Write-Host "Done. Read the .md files in $out" -ForegroundColor Green
 }
