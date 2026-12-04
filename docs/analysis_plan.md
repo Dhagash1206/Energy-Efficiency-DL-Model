@@ -1,0 +1,82 @@
+# Analysis plan (pre-registration)
+
+**Status:** fixed on Thursday 4 Dec 2026, before any confirmatory run. The git commit that adds this file is cited in the paper; any later change to this file is listed in the paper as a deviation, with its reason.
+
+**Study:** "Should Your Hardware Speculate? Calibrate-then-Decide for Energy-Efficient Self-Speculative Decoding" (LayerSkip Llama-3.2-1B; 7B only if access arrives).
+
+**Disclosure.** Before this plan was written, we had seen these T4 data: the development sweep (`p4_sweep.json`), the 90-s micro calibration, the headroom study and the INT8/INT4 sweeps. The T4 `main` run crashed before measuring anything held out (fixed in `5bfbf7a`). No held-out data from any device had been seen. The T4 development data are therefore **exploratory**. Everything below that uses held-out prompts, or any device other than the T4, is **confirmatory**.
+
+---
+
+## 1. Devices and energy boundaries
+
+| Device | Boundary (primary) | Secondary boundary |
+|---|---|---|
+| RTX 3050 Laptop | NVML GPU board energy | CPU package (EMI); battery discharge (boundary study) |
+| Tesla T4 (Kaggle) | NVML GPU board energy | none (host not visible; stated as a limitation) |
+| Intel Arc iGPU (Core Ultra 7 155H) | CPU package energy (EMI; includes the iGPU) | battery discharge |
+| Intel Core Ultra CPU | CPU package energy (EMI) | battery discharge |
+
+Idle power is measured for 60 s before each run (and again after it) with nothing else running. The mean of the two is subtracted (dynamic energy). Raw energy is reported too.
+
+## 2. Metrics
+
+- **Primary:** dynamic energy per committed token (J/token, idle subtracted), aggregated as total energy / total tokens over prompts.
+- **Secondary:** energy per request; latency per token; task quality (GSM8K exact match, HumanEval pass@1 scored offline in Docker).
+- Every per-token result is also reported per request, and once more with the runs that hit the token cap excluded (H10).
+
+## 3. Admission rule for speculative configurations (exactness)
+
+A configuration is *admissible* on a device if its output matches greedy ordinary decoding at the same precision.
+
+- **Primary rule (b): margin-explained.** A mismatch on a (configuration, prompt) pair is allowed only if the replay (`exactness_margins.py`) shows that the FP32 reference top-2 logit margin at the first diverging token is **< 0.5 logits**. Any other mismatch excludes the configuration on that device. A pair that cannot be replayed counts as unexplained.
+- **Sensitivity:** (a) strict, where any mismatch excludes the configuration; (c) task-equivalent, where a mismatch is allowed if the task answer is unchanged.
+- The T4 fixed baseline is frozen from the **development** sweep under rule (b) (`phase0.py --margins`). The T4 held-out `main` runs only after that decision is committed.
+
+## 4. Selection of the fixed baseline
+
+- The winner is the lowest J/token among admissible configurations on the development prompts.
+- **Stability:** 1,000 bootstrap resamples of the development prompts, with admissibility recomputed in each resample. Freeze the bootstrap winner if it wins in **≥ 60 %** of resamples. Otherwise, freeze the full-sample winner and report the tie with the shares.
+
+## 5. Calibrate-then-decide (the proposed method)
+
+1. Micro design: 6 configurations, (0,0), (4,1), (4,3), (8,2), (12,1) and (12,4), on 6 development prompts.
+2. Fit the five-parameter energy model (`energy_model.py`) and per-depth acceptance. Predict J/token on the 12-configuration grid.
+3. **Abstain** (choose ordinary decoding) if the predicted best configuration is not admissible under the primary rule on the calibration prompts, or if the 95 % bootstrap CI of its predicted saving against ordinary decoding includes 0.
+4. **Regret** = J/token of the chosen configuration / J/token of the sweep's admissible optimum − 1, measured on the sweep data. The calibration energy is reported separately, together with the break-even number of requests.
+5. **Per device, the calibration's decision is committed to git before that device's sweep runs** (commit hash in the paper).
+6. 7B (if access): the decision is predicted from the 1B T4 cost ratios scaled by model size and committed before the 7B sweep.
+
+## 6. Statistics
+
+- Prompts are the unit of analysis. Repeats are averaged within a prompt, and CIs come from a bootstrap over prompts (clustered; 10,000 resamples).
+- **Equivalence:** TOST with bounds of ±3 % J/token, α = 0.05.
+- **Difference:** paired sign-flip permutation test (10,000 permutations).
+- **Holm correction** over the primary family: (i) fixed vs ordinary, (ii) each controller vs fixed, (iii) calibrate-then-decide vs the sweep optimum.
+- Every null result is reported with its CI and the minimum detectable effect (MDE, 80 % power).
+- Analyses not listed here are labelled **exploratory**.
+
+## 7. Hypotheses and pre-written outcome text
+
+The result tables fill the slots `{…}`. The wording for both outcomes is fixed now.
+
+| # | Hypothesis and test | If confirmed | If not confirmed |
+|---|---|---|---|
+| H1 | The energy-optimal configuration differs across hardware classes (the admissible optimum is not the same on all devices, and the difference exceeds the selection-stability tie) | "The energy-optimal configuration depends on the hardware: {per-device optimum}. The cost model explains this by the ratio of draft to verify cost, {ratios}." | "One configuration, {config}, is optimal on all four classes. It is a portable default, and the cost model shows why the ratios {ratios} do not move the optimum." |
+| H2 | Self-speculation saves energy on at least one device (Holm-adjusted test of fixed vs ordinary, CI below 1) | "Self-speculation saves {x} % (95 % CI {ci}) on {devices}." | "Under full accounting, self-speculation of a 1B model saves no energy on any of four hardware classes (best ratio {r}, CI {ci}; MDE {mde})." Calibrate-then-decide is then judged on correct abstention. |
+| H3 | Calibrate-then-decide is within 2 % regret of the sweep optimum on ≥ 3 of 4 devices | "Within {regret} of the optimum on {n}/4 devices at {calib_energy} of the sweep's energy (break-even after {k} requests)." | "It fails on {devices} because {cause}. Regret {regret}; a calibration of {size} would have been needed." |
+| H4 | No adaptive controller beats the frozen fixed configuration (TOST ±3 %) | "Equivalent within ±3 %; the headroom ceiling is {h} %." | (a) "{controller} saves {x} % (CI {ci}) including its probe cost", or (b) "Inconclusive at n = {n}; MDE = {mde}." |
+| H5 | The T4 result "ordinary decoding wins" holds under all three admission rules | "The optimum changes sign across hardware." | "The apparent T4 flip came from the strict exactness filter. Under rule {rule} the winner is {config}." (admission-rule contribution) |
+| H6 | FP32 removes the T4 mismatches (`exact_in_fp32` for all replayed pairs) | "Exactness costs {x} % energy on the T4 (FP32 vs FP16)." | "{n} mismatches persist in FP32, so the cause lies in the implementation. These rows are excluded, and the cause is reported." |
+| H7 | The energy model fits each device (leave-one-prompt-out R² ≥ 0.9) and transfers (leave-one-device-out optimum within 2 % regret) | "Five parameters predict the optimum across hardware." | "The model fits per device only. Transfer fails with regret {regret}." |
+| H8 | The measurement boundary changes the policy ranking (3050 and iGPU: GPU-only vs package vs battery) | "GPU-only measurement changes the ranking: {example}." | "Rankings are the same under all boundaries, so GPU-only measurement is adequate for this question." |
+| H9 | (7B, if run) The pre-registered 7B decision is correct | "The prediction {decision} was confirmed." | "The prediction was wrong: {why}." / "Not run: no model access (limitation)." |
+| H10 | The conclusions are the same per token, per request, and without capped runs | "Conclusions are unchanged under all three views." | "For {task}, the per-request view changes {conclusion}. It is reported as primary for that task." |
+
+## 8. Abstract template
+
+> Self-speculative decoding is usually evaluated by speed. We ask whether it saves **energy**, and on which hardware. We measure LayerSkip Llama-3.2-1B on four hardware classes (laptop GPU, datacentre GPU, integrated GPU, CPU) under three energy boundaries, with greedy-exact checks and pre-registered hypotheses. {H2 sentence}. {H1 sentence}. We propose *calibrate-then-decide*, a 90-second calibration that fits a five-parameter cost model and either picks a configuration or abstains; {H3 sentence}. Adaptive controllers {H4 sentence}, against a measured headroom of {h} %. We also show that the exactness admission rule {H5 sentence}. Code, data and the pre-registration are released.
+
+## 9. Outputs
+
+All numbers in the paper are produced by scripts from the JSON results in `results/review/final/` and checked by the number audit (Day 2). No number is typed in by hand.
