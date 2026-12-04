@@ -10,7 +10,8 @@
 # Notebook cell:
 #   !find /kaggle/input -name kaggle_k2k3.sh -exec bash {} \;
 # or, without a dataset (code from GitHub):
-#   !git clone -q -b review_fixes https://github.com/Dhagash1206/Energy-Efficiency-DL-Model.git /kaggle/working/repo #      && CODE_DIR=/kaggle/working/repo bash /kaggle/working/repo/scripts/kaggle_k2k3.sh
+#   !git clone -q -b review_fixes https://github.com/Dhagash1206/Energy-Efficiency-DL-Model.git /kaggle/working/repo
+#      && CODE_DIR=/kaggle/working/repo bash /kaggle/working/repo/scripts/kaggle_k2k3.sh
 # Then "Save Version > Save & Run All (Commit)".
 #
 # Order matters (analysis_plan.md section 3): the T4 baseline is frozen from the
