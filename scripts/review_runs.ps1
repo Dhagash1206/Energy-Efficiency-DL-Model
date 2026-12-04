@@ -269,9 +269,13 @@ if ($Stage -in "all", "analyze") {
             "$out\headroom_run.json", "--output", "$out\headroom_heldout.json")
     }
     if (Test-Path "$out\p4_sweep.json") {
-        $measured = if (Test-Path "$out\headroom_heldout.json") { "$out\headroom_heldout.json" } else { "$out\headroom_dev.json" }
-        Invoke-Py @("-m", "hardware_aware_selective_feedback.headroom_theory",
-            "$out\p4_sweep.json", "--measured", $measured, "--output", "$out\headroom_theory.json")
+        # The CPU has no held-out main run, so neither measured headroom file exists there.
+        $ht = @("-m", "hardware_aware_selective_feedback.headroom_theory", "$out\p4_sweep.json",
+                "--output", "$out\headroom_theory.json")
+        foreach ($m in "$out\headroom_heldout.json", "$out\headroom_dev.json") {
+            if (Test-Path $m) { $ht += @("--measured", $m); break }
+        }
+        Invoke-Py $ht
     }
     if ((Test-Path "$out\micro_raw.json") -and (Test-Path "$out\p4_sweep.json")) {
         Invoke-Py @("-m", "hardware_aware_selective_feedback.micro_calibrate",
