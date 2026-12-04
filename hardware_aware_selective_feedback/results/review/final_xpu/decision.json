@@ -1,0 +1,70 @@
+{
+  "decision": "d0_k0",
+  "reason": "ordinary decoding is predicted cheapest among admissible configs",
+  "candidate": "d0_k0",
+  "candidate_predicted_saving": 0.0,
+  "saving_ci95": null,
+  "bootstraps_used": 500,
+  "excluded_inadmissible": [
+    "d4_k2",
+    "d4_k1",
+    "d4_k3",
+    "d8_k2",
+    "d8_k1",
+    "d8_k3",
+    "d4_k4",
+    "d8_k4",
+    "d12_k1",
+    "d12_k2",
+    "d12_k3",
+    "d12_k4"
+  ],
+  "calibration_prompts": [
+    "HumanEval/3",
+    "HumanEval/36",
+    "HumanEval/50",
+    "gsm8k-train-4730",
+    "gsm8k-train-6069",
+    "gsm8k-train-6323"
+  ],
+  "calibration_energy_j": 6844.272284995199,
+  "calibration_time_s": 415.05508720003127,
+  "prediction": {
+    "coefficients": {
+      "draft_layer_passes": 2.4604364120349542,
+      "verify_passes": 3.1312105962924632,
+      "draft_positions": 0.6046386005079398,
+      "prompt_tokens": -0.09792849756479294,
+      "intercept": 8.701822088389262
+    },
+    "alpha_by_depth": {
+      "4": 0.7111111111111111,
+      "8": 0.8226769320134971,
+      "12": 0.8682832305224595
+    },
+    "predicted_j_per_token": {
+      "d4_k1": 2.5597734924936835,
+      "d4_k2": 2.52996614875772,
+      "d4_k3": 2.6526583664387684,
+      "d4_k4": 2.845371375973525,
+      "d8_k1": 2.741606661075062,
+      "d8_k2": 2.737947534820401,
+      "d8_k3": 2.8426099952480186,
+      "d8_k4": 2.9964310768906186,
+      "d12_k1": 3.0043345645246853,
+      "d12_k2": 3.0797565821764974,
+      "d12_k3": 3.2155749310872164,
+      "d12_k4": 3.379918605315128,
+      "d0_k0": 3.14821625123535
+    },
+    "predicted_best": "d4_k2",
+    "calibration_energy_j": 6844.272284995199,
+    "calibration_time_s": 415.05508720003127,
+    "calibration_requests": 23
+  },
+  "device": "Intel Arc iGPU",
+  "micro_report": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\micro_raw.json",
+  "micro_report_sha256": "cdecb31f78aa42d13e446c010c133a204912a6f6bf339ae91de452ea7fc3daac",
+  "decided_at_utc": "2026-12-04T19:14:04+00:00",
+  "rule": "analysis_plan.md section 5"
+}
