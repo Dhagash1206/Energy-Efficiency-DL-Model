@@ -232,5 +232,20 @@ class MismatchHandlingTests(unittest.TestCase):
         self.assertTrue(report["arguments"]["task_stops"])
 
 
+class DynamicKDepthTests(unittest.TestCase):
+    def test_uses_frozen_depth_when_speculative(self):
+        from hardware_aware_selective_feedback.selector import Action
+
+        self.assertEqual(run.dynamic_k_depth(Action(8, 2)), 8)
+
+    def test_falls_back_when_frozen_is_ordinary_decoding(self):
+        # T4 run: the sweep froze d0_k0, and Action(0, 4) is invalid.
+        from hardware_aware_selective_feedback.selector import Action
+
+        depth = run.dynamic_k_depth(Action())
+        self.assertEqual(depth, run.DYNAMIC_K_FALLBACK_DEPTH)
+        Action(depth, 4)  # must not raise
+
+
 if __name__ == "__main__":
     unittest.main()

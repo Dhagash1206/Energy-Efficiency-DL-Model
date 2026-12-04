@@ -357,6 +357,16 @@ def run_one(
     return output, measured
 
 
+DYNAMIC_K_FALLBACK_DEPTH = 4
+
+
+def dynamic_k_depth(frozen_action):
+    """Exit depth for dynamic_k: the frozen depth, or the shallowest drafter when the
+    frozen baseline is ordinary decoding (as on hardware where no speculative config
+    beats it); in-request draft-length adaptation needs a drafter."""
+    return frozen_action.depth if frozen_action.depth > 0 else DYNAMIC_K_FALLBACK_DEPTH
+
+
 def prompt_context(prompt):
     """Coarse prompt type used to specialise the selector: dataset plus length bucket."""
     features = controller_study.extract_permitted_features(prompt, len(prompt["ids"]))
@@ -551,7 +561,7 @@ def main():
         action="store_true",
         help="Add published-style adaptive baselines: Thompson sampling (EESD), EXP3 "
         "(BanditSpec EXP3Spec) and dynamic_k (in-request draft-length adaptation at the "
-        "frozen depth). 'bandit' is the UCB baseline (BanditSpec UCBSpec).",
+        "frozen depth, or depth 4 if the frozen baseline is ordinary decoding). 'bandit' is the UCB baseline (BanditSpec UCBSpec).",
     )
     parser.add_argument(
         "--headroom-arms",
@@ -1028,7 +1038,7 @@ def main():
                 for extra_name, extra in extra_bandits.items():
                     policies.append((extra_name, extra.choose()))
                 if args.published_baselines:
-                    policies.append(("dynamic_k", Action(frozen_action.depth, 4)))
+                    policies.append(("dynamic_k", Action(dynamic_k_depth(frozen_action), 4)))
                 for arm in headroom_arms:
                     policies.append((f"arm_d{arm.depth}_k{arm.length}", arm))
                 rng.shuffle(policies)
