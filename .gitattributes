@@ -7,3 +7,4 @@
 # Preserve recorded artifacts and vendored files byte for byte.
 **/results/** -text whitespace=cr-at-eol
 hardware_aware_selective_feedback/vendor/** -text
+*.sh text eol=lf
