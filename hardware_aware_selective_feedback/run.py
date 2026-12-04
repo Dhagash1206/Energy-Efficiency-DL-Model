@@ -54,9 +54,32 @@ from hardware_aware_selective_feedback.gpu_clocks import pinned_gpu
 from hardware_aware_selective_feedback.graph_drafter import GraphDrafter
 from hardware_aware_selective_feedback.measurement import Meter
 from hardware_aware_selective_feedback.selector import Action, CostBandit, Selector
+from hardware_aware_selective_feedback.stopping import StopCriteria
 
-MODEL = "facebook/layerskip-llama3.2-1B"
-REVISION = "81deb0f88734409cca506bcefcfb5c6bd2667565"
+# Task stop strings (lm-evaluation-harness conventions). Applied identically to
+# every decoder through the committed-output stopping contract, so requests end
+# at a realistic answer boundary instead of always exhausting --tokens.
+TASK_STOP_STRINGS = {
+    "gsm8k": ("Question:", "\n\n\n"),
+    "humaneval": ("\nclass", "\ndef", "\n#", "\nif", "\nprint"),
+}
+
+
+def task_stop_criteria(dataset, eos, limit):
+    return StopCriteria(
+        eos_token_ids=tuple(eos),
+        stop_strings=TASK_STOP_STRINGS.get(dataset, ()),
+        max_tokens=limit,
+    )
+
+DEFAULT_MODEL = "facebook/layerskip-llama3.2-1B"
+DEFAULT_REVISION = "81deb0f88734409cca506bcefcfb5c6bd2667565"
+# Generalisation runs (e.g. facebook/layerskip-llama2-7B on a 16 GB GPU) set
+# LAYERSKIP_MODEL / LAYERSKIP_REVISION; the resolved snapshot hash is recorded.
+MODEL = os.environ.get("LAYERSKIP_MODEL", DEFAULT_MODEL)
+REVISION = os.environ.get(
+    "LAYERSKIP_REVISION", DEFAULT_REVISION if MODEL == DEFAULT_MODEL else "main"
+)
 DATASETS = {
     "gsm8k": (
         "openai/grade-school-math",
@@ -206,7 +229,7 @@ def load_model(device, precision="fp32", quantize=None, attn="auto", compile_mod
         except ImportError:
             raise RuntimeError("bitsandbytes is not installed. Run: pip install bitsandbytes")
     dtype = resolve_dtype(precision, device)
-    snapshot = CACHE / "hub" / "models--facebook--layerskip-llama3.2-1B" / "snapshots" / REVISION
+    snapshot = CACHE / "hub" / ("models--" + MODEL.replace("/", "--")) / "snapshots" / REVISION
     if not (snapshot / "model.safetensors").exists():
         try:
             snapshot = Path(
@@ -260,7 +283,7 @@ def load_model(device, precision="fp32", quantize=None, attn="auto", compile_mod
         # reduce-overhead removes per-step kernel-launch cost (~5-10% latency).
         # fullgraph=False because the speculative path has dynamic control flow.
         model = torch.compile(model, mode="reduce-overhead", fullgraph=False)
-    return model, tokenizer, REVISION
+    return model, tokenizer, snapshot.name
 
 
 def build_graph_drafters(model, depths, token_limit, max_draft_length):
@@ -289,6 +312,9 @@ def run_one(
     graph_drafters=None,
     stop_on_mismatch=True,
     observer_period=1,
+    stop_criteria=None,
+    tokenizer=None,
+    min_seconds=0.0,
 ):
     active_exits = tuple(d for d in action.observations if d != action.depth)
     # Observer hooks do not fire inside the graphed draft step, so observed
@@ -311,7 +337,10 @@ def run_one(
             eos=eos,
             adaptive_drafts=adaptive_drafts,
             graph_drafter=drafter,
-        )
+            stop_criteria=stop_criteria,
+            tokenizer=tokenizer,
+        ),
+        min_seconds,
     )
     output["greedy_match"] = reference is None or output["tokens"] == reference
     if not output["greedy_match"] and stop_on_mismatch:
@@ -349,6 +378,11 @@ def row(prompt, policy, action, output, measured, split, repeat=0, order=0):
         "static_idle_energy_j": measured.get("static_idle_energy_j"),
         "dynamic_energy_j": measured.get("dynamic_energy_j"),
         "idle_power_w": measured.get("idle_power_w"),
+        "measure_repetitions": measured.get("measure_repetitions", 1),
+        "cpu_energy_j": measured.get("secondary_energy_j"),
+        "cpu_energy_boundary": measured.get("secondary_boundary"),
+        "gpu_temp_c_start": measured.get("gpu_temp_c_start"),
+        "gpu_temp_c_end": measured.get("gpu_temp_c_end"),
         "energy_boundary": measured["boundary"],
         "energy_source": measured["source"],
         "energy_reason": measured["energy_reason"],
@@ -483,6 +517,33 @@ def main():
         help="Cap NVIDIA board power during the run (admin/root).",
     )
     parser.add_argument(
+        "--min-measure-seconds",
+        type=float,
+        default=None,
+        help="Repeat each deterministic request until this window elapses and report the "
+        "per-request mean (NVML updates too coarsely for sub-second requests). "
+        "Default: 1.0 with an energy counter, else 0.",
+    )
+    parser.add_argument(
+        "--cpu-energy-source",
+        choices=("none", "emi", "rapl"),
+        default="none",
+        help="Also read a host CPU-package counter (Windows EMI or Linux RAPL) over the "
+        "same window as the GPU counter.",
+    )
+    parser.add_argument(
+        "--task-stops",
+        action="store_true",
+        help="Apply task stop strings (GSM8K 'Question:', HumanEval top-level def/class/"
+        "if/print/#) to every decoder via the committed-output contract.",
+    )
+    parser.add_argument(
+        "--cooldown-seconds",
+        type=float,
+        default=0.0,
+        help="Sleep between held-out prompts so GPU temperature returns toward baseline.",
+    )
+    parser.add_argument(
         "--split-config",
         type=Path,
         default=None,
@@ -601,6 +662,14 @@ def main():
         return
     if args.objective == "energy" and not meter.available:
         parser.error("Energy requested but no working counter: " + str(meter.reason))
+    if args.min_measure_seconds is None:
+        args.min_measure_seconds = 1.0 if meter.available else 0.0
+    if args.min_measure_seconds < 0 or args.cooldown_seconds < 0:
+        parser.error("--min-measure-seconds and --cooldown-seconds must be nonnegative")
+    if args.cpu_energy_source != "none":
+        meter.secondary = Meter("cpu", args.cpu_energy_source)
+        if not meter.secondary.available:
+            parser.error("CPU energy counter unavailable: " + str(meter.secondary.reason))
     if args.idle_seconds and not meter.available:
         parser.error("Idle calibration requires an available energy counter")
     objective = (
@@ -659,6 +728,17 @@ def main():
         prompt["ids"] = tokenizer.encode(prompt["text"], add_special_tokens=True)
         if not args.task_quality:
             prompt["ids"] = prompt["ids"][:MAX_PROMPT_TOKENS]
+        prompt["stop"] = (
+            task_stop_criteria(prompt["dataset"], eos, args.tokens) if args.task_stops else None
+        )
+    stop_tokenizer = tokenizer if args.task_stops else None
+
+    def reference_tokens(prompt):
+        """Greedy reference under the same stop contract as every candidate decoder."""
+        return native_greedy(
+            model, prompt["ids"], args.tokens, eos,
+            stop_criteria=prompt["stop"], tokenizer=stop_tokenizer,
+        )
     selector = Selector(objective=objective, context_aware=args.context_selector)
     drafters = (
         build_graph_drafters(
@@ -712,7 +792,11 @@ def main():
         t_pre = time.perf_counter()
         if policy == "del":
             result = meter.run(
-                lambda: generate_del(model, prompt["ids"], args.tokens, eos, del_config)
+                lambda: generate_del(
+                    model, prompt["ids"], args.tokens, eos, del_config,
+                    stop_criteria=prompt["stop"], tokenizer=stop_tokenizer,
+                ),
+                args.min_measure_seconds,
             )
             result[0]["greedy_match"] = result[0]["tokens"] == reference
             if not result[0]["greedy_match"] and args.stop_on_mismatch:
@@ -730,6 +814,9 @@ def main():
                 drafters,
                 args.stop_on_mismatch,
                 args.observer_period,
+                stop_criteria=prompt["stop"],
+                tokenizer=stop_tokenizer,
+                min_seconds=args.min_measure_seconds,
             )
         t_post = time.perf_counter()
         overhead_s = max(0.0, (t_post - t_pre) - result[1]["latency_s"])
@@ -800,7 +887,7 @@ def main():
         # Calibrate base actions on the first prompt, then observer overhead
         # with executed same-prompt pairs across distinct calibration prompts.
         first = calibration[0]
-        ref = native_greedy(model, first["ids"], args.tokens, eos)
+        ref = reference_tokens(first)
         if args.idle_seconds:
             meter.calibrate_idle(args.idle_seconds, args.idle_samples)
         for arm in selector.arms:
@@ -816,7 +903,7 @@ def main():
             prompt = calibration[pair_index % len(calibration)]
             pair_prompt_ids.append(prompt["id"])
             reference = (
-                ref if prompt is first else native_greedy(model, prompt["ids"], args.tokens, eos)
+                ref if prompt is first else reference_tokens(prompt)
             )
             modes = [("selected", observed_arm), ("all", all_arm)]
             pair_rng.shuffle(modes)
@@ -845,7 +932,7 @@ def main():
 
         # Additional calibration prompts: update the online selector.
         for index, prompt in enumerate(calibration[1:]):
-            reference = native_greedy(model, prompt["ids"], args.tokens, eos)
+            reference = reference_tokens(prompt)
             action = selector.choose(
                 len(calibration) + len(heldout) * args.repeats - index, prompt_context(prompt)
             )
@@ -865,7 +952,7 @@ def main():
         request_index = 0
         total_requests = len(heldout) * args.repeats
         for prompt_index, prompt in enumerate(heldout):
-            reference = native_greedy(model, prompt["ids"], args.tokens, eos)
+            reference = reference_tokens(prompt)
             for repeat in range(args.repeats):
                 adaptive_action = selector.choose(
                     total_requests - request_index, prompt_context(prompt)
@@ -899,6 +986,8 @@ def main():
                         bandit.update(action, result[1], result[0])
                 request_index += 1
             print(f"Completed test prompt {prompt_index + 1}/{len(heldout)}", flush=True)
+            if args.cooldown_seconds:
+                time.sleep(args.cooldown_seconds)
     finally:
         try:
             cleanup.close()

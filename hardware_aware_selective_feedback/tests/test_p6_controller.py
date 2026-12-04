@@ -73,6 +73,27 @@ class TestPhaseP6ControllerStudy(unittest.TestCase):
         self.assertIn("Retain the development-selected fixed baseline", res["recommendation"])
         self.assertFalse(res["probe_economics"]["economic_justification"])
 
+    def test_probe_cost_read_from_paired_observer_deltas(self):
+        """Regression: run.py writes paired_observer_deltas, not observation_overhead."""
+        from hardware_aware_selective_feedback.controller_study import run_controller_study
+
+        exp = {
+            "aggregates": {
+                "fixed": {"runs": 2, "energy_j_per_token": 1.20, "total_generated_tokens": 64},
+                "adaptive": {"runs": 2, "energy_j_per_token": 1.25},
+            },
+            "paired_observer_deltas": [
+                {"mode": "selected_observe", "energy_delta_j": 6.0},
+                {"mode": "selected_observe", "energy_delta_j": 10.0},
+                {"mode": "always_observe", "energy_delta_j": 9.0},
+            ],
+        }
+        res = run_controller_study(exp)
+        econ = res["probe_economics"]
+        self.assertAlmostEqual(econ["probe_costs"]["selected_observe"]["median_j_per_request"], 8.0)
+        self.assertGreater(econ["decision"]["hurdle_cost_j"], 8.0)
+        self.assertAlmostEqual(econ["adaptive_minus_fixed_j_per_request"], 0.05 * 32)
+
 
 if __name__ == "__main__":
     unittest.main()

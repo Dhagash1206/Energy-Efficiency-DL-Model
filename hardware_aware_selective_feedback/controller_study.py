@@ -88,6 +88,63 @@ class FrozenContextSelector:
         return self.long_action
 
 
+def _median(values):
+    values = sorted(values)
+    if not values:
+        return None
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+
+def measured_probe_costs(experiment: Dict[str, Any]) -> Dict[str, Any]:
+    """Observer probe cost per request from same-prompt paired executions.
+
+    run.py stores these under ``paired_observer_deltas`` (observed minus
+    never_observe, J per request). The legacy ``observation_overhead`` key is
+    only read if present; older reports silently fell back to zero here, which
+    made the hurdle cost look like 0.0011 J instead of ~8 J.
+    """
+    legacy = experiment.get("observation_overhead") or {}
+    out = {}
+    for mode in ("selected_observe", "always_observe"):
+        deltas = [
+            d["energy_delta_j"]
+            for d in experiment.get("paired_observer_deltas") or []
+            if d.get("mode") == mode and d.get("energy_delta_j") is not None
+        ]
+        median = _median(deltas)
+        if median is None:
+            median = legacy.get(mode, {}).get("median_delta_per_request")
+        out[mode] = {"median_j_per_request": median, "pairs": len(deltas)}
+    return out
+
+
+def measured_decision_cost(experiment: Dict[str, Any]) -> Dict[str, Any]:
+    """Controller decision/update energy per adaptive request.
+
+    The ledger times work outside the generation meter (selection, updates).
+    It is converted to energy with the mean board power of the same adaptive
+    requests; this is an estimate, labelled as such in the report.
+    """
+    ledger = [e for e in experiment.get("cost_ledger") or [] if e.get("policy") == "adaptive"]
+    seconds = [e.get("overhead_latency_s") or 0.0 for e in ledger]
+    powers = [
+        e["generation_energy_j"] / e["generation_latency_s"]
+        for e in ledger
+        if e.get("generation_energy_j") is not None and e.get("generation_latency_s")
+    ]
+    power = sum(powers) / len(powers) if powers else None
+    median_s = _median(seconds)
+    if median_s is None or power is None:
+        return {"median_j_per_request": 0.0001, "method": "assumed default (no ledger)"}
+    return {
+        "median_j_per_request": median_s * power,
+        "median_overhead_s": median_s,
+        "mean_board_power_w": power,
+        "method": "ledger overhead seconds x mean adaptive board power (estimate)",
+    }
+
+
 def run_controller_study(experiment: Dict[str, Any]) -> Dict[str, Any]:
     """Perform formal controller ablation and economic probe analysis on experiment report."""
     aggregates = experiment.get("aggregates", {})
@@ -113,8 +170,13 @@ def run_controller_study(experiment: Dict[str, Any]) -> Dict[str, Any]:
                 "greedy_mismatches": aggregates[c].get("greedy_mismatches", 0),
             }
 
-    selected_delta = obs_overhead.get("selected_observe", {}).get("median_delta_per_request", 0.0)
-    rule = EconomicProbeDecisionRule(probe_cost_j=max(0.0, selected_delta))
+    probe_costs = measured_probe_costs(experiment)
+    selected_delta = probe_costs["selected_observe"]["median_j_per_request"]
+    decision_cost = measured_decision_cost(experiment)
+    rule = EconomicProbeDecisionRule(
+        probe_cost_j=max(0.0, selected_delta or 0.0),
+        decision_cost_j=decision_cost["median_j_per_request"],
+    )
 
     e_fixed = aggregates.get("fixed", {}).get("energy_j_per_token")
     e_adapt = aggregates.get("adaptive", {}).get("energy_j_per_token")
@@ -122,9 +184,18 @@ def run_controller_study(experiment: Dict[str, Any]) -> Dict[str, Any]:
     if e_fixed is not None and e_adapt is not None:
         adaptive_beats_fixed = e_adapt < e_fixed
 
-    estimated_saving = max(0.0, (e_fixed - e_adapt)) if (e_fixed and e_adapt) else 0.0
+    # Both sides of the hurdle are in J per request: convert the per-token
+    # adaptive-vs-fixed difference with the mean committed tokens per request.
+    fixed_agg = aggregates.get("fixed", {})
+    runs = fixed_agg.get("runs") or 0
+    tokens_per_request = (fixed_agg.get("total_generated_tokens") or 0) / runs if runs else 0.0
+    saving_per_request = (
+        (e_fixed - e_adapt) * tokens_per_request
+        if e_fixed is not None and e_adapt is not None
+        else 0.0
+    )
     buy_probe, probe_diag = rule.should_buy_probe(
-        estimated_saving_per_request_j=estimated_saving,
+        estimated_saving_per_request_j=saving_per_request,
         current_uncertainty=1.0,
     )
 
@@ -133,6 +204,10 @@ def run_controller_study(experiment: Dict[str, Any]) -> Dict[str, Any]:
         "adaptive_beats_fixed": adaptive_beats_fixed,
         "probe_economics": {
             "probe_cost_j": selected_delta,
+            "probe_costs": probe_costs,
+            "decision_cost": decision_cost,
+            "tokens_per_request": tokens_per_request,
+            "adaptive_minus_fixed_j_per_request": -saving_per_request,
             "decision": probe_diag,
             "economic_justification": buy_probe,
         },
@@ -172,6 +247,10 @@ def markdown_p6_report(study: Dict[str, Any]) -> str:
         "",
         "## Economic Probe Decision Rule",
         "",
+        f"- **Selected-observer probe cost (median paired delta):** {study['probe_economics']['probe_costs']['selected_observe']['median_j_per_request']} J/request",
+        f"- **All-observer probe cost (median paired delta):** {study['probe_economics']['probe_costs']['always_observe']['median_j_per_request']} J/request",
+        f"- **Controller decision cost:** {study['probe_economics']['decision_cost']['median_j_per_request']:.4f} J/request ({study['probe_economics']['decision_cost']['method']})",
+        f"- **Adaptive minus fixed:** {study['probe_economics']['adaptive_minus_fixed_j_per_request']:+.4f} J/request",
         f"- **Measured Probe Hurdle Cost:** {study['probe_economics']['decision']['hurdle_cost_j']:.4f} J",
         f"- **Expected Future Benefit:** {study['probe_economics']['decision']['expected_future_benefit_j']:.4f} J",
         f"- **Net Expected Gain:** {study['probe_economics']['decision']['net_expected_gain_j']:.4f} J",

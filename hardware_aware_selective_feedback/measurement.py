@@ -16,6 +16,11 @@ from pathlib import Path
 import torch
 
 
+def _comparable(result):
+    """Repeated requests must commit identical tokens; diagnostics may differ."""
+    return result.get("tokens") if isinstance(result, dict) else result
+
+
 class Meter:
     def __init__(
         self,
@@ -40,6 +45,9 @@ class Meter:
         self.reason = None
         self.idle_power_w = None
         self.idle_calibration = None
+        # Optional second Meter (e.g. Windows EMI / RAPL CPU package) read on the
+        # same window, so host CPU energy is reported next to GPU board energy.
+        self.secondary = None
         if energy_source not in ("auto", "none", "nvml", "rapl", "emi", "file"):
             raise ValueError("Unknown energy source")
         if energy_source == "file" or counter_file is not None:
@@ -288,6 +296,15 @@ class Meter:
             return (after - before) * self.unit_scale
         return None
 
+    def gpu_temperature(self):
+        """GPU core temperature in Celsius when NVML is active, else None (thermal audit)."""
+        if self.backend != "nvml":
+            return None
+        try:
+            return int(self.nvml.nvmlDeviceGetTemperature(self.handle, 0))
+        except Exception:  # noqa: BLE001 - temperature is diagnostic only
+            return None
+
     def sync(self):
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
@@ -320,24 +337,55 @@ class Meter:
         }
         return self.idle_calibration
 
-    def run(self, function):
+    def run(self, function, min_seconds=0.0):
+        """Measure `function`, repeating it until `min_seconds` have elapsed.
+
+        Cumulative counters such as NVML update only every few tens of
+        milliseconds, so a sub-second request reads as a few coarse steps.
+        Repeating a deterministic request and dividing by the repetition count
+        gives a per-request value with less quantization noise. Every
+        repetition must return identical output.
+        """
         self.sync()
+        temp_start = self.gpu_temperature()
+        secondary_before = self.secondary.counter() if self.secondary is not None else None
         before = self.counter()
         start = time.perf_counter()
+        repetitions = 0
         try:
-            result = function()
+            while True:
+                result = function()
+                repetitions += 1
+                if repetitions == 1:
+                    first = result
+                elif _comparable(result) != _comparable(first):
+                    raise RuntimeError("Repeated measurement produced different output")
+                self.sync()
+                if time.perf_counter() - start >= min_seconds:
+                    break
         finally:
             self.sync()
         elapsed = time.perf_counter() - start
         after = self.counter()
         energy = self._joules(before, after) if self.available else None
         idle = self.idle_power_w * elapsed if self.idle_power_w is not None else None
-        return result, {
-            "latency_s": elapsed,
-            "energy_j": energy,
-            "static_idle_energy_j": idle if energy is not None else None,
-            "dynamic_energy_j": energy - idle if energy is not None and idle is not None else None,
+        per = (lambda value: None if value is None else value / repetitions)
+        secondary = None
+        if self.secondary is not None and secondary_before is not None:
+            secondary_after = self.secondary.counter()
+            secondary = self.secondary._joules(secondary_before, secondary_after)
+        return first, {
+            "latency_s": elapsed / repetitions,
+            "energy_j": per(energy),
+            "static_idle_energy_j": per(idle) if energy is not None else None,
+            "dynamic_energy_j": per(energy - idle) if energy is not None and idle is not None else None,
             "idle_power_w": self.idle_power_w,
+            "measure_repetitions": repetitions,
+            "measure_window_s": elapsed,
+            "secondary_energy_j": per(secondary),
+            "secondary_boundary": self.secondary.scope if self.secondary is not None else None,
+            "gpu_temp_c_start": temp_start,
+            "gpu_temp_c_end": self.gpu_temperature(),
             "boundary": self.scope if self.available else "unavailable",
             "energy_reason": self.reason,
             "source": self.source,
@@ -353,9 +401,13 @@ class Meter:
             "rapl_zones": [name for _, _, name in self.zones],
             "emi_channels": list(self.emi_channel_names),
             "idle_calibration": self.idle_calibration,
+            "secondary": self.secondary.describe() if self.secondary is not None else None,
         }
 
     def close(self):
+        if self.secondary is not None:
+            self.secondary.close()
+            self.secondary = None
         if self.emi_channels:
             for handle in {channel[0] for channel in self.emi_channels}:
                 self.emi_kernel.CloseHandle(handle)

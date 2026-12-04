@@ -23,14 +23,14 @@ class MeasurementTests(unittest.TestCase):
                 ),
                 patch(
                     "hardware_aware_selective_feedback.measurement.time.perf_counter",
-                    side_effect=[0, 2],
+                    side_effect=[0, 2, 2],
                 ),
             ):
                 calibration = meter.calibrate_idle(2, 1)
             self.assertEqual(calibration["power_w"], 2)
             with patch(
                 "hardware_aware_selective_feedback.measurement.time.perf_counter",
-                side_effect=[10, 13],
+                side_effect=[10, 13, 13],
             ):
                 _, measured = meter.run(lambda: path.write_text("19"))
             self.assertEqual(measured["energy_j"], 5)

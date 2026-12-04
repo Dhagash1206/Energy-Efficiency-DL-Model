@@ -7,6 +7,8 @@ named anchors (d4/k3, d8/k3, d12/k3), and includes competitive upstream baseline
 
 import datetime
 import json
+import statistics
+import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -143,6 +145,9 @@ def run_development_baseline_sweep(
     tokens: int = 128,
     repeats: int = 1,
     objective: str = "energy_j_per_token",
+    task_stops: bool = False,
+    min_seconds: float = 0.0,
+    seed: int = 42,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Execute fixed configuration sweep on development/calibration prompts only.
 
@@ -165,63 +170,84 @@ def run_development_baseline_sweep(
             )
 
     sweep_records: List[Dict[str, Any]] = []
+    stops = None
+    if task_stops:
+        from hardware_aware_selective_feedback.run import task_stop_criteria
+
+        stops = task_stop_criteria
 
     # Encode calibration tasks and generate reference tokens
     task_prompts = []
     for t in calibration_tasks:
         p_text = t.get("prompt") or t.get("text", "")
         p_ids = tokenizer.encode(p_text, add_special_tokens=True)[:256]
-        ref_tokens = native_greedy(model, p_ids, limit=tokens, eos=eos)
-        task_prompts.append({"task_id": t["id"], "ids": p_ids, "ref": ref_tokens})
+        criteria = stops(t.get("dataset", ""), eos, tokens) if stops else None
+        ref_tokens = native_greedy(
+            model, p_ids, limit=tokens, eos=eos, stop_criteria=criteria,
+            tokenizer=tokenizer if stops else None,
+        )
+        task_prompts.append({"task_id": t["id"], "ids": p_ids, "ref": ref_tokens, "stop": criteria})
 
-    for action in actions:
-        mismatches = 0
-        total_gen_tokens = 0
-        total_lat = 0.0
-        total_energy = 0.0 if meter.available else None
-        runs = 0
-
+    # Per (action, repeat) accumulators. Actions are shuffled for every
+    # (repeat, prompt) so no configuration systematically runs hotter or later.
+    acc = {
+        (a, r): {"tokens": 0, "lat": 0.0, "energy": 0.0 if meter.available else None,
+                 "runs": 0, "mismatches": 0}
+        for a in actions for r in range(repeats)
+    }
+    rng = random.Random(seed)
+    for repeat in range(repeats):
         for task_info in task_prompts:
-            p_ids = task_info["ids"]
-            ref_tokens = task_info["ref"]
-
-            for _ in range(repeats):
+            order = list(actions)
+            rng.shuffle(order)
+            for action in order:
                 output, measured = meter.run(
                     lambda: generate(
                         model,
-                        p_ids,
+                        task_info["ids"],
                         tokens,
                         action.depth,
                         action.length,
                         eos=eos,
-                    )
+                        stop_criteria=task_info["stop"],
+                        tokenizer=tokenizer if stops else None,
+                    ),
+                    min_seconds,
                 )
-                runs += 1
-                gen_toks = len(output["tokens"])
-                total_gen_tokens += gen_toks
-                total_lat += measured["latency_s"]
-                if meter.available and measured.get("energy_j") is not None:
-                    total_energy = (total_energy or 0.0) + measured["energy_j"]
+                cell = acc[(action, repeat)]
+                cell["runs"] += 1
+                cell["tokens"] += len(output["tokens"])
+                cell["lat"] += measured["latency_s"]
+                if cell["energy"] is not None and measured.get("energy_j") is not None:
+                    cell["energy"] += measured["energy_j"]
+                if output["tokens"] != task_info["ref"]:
+                    cell["mismatches"] += 1
 
-                # Strict exact-output check
-                if output["tokens"] != ref_tokens:
-                    mismatches += 1
-
-        lat_per_tok = (total_lat / total_gen_tokens) if total_gen_tokens > 0 else 0.0
-        energy_per_tok = (
-            (total_energy / total_gen_tokens)
-            if (total_energy is not None and total_gen_tokens > 0)
-            else None
+    for action in actions:
+        cells = [acc[(action, r)] for r in range(repeats)]
+        total_gen_tokens = sum(c["tokens"] for c in cells)
+        total_lat = sum(c["lat"] for c in cells)
+        total_energy = (
+            sum(c["energy"] for c in cells) if all(c["energy"] is not None for c in cells) else None
         )
-
+        per_repeat = [
+            c["energy"] / c["tokens"] for c in cells if c["energy"] is not None and c["tokens"]
+        ]
         sweep_records.append(
             {
                 "depth": action.depth,
                 "draft_length": action.length,
-                "runs": runs,
-                "greedy_mismatches": mismatches,
-                "latency_s_per_token": lat_per_tok,
-                "energy_j_per_token": energy_per_tok,
+                "runs": sum(c["runs"] for c in cells),
+                "repeats": repeats,
+                "greedy_mismatches": sum(c["mismatches"] for c in cells),
+                "latency_s_per_token": total_lat / total_gen_tokens if total_gen_tokens else 0.0,
+                "energy_j_per_token": (
+                    total_energy / total_gen_tokens
+                    if total_energy is not None and total_gen_tokens
+                    else None
+                ),
+                "energy_j_per_token_by_repeat": per_repeat,
+                "energy_j_per_token_sd": statistics.stdev(per_repeat) if len(per_repeat) > 1 else None,
                 "total_energy_j": total_energy,
                 "total_latency_s": total_lat,
                 "total_generated_tokens": total_gen_tokens,
@@ -247,8 +273,8 @@ def markdown_p4_report(manifest: Dict[str, Any], sweep_records: List[Dict[str, A
         "",
         "## Evaluated Candidates",
         "",
-        "| Candidate | Depth | Draft Length | Runs | Mismatches | Latency (s/tok) | Energy (J/tok) | Valid Winner |",
-        "|---|---:|---:|---:|---:|---:|---:|:---:|",
+        "| Candidate | Depth | Draft Length | Runs | Mismatches | Latency (s/tok) | Energy (J/tok) | SD across repeats | Valid Winner |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|:---:|",
     ]
     for c in sorted(
         sweep_records,
@@ -266,8 +292,10 @@ def markdown_p4_report(manifest: Dict[str, Any], sweep_records: List[Dict[str, A
         l_str = (
             f"{c['latency_s_per_token']:.6f}" if c.get("latency_s_per_token") is not None else "N/A"
         )
+        sd = c.get("energy_j_per_token_sd")
+        sd_str = f"{sd:.4f}" if sd is not None else "n/a"
         lines.append(
-            f"| `{name}` | {d} | {k} | {c['runs']} | {c['greedy_mismatches']} | {l_str} | {e_str} | {valid} |"
+            f"| `{name}` | {d} | {k} | {c['runs']} | {c['greedy_mismatches']} | {l_str} | {e_str} | {sd_str} | {valid} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -284,6 +312,10 @@ def main():
     parser.add_argument("--depths", type=int, nargs="+", default=[4, 8, 12])
     parser.add_argument("--lengths", type=int, nargs="+", default=[1, 2, 3, 4])
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--task-stops", action="store_true",
+                        help="Apply task stop strings to reference and candidates (see run.py).")
+    parser.add_argument("--min-measure-seconds", type=float, default=1.0,
+                        help="Repeat each request until this window elapses (NVML resolution).")
     parser.add_argument("--objective", default="energy_j_per_token")
     parser.add_argument(
         "--output-frozen",
@@ -320,6 +352,8 @@ def main():
             tokens=args.tokens,
             repeats=args.repeats,
             objective=args.objective,
+            task_stops=args.task_stops,
+            min_seconds=args.min_measure_seconds,
         )
 
     # Save frozen baseline state
