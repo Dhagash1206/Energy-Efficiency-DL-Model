@@ -1,0 +1,46 @@
+{
+  "coefficients": {
+    "draft_layer_passes": 1.0920967508102115,
+    "verify_passes": 1.4647076109240282,
+    "draft_positions": 0.27342437025107275,
+    "prompt_tokens": -0.03267526702520067,
+    "intercept": 3.50256921067306
+  },
+  "alpha_by_depth": {
+    "4": 0.7677928166267846,
+    "8": 0.8095186984900813,
+    "12": 0.9297879529216639
+  },
+  "predicted_j_per_token": {
+    "d4_k1": 1.1494127906519054,
+    "d4_k2": 1.096720433993102,
+    "d4_k3": 1.1164256488327282,
+    "d4_k4": 1.1679086189473156,
+    "d8_k1": 1.2740614659390388,
+    "d8_k2": 1.2709183117904532,
+    "d8_k3": 1.3214936559938164,
+    "d8_k4": 1.3965376087916628,
+    "d12_k1": 1.3368697410379182,
+    "d12_k2": 1.3178744076348208,
+    "d12_k3": 1.329720447216798,
+    "d12_k4": 1.3544550869592642,
+    "d0_k0": 1.4764553143768333
+  },
+  "predicted_best": "d4_k2",
+  "calibration_energy_j": 3699.924066666667,
+  "calibration_time_s": 54.41703663466661,
+  "calibration_requests": 33,
+  "sweep_winner": "d4_k2",
+  "sweep_winner_j_per_token": 1.0555912654777304,
+  "predicted_config_measured_j_per_token": 1.0555912654777304,
+  "regret_j_per_token": 0.0,
+  "regret_relative": 0.0,
+  "predicted_rank_of_winner": 1,
+  "measured_rank_of_prediction": 1,
+  "spearman_rank": NaN,
+  "sweep_energy_j": 48419.08262976187,
+  "sweep_time_s": 711.5199696962818,
+  "tuning_energy_saved_j": 44719.1585630952,
+  "tuning_energy_ratio": 0.07641458420346911,
+  "requests_until_regret_repays_saving": null
+}

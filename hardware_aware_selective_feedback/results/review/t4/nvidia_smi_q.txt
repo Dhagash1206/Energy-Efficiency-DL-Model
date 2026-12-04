@@ -1,7 +1,7 @@
 
 ==============NVSMI LOG==============
 
-Timestamp                                              : Fri Dec  4 08:57:07 2026
+Timestamp                                              : Fri Dec  4 14:21:55 2026
 Driver Version                                         : 580.178.04
 CUDA Version                                           : 13.0
 
@@ -23,9 +23,9 @@ GPU 00000000:00:04.0
     Driver Model
         Current                                        : N/A
         Pending                                        : N/A
-    Serial Number                                      : 1561820010332
-    GPU UUID                                           : GPU-2af989ac-9d54-647c-1332-bfbac901b11c
-    GPU PDI                                            : 0xcfc90ac3bd09a509
+    Serial Number                                      : 1562121002474
+    GPU UUID                                           : GPU-e351d85f-93da-e6d0-c61e-dd77a70ddfce
+    GPU PDI                                            : 0x9a22b8cae35389b5
     Minor Number                                       : 0
     VBIOS Version                                      : 90.04.A7.00.01
     MultiGPU Board                                     : No
@@ -73,8 +73,8 @@ GPU 00000000:00:04.0
         GPU Link Info
             PCIe Generation
                 Max                                    : 3
-                Current                                : 1
-                Device Current                         : 1
+                Current                                : 3
+                Device Current                         : 3
                 Device Max                             : 3
                 Host Max                               : N/A
             Link Width
@@ -90,7 +90,7 @@ GPU 00000000:00:04.0
         Atomic Caps Outbound                           : N/A
         Atomic Caps Inbound                            : N/A
     Fan Speed                                          : N/A
-    Performance State                                  : P8
+    Performance State                                  : P0
     Clocks Event Reasons
         Idle                                           : Active
         Applications Clocks Setting                    : Not Active
@@ -102,7 +102,7 @@ GPU 00000000:00:04.0
         SW Thermal Slowdown                            : Not Active
         Display Clock Setting                          : Not Active
     Clocks Event Reasons Counters
-        SW Power Capping                               : 3493259 us
+        SW Power Capping                               : 213461 us
         Sync Boost                                     : 0 us
         SW Thermal Slowdown                            : 0 us
         HW Thermal Slowdown                            : 0 us
@@ -160,7 +160,7 @@ GPU 00000000:00:04.0
         Pending Page Blacklist                         : No
     Remapped Rows                                      : N/A
     Temperature
-        GPU Current Temp                               : 67 C
+        GPU Current Temp                               : 72 C
         GPU T.Limit Temp                               : N/A
         GPU Shutdown Temp                              : 96 C
         GPU Slowdown Temp                              : 93 C
@@ -170,7 +170,7 @@ GPU 00000000:00:04.0
         Memory Max Operating Temp                      : N/A
     GPU Power Readings
         Average Power Draw                             : N/A
-        Instantaneous Power Draw                       : 15.61 W
+        Instantaneous Power Draw                       : 28.90 W
         Current Power Limit                            : 70.00 W
         Requested Power Limit                          : 70.00 W
         Default Power Limit                            : 70.00 W
@@ -194,7 +194,7 @@ GPU 00000000:00:04.0
     Clocks
         Graphics                                       : 300 MHz
         SM                                             : 300 MHz
-        Memory                                         : 405 MHz
+        Memory                                         : 5000 MHz
         Video                                          : 540 MHz
     Applications Clocks
         Graphics                                       : 585 MHz
@@ -248,9 +248,9 @@ GPU 00000000:00:05.0
     Driver Model
         Current                                        : N/A
         Pending                                        : N/A
-    Serial Number                                      : 1561820005657
-    GPU UUID                                           : GPU-bc1092d6-a9e4-8fb9-9686-79509f40b809
-    GPU PDI                                            : 0x3afcfad96b576d44
+    Serial Number                                      : 1563221027566
+    GPU UUID                                           : GPU-2efbd191-2496-5bd5-57c4-1d2c22887252
+    GPU PDI                                            : 0x1dfa40644bf2892
     Minor Number                                       : 1
     VBIOS Version                                      : 90.04.A7.00.01
     MultiGPU Board                                     : No
@@ -385,7 +385,7 @@ GPU 00000000:00:05.0
         Pending Page Blacklist                         : No
     Remapped Rows                                      : N/A
     Temperature
-        GPU Current Temp                               : 36 C
+        GPU Current Temp                               : 34 C
         GPU T.Limit Temp                               : N/A
         GPU Shutdown Temp                              : 96 C
         GPU Slowdown Temp                              : 93 C
@@ -395,7 +395,7 @@ GPU 00000000:00:05.0
         Memory Max Operating Temp                      : N/A
     GPU Power Readings
         Average Power Draw                             : N/A
-        Instantaneous Power Draw                       : 10.46 W
+        Instantaneous Power Draw                       : 12.33 W
         Current Power Limit                            : 70.00 W
         Requested Power Limit                          : 70.00 W
         Default Power Limit                            : 70.00 W

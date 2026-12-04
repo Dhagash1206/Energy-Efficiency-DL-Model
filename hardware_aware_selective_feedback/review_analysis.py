@@ -37,6 +37,19 @@ DEFAULT_COMPARISONS = (
     ("frozen_context", "fixed"),
     ("del", "fixed"),
 )
+# Pre-registered primary family (analysis_plan.md section 6): fixed vs ordinary and
+# every controller vs the frozen fixed configuration. Holm-corrected together.
+PRIMARY_COMPARISONS = (
+    ("fixed", "ordinary"),
+    ("adaptive", "fixed"),
+    ("bandit", "fixed"),
+    ("thompson", "fixed"),
+    ("exp3", "fixed"),
+    ("dynamic_k", "fixed"),
+    ("frozen_context", "fixed"),
+    ("del", "fixed"),
+)
+PRIMARY_MARGIN = 0.03  # TOST bound on the J/token ratio, analysis_plan.md section 6
 HOST_POWERS_W = (0.0, 15.0, 30.0, 45.0)
 
 
@@ -226,6 +239,83 @@ def compare(
     }
 
 
+def primary_ratio(rows, candidate, baseline, energy_key="dynamic_energy_j", exclude_capped=False,
+                  samples=4000, seed=7) -> Dict[str, Any]:
+    """Pre-registered primary metric: J/token as total energy / total tokens.
+
+    Ratio candidate / baseline over matched (prompt, repeat) pairs; 95 % and 90 %
+    CIs by bootstrapping prompts (all repeats of a prompt move together).
+    Verdict: better if the 95 % CI is below 1, worse if above 1, equivalent if
+    the 90 % CI lies inside 1 +/- PRIMARY_MARGIN (TOST), else inconclusive.
+    """
+    table = {(r["policy"], r["_cluster"], r.get("repeat", 0)): r for r in rows}
+    clusters = defaultdict(lambda: [0.0, 0, 0.0, 0])  # cand E, cand T, base E, base T
+    for r in rows:
+        if r["policy"] != candidate:
+            continue
+        b = table.get((baseline, r["_cluster"], r.get("repeat", 0)))
+        if b is None or r.get(energy_key) is None or b.get(energy_key) is None:
+            continue
+        if exclude_capped and (r.get("hit_token_limit") or b.get("hit_token_limit")):
+            continue
+        c = clusters[r["_cluster"]]
+        c[0] += r[energy_key]; c[1] += r["generated_tokens"]
+        c[2] += b[energy_key]; c[3] += b["generated_tokens"]
+    if not clusters:
+        return {"candidate": candidate, "baseline": baseline, "error": "no matched pairs"}
+    values = list(clusters.values())
+
+    def ratio(sample):
+        ce, ct, be, bt = (sum(v[i] for v in sample) for i in range(4))
+        return (ce / ct) / (be / bt) if ct and bt and be else float("nan")
+
+    point = ratio(values)
+    rng = random.Random(seed)
+    n = len(values)
+    boots = sorted(ratio([values[rng.randrange(n)] for _ in range(n)]) for _ in range(samples))
+    ci95 = (_percentile(boots, 0.025), _percentile(boots, 0.975))
+    ci90 = (_percentile(boots, 0.05), _percentile(boots, 0.95))
+    # Two-sided bootstrap p-value for ratio = 1.
+    p = min(1.0, 2 * min(sum(b >= 1 for b in boots), sum(b <= 1 for b in boots)) / samples)
+    if ci95[1] < 1:
+        verdict = "candidate better"
+    elif ci95[0] > 1:
+        verdict = "candidate worse"
+    elif 1 - PRIMARY_MARGIN < ci90[0] and ci90[1] < 1 + PRIMARY_MARGIN:
+        verdict = f"equivalent within +/-{PRIMARY_MARGIN:.0%}"
+    else:
+        verdict = "inconclusive"
+    return {"candidate": candidate, "baseline": baseline, "energy": energy_key,
+            "exclude_capped": exclude_capped, "prompts": n, "ratio": point,
+            "saving": 1 - point, "ci95": list(ci95), "ci90": list(ci90), "p_bootstrap": p,
+            "verdict": verdict}
+
+
+def holm(results: List[Dict[str, Any]]) -> None:
+    """Holm step-down adjustment of p_bootstrap, in place (key p_holm)."""
+    valid = sorted((r for r in results if "p_bootstrap" in r), key=lambda r: r["p_bootstrap"])
+    m, running = len(valid), 0.0
+    for i, r in enumerate(valid):
+        running = max(running, min(1.0, (m - i) * r["p_bootstrap"]))
+        r["p_holm"] = running
+        # A CI that excludes 1 is only called a difference if it survives Holm.
+        if r["verdict"].startswith("candidate") and running >= 0.05:
+            r["verdict"] += " (nominal only; Holm p >= 0.05)"
+
+
+def primary_analysis(rows, samples=4000) -> Dict[str, Any]:
+    policies = {r["policy"] for r in rows}
+    family = [(c, b) for c, b in PRIMARY_COMPARISONS if c in policies and b in policies]
+    out = {}
+    for label, kwargs in (("dynamic", {"energy_key": "dynamic_energy_j"}),
+                          ("raw", {"energy_key": "energy_j"}),
+                          ("dynamic_no_cap", {"energy_key": "dynamic_energy_j", "exclude_capped": True})):
+        results = [primary_ratio(rows, c, b, samples=samples, **kwargs) for c, b in family]
+        holm(results)
+        out[label] = results
+    return out
+
+
 def length_and_thermal_summary(rows) -> Dict[str, Any]:
     out = {}
     by_dataset = defaultdict(list)
@@ -236,7 +326,12 @@ def length_and_thermal_summary(rows) -> Dict[str, Any]:
         lengths = sorted(r["generated_tokens"] for r in group)
         reasons = defaultdict(int)
         for r in group:
-            reasons[r.get("finish_reason") or "unknown"] += 1
+            # The decoders do not set finish_reason (run.py defaults it to "length"),
+            # so use the explicit cap flag when it was recorded.
+            if "hit_token_limit" in r:
+                reasons["token cap" if r["hit_token_limit"] else "stop/EOS"] += 1
+            else:
+                reasons[r.get("finish_reason") or "unknown"] += 1
         out[dataset] = {
             "requests": len(group),
             "median_tokens": statistics.median(lengths),
@@ -284,6 +379,7 @@ def analyze(reports, comparisons=DEFAULT_COMPARISONS, margin_fraction=0.05, samp
         for d in datasets
     }
     result["realism_and_thermal"] = length_and_thermal_summary(rows)
+    result["primary"] = primary_analysis(rows, samples)
     return result
 
 
@@ -297,8 +393,32 @@ def markdown(result: Dict[str, Any]) -> str:
         "",
         "Differences are baseline minus candidate (positive = candidate saves). Clusters are",
         "prompts (per report). p = exact/MC sign-flip permutation test on cluster means.",
-        "TOST uses a +/- margin of 5% of the baseline mean; MDE = smallest difference",
+        f"TOST uses a +/- margin of {result.get('margin_fraction', 0.03):.0%} of the baseline mean; "
+        "MDE = smallest difference",
         "detectable with 80% power at this sample size.",
+        "",
+        "## Primary metric (analysis_plan.md section 2): J/token = total energy / total tokens",
+        "",
+        "Ratio candidate / baseline (< 1 = candidate saves). 95 % CI by prompt bootstrap;",
+        f"equivalent = 90 % CI inside 1 +/- {PRIMARY_MARGIN:.0%}; p = bootstrap, Holm over the family.",
+        "",
+    ]
+    titles = {"dynamic": "Dynamic energy (idle subtracted), primary",
+              "raw": "Raw GPU board energy",
+              "dynamic_no_cap": "Dynamic energy, requests that hit the token cap excluded (H10)"}
+    for label, results in result.get("primary", {}).items():
+        lines += [f"### {titles.get(label, label)}", "",
+                  "| Candidate vs baseline | Prompts | Ratio | Saving | 95% CI | p (Holm) | Verdict |",
+                  "|---|---:|---:|---:|---|---:|---|"]
+        for r in results:
+            if "error" in r:
+                continue
+            lines.append(f"| `{r['candidate']}` vs `{r['baseline']}` | {r['prompts']} | {r['ratio']:.3f} | "
+                         f"{r['saving']:+.1%} | [{r['ci95'][0]:.3f}, {r['ci95'][1]:.3f}] | "
+                         f"{r.get('p_holm', float('nan')):.4f} | {r['verdict']} |")
+        lines.append("")
+    lines += [
+        "## Secondary: per-request differences (mean over prompts)",
         "",
         "| Metric | Candidate vs baseline | Clusters | Mean diff | Saving | 95% CI | Max saving (1-sided 95%) | p | MDE | Verdict |",
         "|---|---|---:|---:|---:|---|---:|---:|---:|---|",
@@ -358,11 +478,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", nargs="+", type=Path, help="run.py JSON report(s) to pool")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--margin", type=float, default=0.05, help="TOST margin, fraction of baseline")
+    parser.add_argument("--margin", type=float, default=0.03,
+                        help="TOST margin, fraction of baseline (pre-registered: 0.03)")
     parser.add_argument("--samples", type=int, default=4000)
     args = parser.parse_args()
     reports = [json.loads(p.read_text(encoding="utf-8")) for p in args.reports]
     result = analyze(reports, margin_fraction=args.margin, samples=args.samples)
+    result["margin_fraction"] = args.margin
     result["inputs"] = [str(p) for p in args.reports]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

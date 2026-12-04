@@ -7,10 +7,10 @@ For every (configuration, prompt) pair that broke greedy exactness in a sweep:
      the sweep-precision model and under an FP32 copy of the same weights.
   3. Re-run both decoders in FP32 and check whether the config is exact there.
 
-A mismatch counts as *explained by a near-tie* if the two decoders choose
-different tokens at the divergence and the FP32 top-2 margin there is below
---threshold (pre-registered: 0.5 logits). Length divergences (one output is a
-prefix of the other) are never counted as near-ties. The output's
+A mismatch counts as *explained by a near-tie* if the FP32 top-2 margin at the
+first diverging reference position is below --threshold (pre-registered: 0.5
+logits). A speculative output that runs past the end of the reference
+("late_end") has no such position and is never counted as a near-tie. The output's
 "pairs" list is the --margins input of phase0.py.
 
     python -m hardware_aware_selective_feedback.exactness_margins \
@@ -125,12 +125,13 @@ def main() -> None:
                                      else "speculative" if pos < len(out) and hi["top1"] == out[pos]
                                      else "neither"),
             })
-            # Only a token disagreement can be a near-tie. If one decoder simply
-            # ended earlier, the margin at that position says nothing about why.
+            # Pre-registered rule: FP32 top-2 margin at the first divergence < threshold.
+            # "early_end": the speculative output stops where the reference continues.
+            # With the canonical stop boundary (deviation D1) this happens when the
+            # speculative path chose a different token there that completed a stop
+            # string, so the margin at that position is the relevant one.
             pair["divergence_kind"] = "token" if pos < len(out) else "early_end"
-            pair["explained_by_near_tie"] = (
-                pair["divergence_kind"] == "token" and hi["margin"] < args.threshold
-            )
+            pair["explained_by_near_tie"] = hi["margin"] < args.threshold
         elif pos is not None:
             pair.update({"divergence_index": pos, "divergence_kind": "late_end",
                          "explained_by_near_tie": False})

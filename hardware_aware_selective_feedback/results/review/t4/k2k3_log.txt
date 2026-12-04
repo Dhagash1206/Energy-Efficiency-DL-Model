@@ -1,0 +1,297 @@
+code at /kaggle/working/repo, commit 59d242dbf8a486750bd77c803098d2ff153b1c56
+=== [12:16:35] pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== [12:16:54] hf_login
+HF login ok
+Fri Dec  4 12:16:55 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   49C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   51C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== [12:16:55] datasets
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796386661.993694     102 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+datasets cached
+=== [12:17:53] model_download
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796386681.387987     124 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.51it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  6.50it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:30<01:08, 13.70s/it]Fetching 8 files: 100%|██████████| 8/8 [00:30<00:00,  3.77s/it]
+model ok 81deb0f88734409cca506bcefcfb5c6bd2667565
+=== [12:18:38] sweep
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796386725.972595     167 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4/frozen_fixed_baseline.json", "report_output": "hardware_aware_selective_feedback/results/review/t4/p4_sweep.json", "winner": {"depth": 4, "draft_length": 2, "name": "fixed_d4_k2", "metric_value": 1.0555912654777304}}
+=== [12:34:03] micro
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796387650.808777     195 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"output": "hardware_aware_selective_feedback/results/review/t4/micro.json", "predicted_best": "d4_k2"}
+=== [12:35:38] micro_score
+{"output": "hardware_aware_selective_feedback/results/review/t4/micro_score.json", "predicted_best": "d4_k2"}
+=== [12:35:38] margins
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796387746.209404     230 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"config": "d12_k1", "depth": 12, "draft_length": 1, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d12_k2", "depth": 12, "draft_length": 2, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d12_k3", "depth": 12, "draft_length": 3, "prompt_id": "gsm8k-train-6980", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp16_top2_margin": 0.0, "fp32_top2_margin": 0.0069026947021484375, "fp32_argmax": 1541, "fp32_agrees_with": "speculative", "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d12_k4", "depth": 12, "draft_length": 4, "prompt_id": "gsm8k-train-6980", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp16_top2_margin": 0.0, "fp32_top2_margin": 0.0069026947021484375, "fp32_argmax": 1541, "fp32_agrees_with": "speculative", "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d4_k3", "depth": 4, "draft_length": 3, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d4_k4", "depth": 4, "draft_length": 4, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d8_k1", "depth": 8, "draft_length": 1, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d8_k2", "depth": 8, "draft_length": 2, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d8_k3", "depth": 8, "draft_length": 3, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d8_k3", "depth": 8, "draft_length": 3, "prompt_id": "gsm8k-train-6980", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp16_top2_margin": 0.0, "fp32_top2_margin": 0.0069026947021484375, "fp32_argmax": 1541, "fp32_agrees_with": "speculative", "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d8_k4", "depth": 8, "draft_length": 4, "prompt_id": "HumanEval/50", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 22, "reference_token": 2608, "speculative_token": null, "fp16_top2_margin": 0.015625, "fp32_top2_margin": 0.0013103485107421875, "fp32_argmax": 45751, "fp32_agrees_with": "neither", "divergence_kind": "early_end", "explained_by_near_tie": false, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"config": "d8_k4", "depth": 8, "draft_length": 4, "prompt_id": "gsm8k-train-6980", "mismatched_repeats": 2, "repeats": 2, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp16_top2_margin": 0.0, "fp32_top2_margin": 0.0069026947021484375, "fp32_argmax": 1541, "fp32_agrees_with": "speculative", "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": false}
+{"pairs": 12, "reproduced": 12, "explained_by_near_tie": 4, "exact_in_fp32": 12}
+=== [12:37:53] phase0
+# Phase 0: Tesla T4 sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k3 | 1.0509 | 0.724 (0.657-0.838) | 0.0155 | 2 | HumanEval/50 |
+| d4_k2 | 1.0556 | 0.727 (0.687-0.798) | 0.0156 | 0 | - |
+| d4_k4 | 1.0814 | 0.745 (0.667-0.891) | 0.0159 | 2 | HumanEval/50 |
+| d4_k1 | 1.1382 | 0.784 (0.759-0.830) | 0.0167 | 0 | - |
+| d8_k2 | 1.2070 | 0.831 (0.789-0.910) | 0.0179 | 2 | HumanEval/50 |
+| d8_k3 | 1.2198 | 0.840 (0.775-0.948) | 0.0180 | 4 | HumanEval/50, gsm8k-train-6980 |
+| d8_k1 | 1.2348 | 0.850 (0.831-0.890) | 0.0181 | 2 | HumanEval/50 |
+| d8_k4 | 1.2526 | 0.863 (0.783-1.009) | 0.0185 | 4 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.3006 | 0.896 (0.872-0.942) | 0.0191 | 2 | HumanEval/50 |
+| d12_k3 | 1.3298 | 0.916 (0.875-0.977) | 0.0195 | 2 | gsm8k-train-6980 |
+| d12_k4 | 1.3382 | 0.922 (0.869-1.003) | 0.0197 | 2 | gsm8k-train-6980 |
+| d12_k1 | 1.3431 | 0.925 (0.906-0.965) | 0.0196 | 2 | HumanEval/50 |
+| d0_k0 | 1.4521 | 1.000 (1.000-1.000) | 0.0212 | 0 | - |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d12_k1 | HumanEval/50 | 2/2 | yes |
+| d12_k2 | HumanEval/50 | 2/2 | yes |
+| d12_k3 | gsm8k-train-6980 | 2/2 | yes |
+| d12_k4 | gsm8k-train-6980 | 2/2 | yes |
+| d4_k3 | HumanEval/50 | 2/2 | yes |
+| d4_k4 | HumanEval/50 | 2/2 | yes |
+| d8_k1 | HumanEval/50 | 2/2 | yes |
+| d8_k2 | HumanEval/50 | 2/2 | yes |
+| d8_k3 | HumanEval/50 | 2/2 | yes |
+| d8_k3 | gsm8k-train-6980 | 2/2 | yes |
+| d8_k4 | HumanEval/50 | 2/2 | yes |
+| d8_k4 | gsm8k-train-6980 | 2/2 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k2 | d4_k2 (0.78) | d4_k2 |
+| margin | d4_k3 | d4_k3 (0.55) | d4_k3 (unstable: top share 0.55 < 0.60; tie reported) |
+| unfiltered | d4_k3 | d4_k3 (0.55) | d4_k3 (unstable: top share 0.55 < 0.60; tie reported) |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 33 requests (3699.9 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k2 | True | d4_k2 | 0.0 % |
+| margin | d4_k3 | True | d4_k2 | 0.4 % |
+| unfiltered | d4_k3 | True | d4_k2 | 0.4 % |
+
+=== [12:37:54] decision
+{"device": "Tesla T4", "decision": "d4_k2", "reason": "predicted saving 0.257, 95% CI [np.float64(0.17231964395967347), np.float64(0.30646890099932167)]"}
+{
+  "chosen_fixed_action": {
+    "depth": 4,
+    "draft_length": 3,
+    "name": "fixed_d4_k3",
+    "metric_value": 1.0508923421481269
+  },
+  "selection_objective": "energy_j_per_token",
+  "admission_rule": "margin",
+  "bootstrap_top_share": 0.546,
+  "stable": false,
+  "source": "phase0.py (analysis_plan.md sections 3-4)"
+}
+=== [12:37:54] main
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796387882.609045     277 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+Greedy mismatch: excluding depth=8, length=3 from adaptive selection
+Greedy mismatch: excluding depth=8, length=1 from adaptive selection
+Greedy mismatch: excluding depth=4, length=1 from adaptive selection
+Completed test prompt 1/60
+Completed test prompt 2/60
+Completed test prompt 3/60
+Completed test prompt 4/60
+Completed test prompt 5/60
+Completed test prompt 6/60
+Completed test prompt 7/60
+Completed test prompt 8/60
+Greedy mismatch: excluding depth=4, length=4 from adaptive selection
+Greedy mismatch: excluding depth=4, length=3 from adaptive selection
+Greedy mismatch: excluding depth=12, length=3 from adaptive selection
+Completed test prompt 9/60
+Completed test prompt 10/60
+Completed test prompt 11/60
+Completed test prompt 12/60
+Completed test prompt 13/60
+Completed test prompt 14/60
+Completed test prompt 15/60
+Greedy mismatch: excluding depth=12, length=1 from adaptive selection
+Completed test prompt 16/60
+Completed test prompt 17/60
+Completed test prompt 18/60
+Completed test prompt 19/60
+Completed test prompt 20/60
+Completed test prompt 21/60
+Completed test prompt 22/60
+Completed test prompt 23/60
+Completed test prompt 24/60
+Completed test prompt 25/60
+Completed test prompt 26/60
+Completed test prompt 27/60
+Completed test prompt 28/60
+Completed test prompt 29/60
+Completed test prompt 30/60
+Completed test prompt 31/60
+Completed test prompt 32/60
+Completed test prompt 33/60
+Completed test prompt 34/60
+Completed test prompt 35/60
+Completed test prompt 36/60
+Completed test prompt 37/60
+Completed test prompt 38/60
+Completed test prompt 39/60
+Completed test prompt 40/60
+Completed test prompt 41/60
+Completed test prompt 42/60
+Completed test prompt 43/60
+Completed test prompt 44/60
+Completed test prompt 45/60
+Completed test prompt 46/60
+Completed test prompt 47/60
+Completed test prompt 48/60
+Completed test prompt 49/60
+Completed test prompt 50/60
+Completed test prompt 51/60
+Completed test prompt 52/60
+Completed test prompt 53/60
+Completed test prompt 54/60
+Completed test prompt 55/60
+Completed test prompt 56/60
+Completed test prompt 57/60
+Completed test prompt 58/60
+Completed test prompt 59/60
+Completed test prompt 60/60
+{"result": "hardware_aware_selective_feedback/results/review/t4/p5_live.json", "runs": 1659, "objective": "energy", "greedy_matches": 1606}
+FP32 configs: d0_k0 d12_k1 d12_k2 d12_k3 d12_k4 d4_k3 d4_k4 d8_k1 d8_k2 d8_k3 d8_k4
+=== [13:36:25] sweep_fp32
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796391393.106939     315 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4/fp32_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4/p4_sweep_fp32.json", "winner": {"depth": 4, "draft_length": 3, "name": "fixed_d4_k3", "metric_value": 1.428358316566063}}
+=== [13:52:49] phase0_fp32
+# Phase 0: Tesla T4 FP32
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k3 | 1.4284 | 0.818 (0.749-0.938) | 0.0213 | 0 | - |
+| d4_k4 | 1.5414 | 0.883 (0.797-1.036) | 0.0232 | 0 | - |
+| d8_k3 | 1.5476 | 0.887 (0.826-0.982) | 0.0231 | 0 | - |
+| d8_k1 | 1.5793 | 0.905 (0.882-0.943) | 0.0233 | 0 | - |
+| d8_k2 | 1.5929 | 0.913 (0.870-0.984) | 0.0236 | 0 | - |
+| d12_k2 | 1.6369 | 0.938 (0.916-0.977) | 0.0242 | 0 | - |
+| d12_k3 | 1.6425 | 0.941 (0.899-1.001) | 0.0245 | 0 | - |
+| d12_k1 | 1.6534 | 0.947 (0.934-0.969) | 0.0245 | 0 | - |
+| d8_k4 | 1.6746 | 0.959 (0.875-1.106) | 0.0249 | 0 | - |
+| d12_k4 | 1.7187 | 0.985 (0.932-1.071) | 0.0255 | 0 | - |
+| d0_k0 | 1.7455 | 1.000 (1.000-1.000) | 0.0258 | 0 | - |
+
+## Mismatches by configuration and prompt
+
+None.
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.97) | d4_k3 |
+| margin | d4_k3 | d4_k3 (0.97) | d4_k3 |
+| unfiltered | d4_k3 | d4_k3 (0.97) | d4_k3 |
+
+=== [13:52:50] p6
+{"output": "hardware_aware_selective_feedback/results/review/t4/p6_controller.json", "adaptive_beats_fixed": false}
+=== [13:52:52] p7
+{"output": "hardware_aware_selective_feedback/results/review/t4/p7_paired.json", "comparisons_evaluated": 3}
+=== [13:52:55] stats
+{"output": "hardware_aware_selective_feedback/results/review/t4/review_stats.json"}
+=== [13:53:12] energy_model
+{"output": "hardware_aware_selective_feedback/results/review/t4/energy_model_eval.json"}
+=== [13:53:12] headroom
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796392399.961843     395 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+Greedy mismatch: excluding depth=8, length=3 from adaptive selection
+Completed test prompt 1/20
+Completed test prompt 2/20
+Completed test prompt 3/20
+Completed test prompt 4/20
+Completed test prompt 5/20
+Completed test prompt 6/20
+Completed test prompt 7/20
+Completed test prompt 8/20
+Greedy mismatch: excluding depth=12, length=3 from adaptive selection
+Greedy mismatch: excluding depth=4, length=3 from adaptive selection
+Greedy mismatch: excluding depth=4, length=4 from adaptive selection
+Greedy mismatch: excluding depth=12, length=4 from adaptive selection
+Completed test prompt 9/20
+Completed test prompt 10/20
+Completed test prompt 11/20
+Completed test prompt 12/20
+Completed test prompt 13/20
+Completed test prompt 14/20
+Completed test prompt 15/20
+Completed test prompt 16/20
+Completed test prompt 17/20
+Completed test prompt 18/20
+Completed test prompt 19/20
+Completed test prompt 20/20
+{"result": "hardware_aware_selective_feedback/results/review/t4/headroom_run.json", "runs": 849, "objective": "energy", "greedy_matches": 836}
+=== [14:21:50] headroom_dev
+{"output": "hardware_aware_selective_feedback/results/review/t4/headroom_dev.json"}
+=== [14:21:51] headroom_heldout
+{"output": "hardware_aware_selective_feedback/results/review/t4/headroom_heldout.json"}
+=== [14:21:51] theory
+{"output": "hardware_aware_selective_feedback/results/review/t4/headroom_theory_k2.json"}
+=== [14:21:52] figures
+{"figures": ["fig_sweep_pareto", "fig_headroom", "fig_host_sensitivity"], "folder": "hardware_aware_selective_feedback/results/review/t4/figures"}

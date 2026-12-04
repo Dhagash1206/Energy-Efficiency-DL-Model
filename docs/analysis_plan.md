@@ -96,7 +96,7 @@ The two outputs then differ in length even though the token streams are identica
 
 - Every decoder now truncates its final output at the stop boundary, computed from its own tokens (`stopping.final_tokens`).
 - The repetition boundary is the earliest prefix that is already a loop.
-- `exactness_margins.py` no longer counts length divergences as near-ties.
+- `exactness_margins.py` applies the pre-registered rule (FP32 margin at the first diverging reference position < 0.5) as written; a speculative output that runs past the end of the reference has no such position and is never counted as a near-tie. (An interim version also refused near-ties where the speculative output ended early; that label was not used by `phase0.py`, which always applied the margin rule, and it was reverted on 4 Dec before any decision depended on it.)
 - The sweep stores the tokens of every mismatching request.
 
 *Effect on the plan.*
@@ -104,4 +104,8 @@ The two outputs then differ in length even though the token streams are identica
 - The development sweep, the margin replay and the Phase 0 freeze are re-run with the corrected code.
 - Admission rules, thresholds and hypotheses are unchanged.
 - The issue was found on development data only, before any held-out decision was taken.
-- The earlier freeze (`d8_k1`) is withdrawn. It is reported in the paper as an example of how a stopping artifact can masquerade as an exactness failure.
+- The earlier freeze (`d8_k1`) is withdrawn.
+
+**D2 (Thursday 4 Dec 2026, evening): analysis-code corrections, no data changed.** After the T4 held-out run, three gaps between `review_analysis.py` and this plan were found and fixed before any interpretation: (i) the primary metric (§2, total energy / total tokens, idle subtracted) was not reported; the table showed per-request differences and a mean of per-prompt J/token ratios, which are now labelled secondary; (ii) the TOST bound was ±5 %, now ±3 % as in §6, with Holm correction over the primary family; (iii) `finish_reason` was not set by the decoders, so every request read "length"; cap hits are now taken from the recorded `hit_token_limit` flag.
+
+**Known limitation of the controllers (reported, not changed).** `run.py` excludes a configuration from the adaptive controllers after any greedy mismatch, i.e. under the strict rule, while the frozen fixed baseline was admitted under the margin rule (§3). On the T4 this excluded 7 of 12 configurations, including the frozen `d4_k3`, during the run, so `adaptive`, `thompson` and `exp3` mostly ran ordinary decoding. The controller-vs-fixed comparison is therefore reported together with this asymmetry. It is reported in the paper as an example of how a stopping artifact can masquerade as an exactness failure.

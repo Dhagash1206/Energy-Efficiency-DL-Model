@@ -1,0 +1,13 @@
+{
+  "chosen_fixed_action": {
+    "depth": 4,
+    "draft_length": 3,
+    "name": "fixed_d4_k3",
+    "metric_value": 1.0508923421481269
+  },
+  "selection_objective": "energy_j_per_token",
+  "admission_rule": "margin",
+  "bootstrap_top_share": 0.546,
+  "stable": false,
+  "source": "phase0.py (analysis_plan.md sections 3-4)"
+}
