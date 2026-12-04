@@ -60,7 +60,7 @@ from hardware_aware_selective_feedback.selector import (
     Selector,
     ThompsonBandit,
 )
-from hardware_aware_selective_feedback.stopping import StopCriteria
+from hardware_aware_selective_feedback.stopping import StopCriteria, visible_text
 
 # Task stop strings (lm-evaluation-harness conventions). Applied identically to
 # every decoder through the committed-output stopping contract, so requests end
@@ -511,6 +511,15 @@ def main():
         "short/long prompt) once that context has samples.",
     )
     parser.add_argument(
+        "--admitted-configs",
+        default="",
+        help="Comma list such as d4_k3,d8_k2: configurations admitted on the development sweep "
+        "under the margin rule (phase0). A held-out mismatch of an admitted configuration is "
+        "recorded but does not exclude it from the adaptive controllers, and its feedback is "
+        "used, so controllers and the frozen baseline face the same admission rule. Default: "
+        "strict (any mismatch excludes).",
+    )
+    parser.add_argument(
         "--stop-on-mismatch",
         action="store_true",
         help="Abort on the first greedy mismatch (old behaviour). By default "
@@ -795,6 +804,14 @@ def main():
     rows = []
     mismatches = []
     excluded = set()
+    admitted = {
+        tuple(int(x) for x in c.strip().lstrip("d").split("_k"))
+        for c in args.admitted_configs.split(",") if c.strip()
+    }
+
+    def usable(result, action):
+        """Feedback is valid if exact, or a mismatch of a margin-admitted configuration."""
+        return result[0]["greedy_match"] or action.key in admitted
 
     frozen_action = Action(4, 3)
     frozen_manifest = None
@@ -883,7 +900,9 @@ def main():
         rows.append(row(prompt, policy, action, *result, split, repeat, order))
         rows[-1]["observer_period"] = args.observer_period
         if args.task_quality and split == "test":
-            rows[-1]["completion"] = tokenizer.decode(result[0]["tokens"], skip_special_tokens=True)
+            rows[-1]["completion"] = visible_text(
+                result[0]["tokens"], tokenizer, TASK_STOP_STRINGS.get(prompt.get("dataset", ""), ())
+            )
             rows[-1]["hit_token_limit"] = result[0].get("finish_reason") == "length" or (
                 len(result[0]["tokens"]) >= args.tokens and result[0]["tokens"][-1] not in eos
             )
@@ -913,7 +932,8 @@ def main():
                     "expected": reference[index : index + 1],
                 }
             )
-            if policy != "del" and action.key not in excluded and action.key != (0, 0):
+            if (policy != "del" and action.key not in excluded and action.key != (0, 0)
+                    and action.key not in admitted):
                 excluded.add(action.key)
                 selector.exclude(action.key)
                 bandit.exclude(action.key)
@@ -942,7 +962,7 @@ def main():
             meter.calibrate_idle(args.idle_seconds, args.idle_samples)
         for arm in selector.arms:
             result = execute(first, "calibration", arm, ref, "calibration")
-            if result[0]["greedy_match"]:
+            if usable(result, arm):
                 selector.update(arm, result[1], result[0], prompt_context(first))
                 bandit.update(arm, result[1], result[0])
                 for extra in extra_bandits.values():
@@ -990,12 +1010,12 @@ def main():
             )
             bandit_action = bandit.choose()
             result = execute(prompt, "adaptive_calibration", action, reference, "calibration")
-            if result[0]["greedy_match"]:
+            if usable(result, action):
                 selector.update(action, result[1], result[0], prompt_context(prompt))
             bandit_result = execute(
                 prompt, "bandit_calibration", bandit_action, reference, "calibration"
             )
-            if bandit_result[0]["greedy_match"]:
+            if usable(bandit_result, bandit_action):
                 bandit.update(bandit_action, bandit_result[1], bandit_result[0])
             # Published-style baselines get the same calibration budget as 'bandit'.
             for extra_name, extra in extra_bandits.items():
@@ -1003,7 +1023,7 @@ def main():
                 extra_result = execute(
                     prompt, extra_name + "_calibration", extra_action, reference, "calibration"
                 )
-                if extra_result[0]["greedy_match"]:
+                if usable(extra_result, extra_action):
                     extra.update(extra_action, extra_result[1], extra_result[0])
 
         # Test: same prompt/reference for every policy. Online selector may
@@ -1044,7 +1064,7 @@ def main():
                 rng.shuffle(policies)
                 for order, (name, action) in enumerate(policies):
                     result = execute(prompt, name, action, reference, "test", repeat, order)
-                    if not result[0]["greedy_match"]:
+                    if name == "del" or not usable(result, action):
                         continue
                     if name == "adaptive":
                         selector.update(action, result[1], result[0], prompt_context(prompt))
@@ -1180,6 +1200,7 @@ def main():
         "paired_vs_ordinary": paired_vs_ordinary,
         "mismatches": mismatches,
         "excluded_configurations": sorted(list(key) for key in excluded),
+        "admitted_configurations": sorted(list(key) for key in admitted),
         "feasibility": feasibility,
         "model": MODEL,
         "revision": revision,

@@ -150,6 +150,8 @@ def run_development_baseline_sweep(
     seed: int = 42,
     actions: Optional[Sequence[Tuple[int, int]]] = None,
     select: bool = True,
+    max_prompt_tokens: int = 256,
+    keep_completions: bool = False,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Execute fixed configuration sweep on development/calibration prompts only.
 
@@ -181,11 +183,14 @@ def run_development_baseline_sweep(
 
         stops = task_stop_criteria
 
+    from hardware_aware_selective_feedback.run import TASK_STOP_STRINGS
+    from hardware_aware_selective_feedback.stopping import visible_text
+
     # Encode calibration tasks and generate reference tokens
     task_prompts = []
     for t in calibration_tasks:
         p_text = t.get("prompt") or t.get("text", "")
-        p_ids = tokenizer.encode(p_text, add_special_tokens=True)[:256]
+        p_ids = tokenizer.encode(p_text, add_special_tokens=True)[:max_prompt_tokens]
         criteria = stops(t.get("dataset", ""), eos, tokens) if stops else None
         ref_tokens = native_greedy(
             model, p_ids, limit=tokens, eos=eos, stop_criteria=criteria,
@@ -239,6 +244,10 @@ def run_development_baseline_sweep(
                     "gpu_temp_c_end": measured.get("gpu_temp_c_end"),
                     "gpu_clock_mhz": measured.get("gpu_clock_mhz_end"),
                     "generated_tokens": len(output["tokens"]),
+                    "dynamic_energy_j": measured.get("dynamic_energy_j"),
+                    "hit_token_limit": len(output["tokens"]) >= tokens,
+                    **({"completion": visible_text(output["tokens"], tokenizer, TASK_STOP_STRINGS.get(task_info["dataset"], ()))}
+                       if keep_completions and repeat == 0 else {}),
                     "prompt_tokens": len(task_info["ids"]),
                     "cycles": len(cycles),
                     "drafted_tokens": sum(len(c.get("draft", ())) for c in cycles),
@@ -349,6 +358,15 @@ def main():
     parser.add_argument("--min-measure-seconds", type=float, default=1.0,
                         help="Repeat each request until this window elapses (NVML resolution).")
     parser.add_argument("--objective", default="energy_j_per_token")
+    parser.add_argument("--split", choices=("calibration", "test"), default="calibration",
+                        help="Prompts to run. 'test' evaluates fixed configs on the held-out split "
+                        "(exploratory runs only; never used for selection).")
+    parser.add_argument("--max-prompt-tokens", type=int, default=256,
+                        help="Prompt truncation (256 as in the development sweeps; use 2048 for "
+                        "held-out GSM8K, whose few-shot prompts are ~800 tokens).")
+    parser.add_argument("--idle-seconds", type=float, default=0.0,
+                        help="Measure idle power first so requests carry dynamic energy.")
+    parser.add_argument("--idle-samples", type=int, default=3)
     parser.add_argument("--configs", nargs="+", default=None,
                         help="Explicit configs as d4_k1 d0_k0 ... (overrides --depths/--lengths).")
     parser.add_argument("--quantize", choices=("int4", "int8"), default=None,
@@ -381,7 +399,7 @@ def main():
     cfg_data = json.loads(args.split_config.read_text(encoding="utf-8"))
     cfg = protocol.SplitConfig(**cfg_data)
     splits = protocol.load_dataset_splits(cfg)
-    calib_tasks = splits["calibration_prompts"]
+    calib_tasks = splits["test_prompts" if args.split == "test" else "calibration_prompts"]
 
     model, tokenizer, _ = run.load_model(
         device=args.device, precision=args.precision, quantize=args.quantize
@@ -397,6 +415,8 @@ def main():
     ) as gpu_settings:
         if args.cpu_energy_source != "none":
             meter.secondary = Meter("cpu", args.cpu_energy_source)
+        if args.idle_seconds and meter.available:
+            meter.calibrate_idle(args.idle_seconds, args.idle_samples)
         manifest, sweep_records = run_development_baseline_sweep(
             model=model,
             tokenizer=tokenizer,
@@ -410,6 +430,8 @@ def main():
             task_stops=args.task_stops,
             min_seconds=args.min_measure_seconds,
             actions=actions,
+            max_prompt_tokens=args.max_prompt_tokens,
+            keep_completions=args.split == "test",
         )
         meter_description = meter.describe()
 

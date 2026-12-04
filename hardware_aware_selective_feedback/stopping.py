@@ -55,20 +55,37 @@ def detect_repetition(
     return False, None
 
 
-def _tokens_before_text_position(tokens: Sequence[int], position: int, tokenizer: Any) -> int:
-    """Largest n such that decode(tokens[:n]) ends at or before character `position`.
+def _tokens_covering_text_position(tokens: Sequence[int], position: int, tokenizer: Any) -> int:
+    """Smallest n such that decode(tokens[:n]) reaches character `position`.
 
-    Uses the decoder's own tokens instead of re-encoding the visible text, so the
-    boundary is identical for every decoder that produced the same token stream.
+    Keeps a token that straddles the stop string (e.g. "]" + "
+" when the stop
+    string starts with "
+"), so the visible text before the stop is complete; the
+    text itself is cut at the stop string by `visible_text`. Uses the decoder's own
+    tokens, so the boundary is identical for every decoder that produced the same
+    token stream (deviation D3 in docs/analysis_plan.md).
     """
     low, high = 0, len(tokens)
     while low < high:
-        mid = (low + high + 1) // 2
-        if len(tokenizer.decode(list(tokens[:mid]), skip_special_tokens=False)) <= position:
-            low = mid
+        mid = (low + high) // 2
+        if len(tokenizer.decode(list(tokens[:mid]), skip_special_tokens=False)) >= position:
+            high = mid
         else:
-            high = mid - 1
+            low = mid + 1
     return low
+
+
+def visible_text(tokens: Sequence[int], tokenizer: Any, stop_strings: Sequence[str] = ()) -> str:
+    """Decoded output cut at the first task stop string (what a user would see)."""
+    text = tokenizer.decode(list(tokens), skip_special_tokens=True)
+    cut = min((i for i in (text.find(s) for s in stop_strings if s) if i != -1), default=len(text))
+    text = text[:cut]
+    # A kept straddling token can end with the first characters of a stop string
+    # ("...]\n" before "\ndef"); remove that partial stop string too.
+    tail = max((n for s in stop_strings if s for n in range(1, len(s)) if text.endswith(s[:n])),
+               default=0)
+    return text[: len(text) - tail]
 
 
 def final_tokens(tokens: Sequence[int], decision: Optional["StopDecision"]) -> List[int]:
@@ -125,7 +142,7 @@ def evaluate_committed_stopping(
             for s in criteria.stop_strings:
                 pos = full_text.find(s)
                 if pos != -1:
-                    crop_idx = _tokens_before_text_position(committed_tokens, pos, tokenizer)
+                    crop_idx = _tokens_covering_text_position(committed_tokens, pos, tokenizer)
                     candidates.append((crop_idx, 0, "stop_string", s))
         except Exception:
             pass

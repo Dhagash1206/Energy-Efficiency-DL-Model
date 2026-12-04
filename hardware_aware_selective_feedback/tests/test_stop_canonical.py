@@ -41,8 +41,21 @@ class CanonicalStopTests(unittest.TestCase):
                 break
         block, block_decision = apply_stop_decision_to_block([], stream, criteria, tok)
         self.assertEqual(per_token, [0, 2])  # the old behaviour kept the partial "cc"
-        self.assertEqual(final_tokens(per_token, decision), [0])
-        self.assertEqual(final_tokens(block, block_decision), [0])
+        # Token 2 ("ccc") starts before the stop string and is kept (deviation D3).
+        self.assertEqual(final_tokens(per_token, decision), [0, 2])
+        self.assertEqual(final_tokens(block, block_decision), [0, 2])
+
+    def test_straddling_token_is_kept_and_text_cut(self):
+        # Token 2 decodes to "ccc"; the stop string "cd" starts inside it. The token's
+        # first characters belong to the answer (as "]" + "\n" does in HumanEval), so it
+        # must be kept, and the visible text cut at the stop string.
+        from hardware_aware_selective_feedback.stopping import visible_text
+
+        tok = PieceTokenizer()
+        criteria = StopCriteria(eos_token_ids=(), stop_strings=("cd",), max_tokens=50)
+        block, decision = apply_stop_decision_to_block([], [0, 2, 3], criteria, tok)
+        self.assertEqual(final_tokens(block, decision), [0, 2])
+        self.assertEqual(visible_text(final_tokens(block, decision), tok, ("cd",)), "acc")
 
     def test_decoders_agree_with_stop_strings(self):
         torch.manual_seed(5)
