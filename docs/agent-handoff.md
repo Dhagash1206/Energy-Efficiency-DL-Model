@@ -1,6 +1,6 @@
 # Coding-agent handoff: publication build
 
-## Current state: review response (Thursday 4 Dec 2026, evening). Read this first.
+## Current state: review response (Thursday 4 Dec 2026, night; T4 finished). Read this first.
 
 The sections below this one describe the earlier publication build. The current work is the response to the professor's review. It follows [two_day_plan.md](two_day_plan.md) and the pre-registration [analysis_plan.md](analysis_plan.md). Branch: `review_fixes`. Commits are authored as Jaykvankar only, with no co-author or "Generated with" lines.
 
@@ -8,7 +8,7 @@ The sections below this one describe the earlier publication build. The current 
 
 | Device | Who | Status | Command | Results land in |
 |---|---|---|---|---|
-| Tesla T4 (Kaggle notebook `jayvankar/notebookddd0afa5b6`) | Kaggle | Version 4 running (started Thu evening) | One `%%bash` cell: clone `review_fixes`, then `CODE_DIR=/kaggle/working/repo bash scripts/kaggle_k2k3.sh` | `/kaggle/working/results_t4_k2k3.zip`; download by hand, then copy into `hardware_aware_selective_feedback/results/review/t4/` |
+| Tesla T4 (Kaggle notebook `jayvankar/notebookddd0afa5b6`) | Kaggle | **Done** (Version 4, 22 of 22 stages; committed in db97e91) | One `%%bash` cell: clone `review_fixes`, then `CODE_DIR=/kaggle/working/repo bash scripts/kaggle_k2k3.sh` | `hardware_aware_selective_feedback/results/review/t4/` (old-stop-boundary files in `run1_old_stop_boundary/`) |
 | Intel Core Ultra CPU (this laptop) | Jay | Ready; run tonight with the charger in and everything else closed | `powershell -ExecutionPolicy Bypass -File scripts\laptop_overnight.ps1` (Administrator) | `results/review/final_cpu/` |
 | RTX 3050 Laptop | Teammate 1 | Not started | [teammate_runbook.md](teammate_runbook.md), `$T = @{ Tag = "rtx3050"; Label = "RTX 3050 Laptop" }` | `results/review/rtx3050/` (sent back as a zip, plus `decision.bundle`) |
 | RTX 4050 Laptop | Teammate 2 | Not started | [teammate_runbook.md](teammate_runbook.md), `$T = @{ Tag = "rtx4050"; Label = "RTX 4050 Laptop" }` | `results/review/rtx4050/` (sent back as a zip, plus `decision.bundle`) |
@@ -18,7 +18,7 @@ Every device follows the same protocol: probe → micro (90-s calibration) → d
 
 ### What has to happen next
 
-1. **Jay:** download the Kaggle zip when Version 4 finishes; start the CPU run tonight; make sure both teammates have Hugging Face access to `facebook/layerskip-llama3.2-1B` and start tonight.
+1. **Jay:** start the CPU run tonight; make sure both teammates have Hugging Face access to `facebook/layerskip-llama3.2-1B` and start tonight.
 2. **Teammates:** follow the runbook; in the morning run `-Stage boundary` on battery; send the results zip, `nvidia_smi_q.txt`, `git_log.txt` and `decision.bundle`.
 3. **Friday 08:00, agent:** unpack every device's results; read each `*_status.txt` / log; rerun only failed stages (never overwrite a successful stage; use a new tag).
 4. **Friday 10:00–13:00, agent:** `python -m hardware_aware_selective_feedback.cross_device --device "Tesla T4=…/t4" --device "RTX 3050 Laptop=…/rtx3050" --device "RTX 4050 Laptop=…/rtx4050" --device "Intel Core Ultra CPU=…/final_cpu" --output …`; offline HumanEval scoring (Docker, `quality.py`); figures (`journal_figures`); freeze everything in `results/review/final/`.
@@ -27,7 +27,9 @@ Every device follows the same protocol: probe → micro (90-s calibration) → d
 ### Facts the next agent must not lose
 
 - **Deviation D1** (`analysis_plan.md` §10): the old greedy-exactness check kept a partial stop string in ordinary decoding but not in speculative decoding. 40 of the 52 T4 "mismatches" came from this; the other 12 were FP16 near-ties, all exact in FP32. Fixed in 59d242d; it must be disclosed in the paper. The earlier `d8_k1` freeze is withdrawn.
-- **T4 development result (old sweep, exploratory):** d4_k3 = 0.731 × ordinary J/token (95 % CI 0.664–0.851), i.e. 27 % less energy; layer-4 exits save 21–27 %, layer-12 exits 7–10 %. Version 4 re-measures this with the fixed check. The old files are kept in `results/review/t4/run1_old_stop_boundary/` on Kaggle.
+- **T4 held-out result (V4, confirmatory, `results/review/t4/review_stats.md`):** primary metric (dynamic J/token, total energy / total tokens) fixed d4_k3 vs ordinary = 0.869 (95 % CI 0.802–0.954, Holm p = 0.012), i.e. 13.1 % saving. Without capped runs it is 0.991 (0.943–1.042): the saving is length driven and almost all HumanEval (HumanEval 24 %, GSM8K 0 %). Adaptive, bandit, Thompson, EXP3 and DEL-style are worse than fixed (1.08–1.16); dynamic_k 0.978 is inconclusive. GSM8K accuracy 16.7 % for every policy; HumanEval pass@1 not scored yet (Docker, Friday).
+- **T4 development and calibration (V4):** after the stop fix 12 mismatching pairs remain (two prompts), all FP32 near-ties and exact in FP32. Freeze: d4_k3 (bootstrap share 0.55, tie with d4_k2, reported). Calibrate-then-decide chose d4_k2, predicted saving 25.7 %, regret 0–0.4 %. FP32 costs +20 % (ordinary) and +36 % (best config) energy per token. Headroom: per-prompt oracle 11.6 % over the frozen fixed choice.
+- **Deviation D2 and controller limitation** (`analysis_plan.md` §10): `review_analysis.py` now reports the pre-registered primary metric, TOST ±3 % and Holm, and reads cap hits from `hit_token_limit`. `run.py` drops configurations from the controllers under the strict rule (7 of 12 on the T4, including d4_k3); this is disclosed, not changed, so the laptop runs use the same code as the T4.
 - **DEL baseline** is our greedy-only port of Zarch et al. (COLM 2025), not the authors' code. The fidelity check (`scripts/del_fidelity.py`, `results/review/del_fidelity.json`, commit 8381fca) matches the released code: same greedy outputs, acceptance 0.690 vs 0.689, exit layer 3 in 82 % vs 86 % of rounds. In the paper, call it "a DEL-style controller (our implementation)".
 - **Kaggle:** the notebook's main page shows only the last finished version; running versions appear under Your Work › Code › View Active Events. The in-app browser cannot download files; a person must download the zip.
 - **This laptop:** `.venv-cpu` has torch 2.6.0 CPU, transformers 4.50.0, matplotlib; the 1B model and datasets are cached in `layerskip/cache/`; Hugging Face login is done. All 149 tests pass, and the whole Kaggle chain passes a local smoke run on a tiny model.
