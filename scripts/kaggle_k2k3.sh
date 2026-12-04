@@ -74,6 +74,24 @@ stage model_download python -c "from hardware_aware_selective_feedback.run impor
 PY="python -m hardware_aware_selective_feedback"
 COMMON="--device cuda --precision fp16 --tokens $TOKENS --task-stops --min-measure-seconds 1.0"
 
+# ---- Deviation D1 (analysis_plan.md section 10): the first sweep's exactness flags
+#      came from the old stop-boundary code. Keep those files for the record and
+#      redo the development sweep and the micro calibration with the corrected code. --
+OLD=$OUT/run1_old_stop_boundary
+if [ ! -d "$OLD" ]; then
+  mkdir -p "$OLD"
+  for f in p4_sweep frozen_fixed_baseline micro micro_raw phase0_t4_prelim headroom_run headroom_dev headroom_heldout; do
+    mv "$OUT/$f".* "$OLD"/ 2>/dev/null
+  done
+fi
+stage sweep $PY.baseline_selection --split-config configs/review_heldout.json $COMMON --repeats 2 \
+  --output-frozen $OUT/frozen_fixed_baseline.json --output-report $OUT/p4_sweep.json
+stage micro $PY.micro_calibrate --split-config configs/review_heldout.json --prompts 6 $COMMON \
+  --output $OUT/micro.json
+stage micro_score $PY.micro_calibrate --score $OUT/micro_raw.json --against $OUT/p4_sweep.json \
+  --output $OUT/micro_score.json
+[ -f "$OUT/p4_sweep.json" ] || { echo "sweep failed; stopping" | tee -a "$STATUS"; exit 1; }
+
 # ---- K3: replay every exactness failure of the development sweep (FP16 vs FP32) ----
 stage margins $PY.exactness_margins --sweep $OUT/p4_sweep.json --output $OUT/margins.json
 
@@ -121,9 +139,11 @@ stage p7 $PY.paired_analysis --report $OUT/p5_live.json --output $OUT/p7_paired.
 stage stats $PY.review_analysis $OUT/p5_live.json --output $OUT/review_stats.json
 stage energy_model $PY.energy_model $OUT/p4_sweep.json --eval-report $OUT/p5_live.json \
   --output $OUT/energy_model_eval.json
+stage headroom $PY.run --split-config configs/review_headroom.json $COMMON --repeats 2 --task-quality \
+  --headroom-arms --frozen-baseline $OUT/frozen_primary.json --output $OUT/headroom_run.json
+stage headroom_dev $PY.headroom $OUT/p4_sweep.json --output $OUT/headroom_dev.json
+stage headroom_heldout $PY.headroom $OUT/headroom_run.json --output $OUT/headroom_heldout.json
 MEASURED=$OUT/headroom_heldout.json; [ -f "$MEASURED" ] || MEASURED=$OUT/headroom_dev.json
-[ -f "$OUT/headroom_run.json" ] && [ ! -f "$OUT/headroom_heldout.json" ] && \
-  stage headroom_heldout $PY.headroom $OUT/headroom_run.json --output $OUT/headroom_heldout.json
 stage theory $PY.headroom_theory $OUT/p4_sweep.json --measured $MEASURED --output $OUT/headroom_theory_k2.json
 stage figures $PY.journal_figures $OUT
 

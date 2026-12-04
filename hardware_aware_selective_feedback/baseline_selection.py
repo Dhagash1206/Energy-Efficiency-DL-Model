@@ -244,6 +244,11 @@ def run_development_baseline_sweep(
                     "drafted_tokens": sum(len(c.get("draft", ())) for c in cycles),
                     "accepted_drafts": sum(c.get("accepted", 0) for c in cycles),
                     "greedy_match": output["tokens"] == task_info["ref"],
+                    # Kept only for mismatches, so failures can be diagnosed offline.
+                    **({} if output["tokens"] == task_info["ref"] else {
+                        "output_tokens": output["tokens"],
+                        "reference_tokens": task_info["ref"],
+                    }),
                 })
 
     for action in actions:

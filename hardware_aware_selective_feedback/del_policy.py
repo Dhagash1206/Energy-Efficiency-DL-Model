@@ -12,7 +12,7 @@ import math
 import torch
 
 from .engine import _check_cache
-from .stopping import StopCriteria, apply_stop_decision_to_block
+from .stopping import StopCriteria, apply_stop_decision_to_block, final_tokens
 from .vendor.self_speculation.llama_model_utils import (
     crop_past_key_values,
     forward,
@@ -162,6 +162,7 @@ def generate_del(
         return dict(tokens=tokens, cycles=cycles, feedback_statistics={})
     criteria = stop_criteria or StopCriteria(eos_token_ids=tuple(eos), max_tokens=limit)
     stopped = False
+    last_decision = None
 
     ids = torch.tensor([prompt], device=model.device)
     window = min(len(prompt), config.prefill_window)
@@ -182,7 +183,8 @@ def generate_del(
     tokens.extend(first_step)
     del result, states, predictions, confidence
     if first_decision.stopped:
-        return dict(tokens=tokens, cycles=cycles, feedback_statistics={})
+        return dict(tokens=final_tokens(tokens, first_decision), cycles=cycles,
+                    feedback_statistics={})
 
     while len(tokens) < limit and not stopped:
         _check_cache(cache, controller.layers, len(prompt) + len(tokens) - 1)
@@ -228,6 +230,7 @@ def generate_del(
         )
         if stop_decision.stopped:
             stopped = True
+            last_decision = stop_decision
         if not committed:
             # A task stop string was already complete before this block, so the stop
             # rule commits nothing new; there is no valid prefix to learn from.
@@ -263,5 +266,8 @@ def generate_del(
         )
         del result, states, predictions, confidence
     return dict(
-        tokens=tokens, cycles=cycles, feedback_statistics={}, del_statistics=controller.stats
+        tokens=final_tokens(tokens, last_decision),
+        cycles=cycles,
+        feedback_statistics={},
+        del_statistics=controller.stats,
     )

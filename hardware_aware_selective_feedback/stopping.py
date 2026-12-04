@@ -55,6 +55,35 @@ def detect_repetition(
     return False, None
 
 
+def _tokens_before_text_position(tokens: Sequence[int], position: int, tokenizer: Any) -> int:
+    """Largest n such that decode(tokens[:n]) ends at or before character `position`.
+
+    Uses the decoder's own tokens instead of re-encoding the visible text, so the
+    boundary is identical for every decoder that produced the same token stream.
+    """
+    low, high = 0, len(tokens)
+    while low < high:
+        mid = (low + high + 1) // 2
+        if len(tokenizer.decode(list(tokens[:mid]), skip_special_tokens=False)) <= position:
+            low = mid
+        else:
+            high = mid - 1
+    return low
+
+
+def final_tokens(tokens: Sequence[int], decision: Optional["StopDecision"]) -> List[int]:
+    """Canonical output: everything before the stop boundary.
+
+    A boundary can fall inside tokens committed in an earlier step (a stop string
+    or token sequence that spans steps). Per-token and block decoders detect it
+    at different steps, so every decoder truncates its final output here; this
+    makes outputs comparable token for token.
+    """
+    if decision is not None and decision.stopped and decision.crop_index is not None:
+        return list(tokens[: decision.crop_index])
+    return list(tokens)
+
+
 def evaluate_committed_stopping(
     committed_tokens: Sequence[int],
     criteria: StopCriteria,
@@ -96,9 +125,7 @@ def evaluate_committed_stopping(
             for s in criteria.stop_strings:
                 pos = full_text.find(s)
                 if pos != -1:
-                    visible_text = full_text[:pos]
-                    re_encoded = tokenizer.encode(visible_text, add_special_tokens=False)
-                    crop_idx = min(len(re_encoded), len(committed_tokens))
+                    crop_idx = _tokens_before_text_position(committed_tokens, pos, tokenizer)
                     candidates.append((crop_idx, 0, "stop_string", s))
         except Exception:
             pass
@@ -114,7 +141,21 @@ def evaluate_committed_stopping(
         threshold=criteria.repetition_threshold,
     )
     if is_rep:
-        candidates.append((len(committed_tokens), 2, "repetition", rep_unit))
+        # Earliest prefix that is already a loop, so the boundary does not depend
+        # on how many tokens a decoder commits per step.
+        first = next(
+            n
+            for n in range(
+                criteria.repetition_ngram_size * criteria.repetition_threshold,
+                len(committed_tokens) + 1,
+            )
+            if detect_repetition(
+                committed_tokens[:n],
+                ngram_size=criteria.repetition_ngram_size,
+                threshold=criteria.repetition_threshold,
+            )[0]
+        )
+        candidates.append((first, 2, "repetition", rep_unit))
 
     if not candidates:
         return StopDecision(stopped=False)

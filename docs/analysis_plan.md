@@ -80,3 +80,28 @@ The result tables fill the slots `{…}`. The wording for both outcomes is fixed
 ## 9. Outputs
 
 All numbers in the paper are produced by scripts from the JSON results in `results/review/final/` and checked by the number audit (Day 2). No number is typed in by hand.
+
+## 10. Deviations
+
+**D1 (Thursday 4 Dec 2026, evening): stop-boundary correction.**
+
+*What we found.* We replayed the first T4 development sweep (K3, 52 mismatching pairs). Most mismatches were not speculative errors but a stopping artifact:
+
+- Ordinary decoding checks task stop strings one token at a time. When a stop string spans two tokens (for example `Quest` then `ion:`), the first token is committed before the stop is seen and is never removed.
+- Block decoders see both tokens in one step and cut before the whole stop string.
+
+The two outputs then differ in length even though the token streams are identical. Only 12 of 52 pairs were genuine token disagreements, all FP16 near-ties that are exact in FP32. The other 40 were length differences (25 ended early, 15 ran late).
+
+*Change.*
+
+- Every decoder now truncates its final output at the stop boundary, computed from its own tokens (`stopping.final_tokens`).
+- The repetition boundary is the earliest prefix that is already a loop.
+- `exactness_margins.py` no longer counts length divergences as near-ties.
+- The sweep stores the tokens of every mismatching request.
+
+*Effect on the plan.*
+
+- The development sweep, the margin replay and the Phase 0 freeze are re-run with the corrected code.
+- Admission rules, thresholds and hypotheses are unchanged.
+- The issue was found on development data only, before any held-out decision was taken.
+- The earlier freeze (`d8_k1`) is withdrawn. It is reported in the paper as an example of how a stopping artifact can masquerade as an exactness failure.

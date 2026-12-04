@@ -25,7 +25,7 @@ from typing import Any, Generator, Optional
 import torch
 
 from .feedback import LearningState, validate_feedback
-from .stopping import StopCriteria, apply_stop_decision_to_block
+from .stopping import StopCriteria, apply_stop_decision_to_block, final_tokens
 from .vendor.self_speculation.llama_model_utils import (
     crop_past_key_values,
     forward,
@@ -174,7 +174,7 @@ def native_greedy(
         )
         collected.extend(step_tokens)
         if decision.stopped:
-            break
+            return final_tokens(collected, decision)
 
     return collected
 
@@ -331,6 +331,7 @@ def generate(
     ordinary_streak = 0  # consecutive adaptive fallback cycles
     criteria = stop_criteria or StopCriteria(eos_token_ids=tuple(eos), max_tokens=limit)
     stopped = False
+    last_decision = None
 
     # ── Prompt prefill ────────────────────────────────────────────────────
     # Run all layers over the full prompt; keep only the last token's logits
@@ -348,7 +349,8 @@ def generate(
     tokens.extend(first_step)
     del result
     if first_decision.stopped:
-        return dict(tokens=tokens, cycles=cycles, feedback_statistics={})
+        return dict(tokens=final_tokens(tokens, first_decision), cycles=cycles,
+                    feedback_statistics={})
 
     # ── Decode loop ───────────────────────────────────────────────────────
     while len(tokens) < limit and not stopped:
@@ -420,6 +422,7 @@ def generate(
         )
         if stop_decision.stopped:
             stopped = True
+            last_decision = stop_decision
 
         # ── Feedback and state update ─────────────────────────────────────
         predictions = {d: torch.cat(parts, dim=1)[0].tolist() for d, parts in collected.items()}
@@ -460,7 +463,11 @@ def generate(
             }
         )
 
-    return dict(tokens=tokens, cycles=cycles, feedback_statistics=state.export())
+    return dict(
+        tokens=final_tokens(tokens, last_decision),
+        cycles=cycles,
+        feedback_statistics=state.export(),
+    )
 
 
 # ---------------------------------------------------------------------------
