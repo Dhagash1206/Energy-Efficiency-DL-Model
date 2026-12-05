@@ -1,0 +1,244 @@
+commit 2d3d9aac94038b00ccb9a4c923abd98972764926
+part: A
+=== [07:45:31] pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== [07:45:46] hf_login
+HF login ok
+Sat Dec  5 07:45:46 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   40C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== [07:45:47] datasets
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796456775.780850     110 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+datasets cached
+1B frozen: d4_k3  decision: d4_k2  admitted: d12_k1,d12_k2,d12_k3,d12_k4,d4_k1,d4_k2,d4_k3,d4_k4,d8_k1,d8_k2,d8_k3,d8_k4
+=== [07:46:23] i1_1b_dv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796456791.173245     141 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  3.13it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:13<00:25,  5.15s/it]Fetching 8 files: 100%|██████████| 8/8 [00:13<00:00,  1.75s/it]
+{"draft_vocab_seen_tokens": 500, "draft_vocab_sizes": {"8192": 8192, "16384": 16384, "32768": 32768}}
+{"prompt_id": "gsm8k-train-6069", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.705625359375034, "j_per_token": 1.3435625, "ms_per_layer_pass": 1.2412992352362227, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.327163375000065, "j_per_token": 1.1789921875, "ms_per_layer_pass": 1.0914748582677207, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 22.466833570312428, "j_per_token": 1.4452578125, "ms_per_layer_pass": 1.4152336107283419, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 40.12091055468758, "j_per_token": 1.8847890625, "ms_per_layer_pass": 3.9262053142201916, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.085825218749793, "j_per_token": 1.0173125, "ms_per_layer_pass": 1.5228593280756888, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 17.70689289843741, "j_per_token": 1.23171875, "ms_per_layer_pass": 1.3490966017857073, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.247967921874881, "j_per_token": 0.9146171875, "ms_per_layer_pass": 1.2964372278287346, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.071044359374895, "j_per_token": 0.856859375, "ms_per_layer_pass": 1.3194745094637117, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.914747601562418, "j_per_token": 1.128890625, "ms_per_layer_pass": 1.2125521982142795, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.403771625000171, "j_per_token": 0.9133359375, "ms_per_layer_pass": 1.311684073394512, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.101310632812169, "j_per_token": 0.8591875, "ms_per_layer_pass": 1.3225297799684208, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.024127179687486, "j_per_token": 1.0705078125, "ms_per_layer_pass": 1.2208858803571419, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.960175320312462, "j_per_token": 0.958375, "ms_per_layer_pass": 1.3661333646788953, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.249764226562544, "j_per_token": 0.9075390625, "ms_per_layer_pass": 1.3375156317034744, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.23300386718718, "j_per_token": 1.0663984375, "ms_per_layer_pass": 1.2368002946428327, "reserved_gb": 2.591796875}
+{"prompt_id": "gsm8k-train-4730", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.564300507812327, "j_per_token": 1.3166953125, "ms_per_layer_pass": 1.232396882381879, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.661308093749994, "j_per_token": 1.1535703125, "ms_per_layer_pass": 1.1125233444881886, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 20.029236148437324, "j_per_token": 1.36909375, "ms_per_layer_pass": 1.2616841668306975, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.907919382812441, "j_per_token": 1.0508359375, "ms_per_layer_pass": 1.467012738472617, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 17.198859046875015, "j_per_token": 1.153578125, "ms_per_layer_pass": 1.5203411312154709, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 18.430913828124673, "j_per_token": 1.2025, "ms_per_layer_pass": 1.3844817899060788, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.21276464843757, "j_per_token": 0.9513828125, "ms_per_layer_pass": 1.3106872298270957, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.58874343749983, "j_per_token": 0.94990625, "ms_per_layer_pass": 1.2896126795579959, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.54221172656234, "j_per_token": 1.1080390625, "ms_per_layer_pass": 1.2426074536384857, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.258062578124786, "j_per_token": 0.9457265625, "ms_per_layer_pass": 1.3148645605187124, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.307269968749981, "j_per_token": 1.0494375, "ms_per_layer_pass": 1.3531288370165728, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.293440125000114, "j_per_token": 1.0426171875, "ms_per_layer_pass": 1.2239203849765343, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.647561312499668, "j_per_token": 0.94009375, "ms_per_layer_pass": 1.3507837521613526, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.238578921874968, "j_per_token": 1.0410546875, "ms_per_layer_pass": 1.3470567002762404, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.42625575000034, "j_per_token": 1.0353984375, "ms_per_layer_pass": 1.2338971455399317, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.850221273437274, "j_per_token": 1.290265625, "ms_per_layer_pass": 1.2504076392716392, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.402694109375005, "j_per_token": 1.137390625, "ms_per_layer_pass": 1.09623269980315, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_token": 19.74763414062508, "j_per_token": 1.2989453125, "ms_per_layer_pass": 1.2439454576771705, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.274973648437328, "j_per_token": 0.9340546875, "ms_per_layer_pass": 1.4977021532786705, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.786157984374992, "j_per_token": 0.9363515625, "ms_per_layer_pass": 1.5479194929824551, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.717309421875214, "j_per_token": 1.0400625, "ms_per_layer_pass": 1.3741909877049368, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.619912617187534, "j_per_token": 0.8436875, "ms_per_layer_pass": 1.328411854440793, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 11.493227835937425, "j_per_token": 0.736421875, "ms_per_layer_pass": 1.313511752678563, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.947340718750034, "j_per_token": 0.94690625, "ms_per_layer_pass": 1.219439625683063, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.027557882812513, "j_per_token": 0.8954921875, "ms_per_layer_pass": 1.3713218824013171, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 11.65759171093761, "j_per_token": 0.792328125, "ms_per_layer_pass": 1.3322961955357269, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.263605671875013, "j_per_token": 0.9524296875, "ms_per_layer_pass": 1.2470912062841542, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.932333546875174, "j_per_token": 0.8466328125, "ms_per_layer_pass": 1.3612982680921235, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 12.173429203124808, "j_per_token": 0.8459375, "ms_per_layer_pass": 1.3912490517856924, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.381509554687533, "j_per_token": 0.9505703125, "ms_per_layer_pass": 1.2573997424863417, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.807496781250045, "j_per_token": 1.371578125, "ms_per_layer_pass": 1.247716332677168, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.267843726562315, "j_per_token": 1.15, "ms_per_layer_pass": 1.0877381874999883, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 20.01775623437485, "j_per_token": 1.319984375, "ms_per_layer_pass": 1.2609610226377859, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.47530629687499, "j_per_token": 0.9485625, "ms_per_layer_pass": 1.4894205836012853, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 14.296890039062315, "j_per_token": 0.9484296875, "ms_per_layer_pass": 1.525001604166647, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.42685328906257, "j_per_token": 1.10390625, "ms_per_layer_pass": 1.354792023840212, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.768326179687595, "j_per_token": 0.849421875, "ms_per_layer_pass": 1.313782758038595, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 12.327164929687662, "j_per_token": 0.8504453125, "ms_per_layer_pass": 1.3148975925000173, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.188170617187247, "j_per_token": 1.0095078125, "ms_per_layer_pass": 1.2526326282216287, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.30209736718757, "j_per_token": 0.9003828125, "ms_per_layer_pass": 1.3687045522508112, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 12.488807781250166, "j_per_token": 0.850046875, "ms_per_layer_pass": 1.3321394966666844, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.77987582812501, "j_per_token": 1.007984375, "ms_per_layer_pass": 1.218958831185568, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.074045843749715, "j_per_token": 0.8473515625, "ms_per_layer_pass": 1.3452394437298743, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 12.558776632812574, "j_per_token": 0.8485703125, "ms_per_layer_pass": 1.3396028408333411, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.966149281250285, "j_per_token": 1.0048203125, "ms_per_layer_pass": 1.234321590206209, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6980", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 20.25698748437499, "j_per_token": 1.359625, "ms_per_layer_pass": 1.2760307076771646, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.665627492187586, "j_per_token": 1.20215625, "ms_per_layer_pass": 1.1127954325787455, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.694325695312376, "j_per_token": 1.3081953125, "ms_per_layer_pass": 1.240587445374008, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.599385593750181, "j_per_token": 1.048375, "ms_per_layer_pass": 1.49455191317367, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.758076164062551, "j_per_token": 1.04578125, "ms_per_layer_pass": 1.5097558001497056, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 19.68713532812494, "j_per_token": 1.3036171875, "ms_per_layer_pass": 1.3519062886266051, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.904744914062572, "j_per_token": 0.897359375, "ms_per_layer_pass": 1.332191129491025, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.628960914062294, "j_per_token": 0.9491171875, "ms_per_layer_pass": 1.3057687103293216, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 18.050755648437722, "j_per_token": 1.2100390625, "ms_per_layer_pass": 1.239536868562247, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.754569468749978, "j_per_token": 0.894875, "ms_per_layer_pass": 1.3178030628742494, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.714064421874728, "j_per_token": 0.9425703125, "ms_per_layer_pass": 1.3139223398203332, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 17.868059929687874, "j_per_token": 1.15103125, "ms_per_layer_pass": 1.2269912398068927, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.140703671875254, "j_per_token": 0.9456484375, "ms_per_layer_pass": 1.3547979565868506, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.283873476562459, "j_per_token": 0.9966953125, "ms_per_layer_pass": 1.3685148241017924, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 18.326253492187305, "j_per_token": 1.20371875, "ms_per_layer_pass": 1.2584551754291713, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.753537882812644, "j_per_token": 1.300890625, "ms_per_layer_pass": 1.244317346948828, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.70358067968747, "j_per_token": 1.19540625, "ms_per_layer_pass": 1.1151861845472422, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_token": 19.847172046874917, "j_per_token": 1.3062578125, "ms_per_layer_pass": 1.2502155620078688, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 17.216845890625, "j_per_token": 1.1482421875, "ms_per_layer_pass": 1.4810190013440858, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 17.657972289062407, "j_per_token": 1.1435625, "ms_per_layer_pass": 1.5230596044474314, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 19.389739273437456, "j_per_token": 1.3041171875, "ms_per_layer_pass": 1.3666776580396445, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.27394916406255, "j_per_token": 1.00209375, "ms_per_layer_pass": 1.313888100134413, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.268948874999744, "j_per_token": 1.055953125, "ms_per_layer_pass": 1.3169982857142637, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 17.350494781249726, "j_per_token": 1.16259375, "ms_per_layer_pass": 1.222942363436104, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.589965570312447, "j_per_token": 1.0558828125, "ms_per_layer_pass": 1.3410723071236514, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.858866617187495, "j_per_token": 1.0581953125, "ms_per_layer_pass": 1.3678806785714281, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 17.534767460937406, "j_per_token": 1.16328125, "ms_per_layer_pass": 1.235930746145368, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.517587320312387, "j_per_token": 1.0597265625, "ms_per_layer_pass": 1.3348462211021408, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.669887046874997, "j_per_token": 1.0559609375, "ms_per_layer_pass": 1.3515805539083556, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 17.83080410156268, "j_per_token": 1.216453125, "ms_per_layer_pass": 1.2567967648678542, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.723617640625246, "j_per_token": 1.3097109375, "ms_per_layer_pass": 1.2424326072834802, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.44998300781253, "j_per_token": 1.1513984375, "ms_per_layer_pass": 1.099211528051183, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.576143429687498, "j_per_token": 1.2570703125, "ms_per_layer_pass": 1.2331428932086612, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.968197859374975, "j_per_token": 0.89246875, "ms_per_layer_pass": 1.5035591721014463, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 12.3240387500001, "j_per_token": 0.840984375, "ms_per_layer_pass": 1.5226611583011707, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.392442429687513, "j_per_token": 0.947953125, "ms_per_layer_pass": 1.3625980998520721, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 11.234902367187605, "j_per_token": 0.741453125, "ms_per_layer_pass": 1.3025973759058092, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 10.728631234375285, "j_per_token": 0.743125, "ms_per_layer_pass": 1.325545171814707, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.901275046875107, "j_per_token": 0.983359375, "ms_per_layer_pass": 1.410771602071016, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 11.516016117187444, "j_per_token": 0.7950703125, "ms_per_layer_pass": 1.3351902744565152, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 10.854520648437394, "j_per_token": 0.6900078125, "ms_per_layer_pass": 1.3410990762548132, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.114615335937607, "j_per_token": 0.8423671875, "ms_per_layer_pass": 1.2416203868343296, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 11.916357617187678, "j_per_token": 0.846296875, "ms_per_layer_pass": 1.381606680253644, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 10.931487726562494, "j_per_token": 0.6872265625, "ms_per_layer_pass": 1.3506085222007715, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.225066359375148, "j_per_token": 0.8428984375, "ms_per_layer_pass": 1.2520772884615525, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.862751796875244, "j_per_token": 1.3079140625, "ms_per_layer_pass": 1.2511969635826925, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.427106359374722, "j_per_token": 1.1496015625, "ms_per_layer_pass": 1.097770479330691, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.719978757812395, "j_per_token": 1.306578125, "ms_per_layer_pass": 1.242203386318891, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 17.111330429687488, "j_per_token": 1.151734375, "ms_per_layer_pass": 1.4759099022911042, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 18.860675390625303, "j_per_token": 1.254, "ms_per_layer_pass": 1.53964697066329, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 20.778521468750366, "j_per_token": 1.35909375, "ms_per_layer_pass": 1.3569646673469626, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.172958945312676, "j_per_token": 1.05625, "ms_per_layer_pass": 1.3087188308625488, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.1481538124999, "j_per_token": 1.055359375, "ms_per_layer_pass": 1.318216637755094, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 19.39095443749972, "j_per_token": 1.3204921875, "ms_per_layer_pass": 1.2663480448979407, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.182788562499994, "j_per_token": 1.0032109375, "ms_per_layer_pass": 1.3095666684636114, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.362367390624577, "j_per_token": 1.1078984375, "ms_per_layer_pass": 1.3357034604591491, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 18.8080622187492, "j_per_token": 1.26590625, "ms_per_layer_pass": 1.228281614285662, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 15.496164421874958, "j_per_token": 1.0569375, "ms_per_layer_pass": 1.3365963921832849, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 16.70527626562457, "j_per_token": 1.1088203125, "ms_per_layer_pass": 1.3636960216836382, "reserved_gb": 2.630859375}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 18.955551453124997, "j_per_token": 1.2636171875, "ms_per_layer_pass": 1.237913564285714, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "engine", "config": "d0_k0", "tokens": 113, "match_ref": true, "ms_per_token": 19.689431486726466, "j_per_token": 1.2996902654867257, "ms_per_layer_pass": 1.2415768738839792, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "hf_loop", "config": "d0_k0", "tokens": 113, "match_ref": true, "ms_per_token": 17.852366876106107, "j_per_token": 1.1773716814159292, "ms_per_layer_pass": 1.1257351880580302, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "hf_generate", "config": "d0_k0", "tokens": 113, "match_ref": false, "ms_per_token": 19.756421115044937, "j_per_token": 1.3009911504424778, "ms_per_layer_pass": 1.245801108258972, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token": 14.028645309734008, "j_per_token": 0.9466283185840707, "ms_per_layer_pass": 1.4732685130110994, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec", "config": "d4_k3", "tokens": 113, "match_ref": true, "ms_per_token": 14.20641099115029, "j_per_token": 0.9473628318584071, "ms_per_layer_pass": 1.5087635733082545, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec", "config": "d8_k3", "tokens": 113, "match_ref": true, "ms_per_token": 17.141794150442347, "j_per_token": 1.1211061946902654, "ms_per_layer_pass": 1.3835876707142754, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token": 12.641992672566245, "j_per_token": 0.8348761061946902, "ms_per_layer_pass": 1.3276442118958973, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 113, "match_ref": true, "ms_per_token": 12.799530044248083, "j_per_token": 0.8971592920353982, "ms_per_layer_pass": 1.3593485855263472, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 113, "match_ref": true, "ms_per_token": 15.30915438938067, "j_per_token": 1.0164513274336282, "ms_per_layer_pass": 1.2356674614285825, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token": 13.0863873185844, "j_per_token": 0.9007433628318584, "ms_per_layer_pass": 1.3743139098513357, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 113, "match_ref": true, "ms_per_token": 12.72197020354012, "j_per_token": 0.8372389380530973, "ms_per_layer_pass": 1.3511114971804827, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 113, "match_ref": true, "ms_per_token": 15.692391805310136, "j_per_token": 1.080061946902655, "ms_per_layer_pass": 1.266600195714318, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token": 13.184511814160057, "j_per_token": 0.8974513274336283, "ms_per_layer_pass": 1.384618805762162, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 113, "match_ref": true, "ms_per_token": 13.425270769911211, "j_per_token": 0.8896548672566372, "ms_per_layer_pass": 1.4258041325187658, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 113, "match_ref": true, "ms_per_token": 15.892001300884239, "j_per_token": 1.0777964601769912, "ms_per_layer_pass": 1.2827115335713708, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.968552710937892, "j_per_token": 1.3122890625, "ms_per_layer_pass": 1.257861588090576, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.497274929687556, "j_per_token": 1.152875, "ms_per_layer_pass": 1.1021905467519721, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 20.20945037500077, "j_per_token": 1.3095703125, "ms_per_layer_pass": 1.2730362440945366, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.805934351561966, "j_per_token": 0.9431796875, "ms_per_layer_pass": 1.5129791070204894, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 12.88354379687462, "j_per_token": 0.838859375, "ms_per_layer_pass": 1.549900005639052, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 14.62489740625017, "j_per_token": 0.990765625, "ms_per_layer_pass": 1.3604555726744345, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.039726796875705, "j_per_token": 0.792140625, "ms_per_layer_pass": 1.3194221147261047, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 10.972107742187376, "j_per_token": 0.7397265625, "ms_per_layer_pass": 1.3199528110902106, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.322719492188106, "j_per_token": 0.8951796875, "ms_per_layer_pass": 1.2393227434593588, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.17802029687487, "j_per_token": 0.84528125, "ms_per_layer_pass": 1.3345775667808075, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 11.009310554687346, "j_per_token": 0.74009375, "ms_per_layer_pass": 1.3244283374059964, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.145787812499421, "j_per_token": 0.8967734375, "ms_per_layer_pass": 1.2228639825580856, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 12.245075890624513, "j_per_token": 0.7938515625, "ms_per_layer_pass": 1.3419261249999466, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 11.227694875000083, "j_per_token": 0.741203125, "ms_per_layer_pass": 1.3507001353383559, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.816866726562793, "j_per_token": 0.896453125, "ms_per_layer_pass": 1.2852899280523529, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "engine", "config": "d0_k0", "tokens": 77, "match_ref": true, "ms_per_token": 19.786629207791897, "j_per_token": 1.3012727272727271, "ms_per_layer_pass": 1.2529362245065594, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "hf_loop", "config": "d0_k0", "tokens": 77, "match_ref": true, "ms_per_token": 17.396721831169266, "j_per_token": 1.1299350649350648, "ms_per_layer_pass": 1.1016016291118695, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "hf_generate", "config": "d0_k0", "tokens": 77, "match_ref": false, "ms_per_token": 19.674982519481468, "j_per_token": 1.307233766233766, "ms_per_layer_pass": 1.245866491776376, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec", "config": "d4_k2", "tokens": 77, "match_ref": true, "ms_per_token": 13.928940285714143, "j_per_token": 0.9558181818181818, "ms_per_layer_pass": 1.4896227805555402, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec", "config": "d4_k3", "tokens": 77, "match_ref": false, "ms_per_token": 14.572237129870357, "j_per_token": 0.9615844155844157, "ms_per_layer_pass": 1.541294311813211, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec", "config": "d8_k3", "tokens": 77, "match_ref": false, "ms_per_token": 16.795311454546077, "j_per_token": 1.130025974025974, "ms_per_layer_pass": 1.405694545652226, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 77, "match_ref": true, "ms_per_token": 12.487555155844317, "j_per_token": 0.834396103896104, "ms_per_layer_pass": 1.3354746486111284, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 77, "match_ref": false, "ms_per_token": 12.512080649350077, "j_per_token": 0.8351103896103896, "ms_per_layer_pass": 1.323393145604335, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 77, "match_ref": false, "ms_per_token": 14.575836818182749, "j_per_token": 0.962948051948052, "ms_per_layer_pass": 1.219934168478339, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 77, "match_ref": true, "ms_per_token": 12.452161844156048, "j_per_token": 0.8367922077922079, "ms_per_layer_pass": 1.3316895305555774, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 77, "match_ref": false, "ms_per_token": 12.63970604545441, "j_per_token": 0.8333636363636363, "ms_per_layer_pass": 1.3368919855769088, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 77, "match_ref": false, "ms_per_token": 15.359855649350791, "j_per_token": 1.056142857142857, "ms_per_layer_pass": 1.285553135869577, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 77, "match_ref": true, "ms_per_token": 12.959006019480944, "j_per_token": 0.8802792207792207, "ms_per_layer_pass": 1.3858936993056008, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 77, "match_ref": false, "ms_per_token": 13.016523974026502, "j_per_token": 0.8754675324675325, "ms_per_layer_pass": 1.376747728022034, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 77, "match_ref": false, "ms_per_token": 15.143158272726632, "j_per_token": 0.9693506493506494, "ms_per_layer_pass": 1.267416507608642, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.676302007813007, "j_per_token": 1.30846875, "ms_per_layer_pass": 1.239452094980347, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 17.76115438281245, "j_per_token": 1.152296875, "ms_per_layer_pass": 1.118812874507871, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19.866122007812237, "j_per_token": 1.309640625, "ms_per_layer_pass": 1.2514092603346292, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.621869015624789, "j_per_token": 0.9974140625, "ms_per_layer_pass": 1.4806955965189659, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.601515507811968, "j_per_token": 0.8872421875, "ms_per_layer_pass": 1.5271877061402912, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 15.233774500000408, "j_per_token": 1.0421171875, "ms_per_layer_pass": 1.369328044943857, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.133628078125348, "j_per_token": 0.84565625, "ms_per_layer_pass": 1.329987653481048, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv8192", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 11.716118328124914, "j_per_token": 0.7923125, "ms_per_layer_pass": 1.3154939877192886, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv8192", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.544766882812809, "j_per_token": 0.898734375, "ms_per_layer_pass": 1.2175071355337357, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.248751515624768, "j_per_token": 0.847, "ms_per_layer_pass": 1.3416457231012424, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 11.894090851562567, "j_per_token": 0.8444453125, "ms_per_layer_pass": 1.335476867543867, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.687354460937051, "j_per_token": 0.89734375, "ms_per_layer_pass": 1.2303239964887238, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.606157546874442, "j_per_token": 0.9008515625, "ms_per_layer_pass": 1.377838738923994, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 12.056633179687637, "j_per_token": 0.845265625, "ms_per_layer_pass": 1.3537272342105418, "reserved_gb": 2.630859375}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 13.889556429687033, "j_per_token": 0.8950546875, "ms_per_layer_pass": 1.2484994543538905, "reserved_gb": 2.630859375}
+# Ordinary-decoding baseline check (81deb0f88734409cca506bcefcfb5c6bd2667565, 16 layers)
+
+| Implementation | Requests | ms/token | J/token | ms per layer pass | vs engine ordinary | Acceptance | Exact |
+|---|---:|---:|---:|---:|---:|---:|---|
+| engine:d0_k0 | 12 | 19.8 | 1.319 | 1.25 | 1.000 | n/a | True |
+| hf_generate:d0_k0 | 12 | 20.1 | 1.321 | 1.26 | 1.013 | n/a | False |
+| hf_loop:d0_k0 | 12 | 17.5 | 1.162 | 1.11 | 0.885 | n/a | True |
+| spec:d4_k2 | 12 | 17.1 | 1.081 | 1.70 | 0.866 | 0.685 | True |
+| spec:d4_k3 | 12 | 15.0 | 1.000 | 1.53 | 0.760 | 0.609 | False |
+| spec:d8_k3 | 12 | 17.2 | 1.149 | 1.37 | 0.869 | 0.718 | False |
+| spec_dv16384:d4_k2 | 12 | 13.5 | 0.905 | 1.34 | 0.679 | 0.686 | True |
+| spec_dv16384:d4_k3 | 12 | 13.2 | 0.886 | 1.34 | 0.664 | 0.610 | False |
+| spec_dv16384:d8_k3 | 12 | 15.6 | 1.034 | 1.24 | 0.785 | 0.718 | False |
+| spec_dv32768:d4_k2 | 12 | 13.7 | 0.916 | 1.36 | 0.690 | 0.686 | True |
+| spec_dv32768:d4_k3 | 12 | 13.4 | 0.905 | 1.36 | 0.676 | 0.610 | False |
+| spec_dv32768:d8_k3 | 12 | 15.8 | 1.037 | 1.25 | 0.797 | 0.718 | False |
+| spec_dv8192:d4_k2 | 12 | 13.3 | 0.882 | 1.32 | 0.670 | 0.686 | True |
+| spec_dv8192:d4_k3 | 12 | 13.0 | 0.873 | 1.32 | 0.654 | 0.610 | False |
+| spec_dv8192:d8_k3 | 12 | 15.7 | 1.057 | 1.25 | 0.793 | 0.718 | False |
+I1 chosen draft vocabulary for d4_k3: 'none (full head)'
