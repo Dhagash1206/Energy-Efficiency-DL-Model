@@ -20,13 +20,26 @@ from typing import Any, Dict, List
 from hardware_aware_selective_feedback.review_analysis import primary_ratio
 
 
-def rows_from_sweep(report: Dict[str, Any]) -> List[Dict[str, Any]]:
+def rows_from_sweep(report: Dict[str, Any], sp_leading_space: bool = False) -> List[Dict[str, Any]]:
     rows = []
     for rec in report["sweep_records"]:
         name = f"d{rec['depth']}_k{rec['draft_length']}"
         for req in rec["requests"]:
-            rows.append(dict(req, policy=name, _cluster=req["prompt_id"]))
+            row = dict(req, policy=name, _cluster=req["prompt_id"])
+            if sp_leading_space and "completion" in row:
+                row["completion"] = restore_sp_space(row["completion"])
+            rows.append(row)
     return rows
+
+
+def restore_sp_space(completion: str) -> str:
+    """Undo the SentencePiece decode of a stored completion (deviation D4).
+
+    Decoding a Llama 2 completion on its own removes exactly one space: the one of a
+    leading "▁" piece. A completion that begins with a newline had no such piece.
+    For reports written before stopping.visible_text restored the space itself.
+    """
+    return completion if completion.startswith("\n") or not completion else " " + completion
 
 
 def test_tasks(split_config: Path) -> Dict[str, Dict[str, Any]]:
@@ -63,8 +76,8 @@ def humaneval_pass(rows, tasks, image: str, timeout: float = 3.0) -> Dict[str, D
 
 
 def analyse(report: Dict[str, Any], answers: Dict[str, str] = None,
-            humaneval: Dict[str, Dict[str, Any]] = None) -> Dict[str, Any]:
-    rows = rows_from_sweep(report)
+            humaneval: Dict[str, Dict[str, Any]] = None, sp_leading_space: bool = False) -> Dict[str, Any]:
+    rows = rows_from_sweep(report, sp_leading_space)
     tokens = int(report.get("arguments", {}).get("tokens", 0))
     key = next((k for k in ("dynamic_energy_j", "energy_j", "latency_s")
                 if all(r.get(k) is not None for r in rows)), "latency_s")
@@ -138,6 +151,9 @@ def main() -> None:
     parser.add_argument("--title", default="Exploratory held-out comparison")
     parser.add_argument("--docker-image", default=None,
                         help="Score HumanEval pass@1 in this local Docker image (e.g. python:3.12-slim).")
+    parser.add_argument("--sp-leading-space", action="store_true",
+                        help="Restore the space SentencePiece (Llama 2) decoding dropped from stored "
+                        "completions (deviation D4); for 7B reports written before the fix.")
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding="utf-8"))
     answers = humaneval = None
@@ -146,10 +162,12 @@ def main() -> None:
         tasks = test_tasks(Path(split)) if split else {}
         answers = gsm8k_answers(tasks)
         if args.docker_image:
-            humaneval = humaneval_pass(rows_from_sweep(report), tasks, args.docker_image)
+            humaneval = humaneval_pass(rows_from_sweep(report, args.sp_leading_space), tasks,
+                                       args.docker_image)
     except Exception as exc:  # scoring is optional; energy results do not depend on it
         print(f"Quality scoring skipped: {exc}")
-    result = analyse(report, answers, humaneval)
+    result = analyse(report, answers, humaneval, args.sp_leading_space)
+    result["sp_leading_space_restored"] = args.sp_leading_space
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     args.output.with_suffix(".md").write_text(markdown(result, args.title), encoding="utf-8")

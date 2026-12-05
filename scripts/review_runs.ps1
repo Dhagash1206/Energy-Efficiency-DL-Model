@@ -15,7 +15,7 @@
 
 param(
     [ValidateSet("all", "probe", "micro", "decide", "sweep", "freeze", "main", "headroom", "boundary",
-                 "dvfs", "quant", "analyze", "fair", "cap")]
+                 "dvfs", "quant", "analyze", "fair", "cap", "base")]
     [string]$Stage = "all",
     # cuda = NVIDIA (NVML energy); xpu = Intel Arc iGPU, cpu = CPU only (EMI package energy).
     [ValidateSet("cuda", "xpu", "cpu")]
@@ -34,7 +34,7 @@ param(
     [int[]]$Clocks = @(1500, 1100, 800),
     [double[]]$PowerLimits = @(60, 45, 30)
 )
-# "all" = probe, micro, decide, sweep, freeze, main, analyze, fair, cap (cpu: no main, fair, cap).
+# "all" = probe, micro, decide, sweep, freeze, main, analyze, fair, cap, base (cpu: no main, fair, cap).
 # headroom, boundary (needs battery), dvfs (needs Administrator) and quant run only when asked
 # for by name. fair and cap are exploratory checks (analysis_plan.md section 10, E1 and E2).
 
@@ -88,14 +88,14 @@ $cpuFlag = @()
 if ($Stage -in "all", "probe") {
     Invoke-Py @("-c", "from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('gsm8k','test'); source_file('humaneval'); print('datasets cached')")
 }
-if (($Device -ne "cuda") -and ($Stage -in "all", "probe", "micro", "sweep", "main")) {
+if (($Device -ne "cuda") -and ($Stage -in "all", "probe", "micro", "sweep", "main", "fair", "cap", "base")) {
     # On the iGPU and CPU, package energy (EMI) is the primary meter: it must work.
     & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if (-not ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true')) {
         throw "EMI package energy unavailable: run from an Administrator PowerShell."
     }
 }
-if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant", "fair", "cap")) {
+if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant", "fair", "cap", "base")) {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.measurement", "--device", "cuda", "--energy-source", "nvml")
     & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true') {
@@ -357,4 +357,43 @@ if (($Stage -in "all", "cap") -and ($Device -ne "cpu")) {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.explore_analysis",
         "$out\cap512_heldout.json", "--output", "$out\cap512_analysis.json",
         "--title", "$DeviceLabel held-out, 512-token cap (exploratory)")
+}
+
+# 7. Lean ordinary baseline (exploratory, analysis_plan.md section 10, E4). engine.generate
+#    pays per-cycle bookkeeping on every ordinary token; on the T4 1B the model's own
+#    forward/cache loop (native_greedy) is ~12 % faster. (a) diag_ordinary times ordinary
+#    decoding three ways next to the chosen configs; (b) the held-out prompts again with
+#    ordinary decoding through that lean loop, against the frozen and the decided configs.
+if ($Stage -in "all", "base") {
+    $frozen = if (Test-Path "$out\frozen_primary.json") { "$out\frozen_primary.json" } else { "$out\frozen_fixed_baseline.json" }
+    if (-not (Test-Path $frozen)) { throw "Run -Stage freeze first (no $frozen)" }
+    $baseConfigs = @("d0_k0", (& $Python -m hardware_aware_selective_feedback.admitted frozen $frozen).Trim())
+    if (Test-Path "$out\decision.json") {
+        $decided = (& $Python -m hardware_aware_selective_feedback.admitted decision "$out\decision.json").Trim()
+        if ($baseConfigs -notcontains $decided) { $baseConfigs += $decided }
+    }
+    $baseConfigs = @($baseConfigs | Select-Object -Unique)
+    $specConfigs = @($baseConfigs | Where-Object { $_ -ne "d0_k0" })
+    $baseSplit = if ($Device -eq "cpu") { "configs\review_reduced.json" } else { $MainSplit }
+    Write-Host "Lean-baseline configurations: $($baseConfigs -join ' ')" -ForegroundColor Green
+    if (-not (Test-Path "$out\diag_ordinary.json")) {
+        Invoke-Py (@("-m", "hardware_aware_selective_feedback.diag_ordinary",
+            "--split-config", $SweepSplit, "--prompts", "6", "--tokens", "$([Math]::Min($Tokens, 128))",
+            "--device", $Device, "--precision", $Precision, "--energy-source", $Energy,
+            "--output", "$out\diag_ordinary.json", "--configs") + $specConfigs)
+    }
+    if (-not (Test-Path "$out\heldout_lean.json")) {
+        Invoke-Py (@(
+            "-m", "hardware_aware_selective_feedback.baseline_selection",
+            "--split-config", $baseSplit, "--split", "test", "--max-prompt-tokens", "2048",
+            "--tokens", "$Tokens", "--repeats", "1", "--task-stops", "--min-measure-seconds", "1.0",
+            "--idle-seconds", "2", "--idle-samples", "5", "--ordinary-impl", "hf",
+            "--output-frozen", "$out\heldout_lean_unused_frozen.json", "--output-report", "$out\heldout_lean.json",
+            "--configs") + $baseConfigs + $Dev + $cpuFlag)
+    }
+    if (-not (Test-Path "$out\heldout_lean_analysis.json")) {
+        Invoke-Py @("-m", "hardware_aware_selective_feedback.explore_analysis",
+            "$out\heldout_lean.json", "--output", "$out\heldout_lean_analysis.json",
+            "--title", "$DeviceLabel held-out, lean ordinary baseline (exploratory)")
+    }
 }

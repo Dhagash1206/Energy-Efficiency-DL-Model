@@ -57,6 +57,29 @@ class CanonicalStopTests(unittest.TestCase):
         self.assertEqual(final_tokens(block, decision), [0, 2])
         self.assertEqual(visible_text(final_tokens(block, decision), tok, ("cd",)), "acc")
 
+    def test_visible_text_restores_sentencepiece_space(self):
+        from hardware_aware_selective_feedback.explore_analysis import restore_sp_space
+        from hardware_aware_selective_feedback.stopping import visible_text
+
+        class SentencePieceLike:
+            # Like Llama 2: decoding on its own drops the space of a leading "▁" piece.
+            pieces = {0: "▁▁▁▁return", 1: "▁x", 2: "<0x0A>"}
+
+            def convert_ids_to_tokens(self, i):
+                return self.pieces[i]
+
+            def decode(self, tokens, skip_special_tokens=False):
+                text = "".join(self.pieces[t] for t in tokens).replace("<0x0A>", "\n")
+                text = text.replace("▁", " ")
+                return text[1:] if text.startswith(" ") else text
+
+        sp = SentencePieceLike()
+        self.assertEqual(visible_text([0, 1, 2], sp, ()), "    return x\n")
+        self.assertEqual(visible_text([2, 0, 1], sp, ()), "\n    return x")
+        self.assertEqual(visible_text([0, 1], PieceTokenizer(), ()), "abb")  # no ▁ pieces: unchanged
+        self.assertEqual(restore_sp_space("   return x"), "    return x")
+        self.assertEqual(restore_sp_space("\n    return x"), "\n    return x")
+
     def test_decoders_agree_with_stop_strings(self):
         torch.manual_seed(5)
         model = LlamaForCausalLM(

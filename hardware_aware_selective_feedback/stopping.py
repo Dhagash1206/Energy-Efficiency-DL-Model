@@ -78,6 +78,16 @@ def _tokens_covering_text_position(tokens: Sequence[int], position: int, tokeniz
 def visible_text(tokens: Sequence[int], tokenizer: Any, stop_strings: Sequence[str] = ()) -> str:
     """Decoded output cut at the first task stop string (what a user would see)."""
     text = tokenizer.decode(list(tokens), skip_special_tokens=True)
+    # SentencePiece tokenizers (Llama 2) drop the space of a leading "▁" piece when a
+    # completion is decoded on its own, so "    return" comes back as "   return"
+    # (deviation D4). Restore it; byte-level BPE (Llama 3) keeps the space and is unaffected.
+    if tokens and hasattr(tokenizer, "convert_ids_to_tokens"):
+        first_id = int(list(tokens)[0])
+        piece = tokenizer.convert_ids_to_tokens(first_id)
+        if isinstance(piece, str) and piece.startswith("▁"):
+            piece = piece.replace("▁", " ")
+            if tokenizer.decode([first_id], skip_special_tokens=True) == piece[1:]:
+                text = " " + text
     cut = min((i for i in (text.find(s) for s in stop_strings if s) if i != -1), default=len(text))
     text = text[:cut]
     # A kept straddling token can end with the first characters of a stop string

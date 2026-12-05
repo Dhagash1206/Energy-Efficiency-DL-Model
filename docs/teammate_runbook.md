@@ -1,6 +1,6 @@
 # Laptop-GPU runbook (teammates): RTX 3050 and RTX 4050
 
-Two teammates run the same protocol, one on an **RTX 3050 Laptop GPU** and one on an **RTX 4050 Laptop GPU**. The only difference is one settings line (table below). Total: about 7–10 h unattended tonight, then about 1 h on battery tomorrow morning. Start as early in the evening as you can. You only type the commands in this file.
+Two teammates run the same protocol, one on an **RTX 3050 Laptop GPU** and one on an **RTX 4050 Laptop GPU**. The only difference is one settings line (table below). Total: about 8–11 h unattended tonight, then about 1 h on battery tomorrow morning. Start as early in the evening as you can. You only type the commands in this file.
 
 | Your laptop | Your settings line (step 3) | Results folder |
 |---|---|---|
@@ -20,13 +20,19 @@ git clone -b review_fixes https://github.com/Dhagash1206/Energy-Efficiency-DL-Mo
 cd Energy-Efficiency-DL-Model
 git log --oneline -3
 ```
-**Already cloned earlier?** Get the latest code instead (it fixes how HumanEval answers are scored and adds two checks):
+**Already cloned earlier?** Get the latest code instead (it fixes how HumanEval answers are scored and adds three checks):
 ```powershell
 cd <path>\Energy-Efficiency-DL-Model
 git pull --no-edit
-git log --oneline | Select-String "fair-controller"
+git log --oneline | Select-String "lean-baseline stage"
 ```
-The last command must print a line containing `Laptop runs: fair-controller and 512-token-cap stages`. If it prints nothing, the pull did not work: ask before running anything. **If your run has already started with the old code, do not stop it:** let it finish, then do the pull above and run only `.\scripts\review_runs.ps1 -Stage fair @T` and `.\scripts\review_runs.ps1 -Stage cap @T` (step 3 first, in an Administrator window).
+The last command must print a line containing `Laptop runs: lean-baseline stage`. If it prints nothing, the pull did not work: ask before running anything. **If your run has already started (or finished) with older code, do not stop it:** let it finish, then do the pull above and run, one after the other (step 3 first, in an Administrator window):
+```powershell
+.\scripts\review_runs.ps1 -Stage fair @T
+.\scripts\review_runs.ps1 -Stage cap @T
+.\scripts\review_runs.ps1 -Stage base @T
+```
+Each one skips work that is already saved, so running one twice is harmless.
 
 The run commits its pre-registered decision to your **local** copy (nothing is pushed), so git needs a name in this folder:
 ```powershell
@@ -57,7 +63,7 @@ $T = @{ Tag = "rtx4050"; Label = "RTX 4050 Laptop" }    # RTX 3050 laptop: Tag =
 ```
 Type the `$T` line for **your** laptop in every new PowerShell window. Every command below uses it (`@T`), so your results go to your own folder.
 
-## 4. Tonight (about 5–8 h)
+## 4. Tonight (about 6–9 h)
 
 **Probe (1 min):**
 ```powershell
@@ -77,9 +83,10 @@ It must say NVML energy is available. "CPU package counter (EMI) available" is w
 5. held-out main: 60 prompts × 2 repeats, with DEL and the published controllers;
 6. analyses;
 7. **fair**: the held-out run again, with the adaptive controllers allowed to use every configuration the freeze admitted (review point 2);
-8. **cap**: ordinary vs the chosen configurations on the held-out prompts with a 512-token limit (review point 5).
+8. **cap**: ordinary vs the chosen configurations on the held-out prompts with a 512-token limit (review point 5);
+9. **base**: ordinary decoding timed three ways (about 10 min), then ordinary vs the chosen configurations on the held-out prompts again, with ordinary decoding through the model's own leaner loop (about 30 min). This checks that the saving is not an artefact of a slow baseline.
 
-If the window closes or something fails during steps 7–8, the earlier results are already saved: just run the missing step again, e.g. `.\scripts\review_runs.ps1 -Stage cap @T`.
+If the window closes or something fails during steps 7–9, the earlier results are already saved: just run the missing step again, e.g. `.\scripts\review_runs.ps1 -Stage cap @T`.
 
 **Then, still tonight (about 1 h):**
 ```powershell
