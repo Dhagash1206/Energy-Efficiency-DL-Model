@@ -71,17 +71,24 @@ def predict(report: Dict[str, Any], layers: int = 16, grid: Sequence = GRID) -> 
     }
 
 
-def sweep_j_per_token(sweep: Dict[str, Any]) -> Dict[str, float]:
+def sweep_j_per_token(sweep: Dict[str, Any], strict: bool = True) -> Dict[str, float]:
     return {
         f"d{r['depth']}_k{r['draft_length']}": r["energy_j_per_token"]
         for r in sweep.get("sweep_records", [])
-        if r.get("energy_j_per_token") is not None and r.get("greedy_mismatches", 0) == 0
+        if r.get("energy_j_per_token") is not None
+        and (not strict or r.get("greedy_mismatches", 0) == 0)
     }
 
 
 def score(micro: Dict[str, Any], sweep: Dict[str, Any], layers: int = 16) -> Dict[str, Any]:
     prediction = predict(micro, layers)
     measured = sweep_j_per_token(sweep)
+    admission = "strict"
+    if not any(c != "d0_k0" for c in measured):
+        # Every speculative config had an FP16 mismatch (e.g. the Arc iGPU); score against all
+        # of them and say so. phase0.json gives the same comparison under each admission rule.
+        measured = sweep_j_per_token(sweep, strict=False)
+        admission = "unfiltered (no speculative config was mismatch-free)"
     speculative = {c: v for c, v in measured.items() if c != "d0_k0"}
     winner = min(speculative, key=speculative.get)
     chosen = prediction["predicted_best"]
@@ -105,6 +112,7 @@ def score(micro: Dict[str, Any], sweep: Dict[str, Any], layers: int = 16) -> Dic
     common = [c for c in ranks_measured if c in ranks_predicted]
     return {
         **prediction,
+        "admission": admission,
         "sweep_winner": winner,
         "sweep_winner_j_per_token": measured[winner],
         "predicted_config_measured_j_per_token": chosen_cost,
