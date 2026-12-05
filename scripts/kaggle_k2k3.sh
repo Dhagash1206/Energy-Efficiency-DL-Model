@@ -22,8 +22,9 @@ set -u
 # Job switch: the notebook cell always calls this script; scripts/KAGGLE_JOB names the job
 # to run instead ("explore" -> kaggle_explore.sh), so the notebook never needs editing.
 HERE="$(cd "$(dirname "$0")" && pwd)"
-if [ -f "$HERE/KAGGLE_JOB" ] && [ "$(tr -d '[:space:]' < "$HERE/KAGGLE_JOB")" = explore ]; then
-  exec bash "$HERE/kaggle_explore.sh"
+JOB="$( [ -f "$HERE/KAGGLE_JOB" ] && tr -d '[:space:]' < "$HERE/KAGGLE_JOB" )"
+if [ -n "$JOB" ] && [ -f "$HERE/kaggle_$JOB.sh" ]; then
+  exec bash "$HERE/kaggle_$JOB.sh"
 fi
 export PYTHONUNBUFFERED=1
 export CUDA_VISIBLE_DEVICES=0

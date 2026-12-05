@@ -152,6 +152,7 @@ def run_development_baseline_sweep(
     select: bool = True,
     max_prompt_tokens: int = 256,
     keep_completions: bool = False,
+    ordinary_impl: str = "engine",
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Execute fixed configuration sweep on development/calibration prompts only.
 
@@ -212,8 +213,15 @@ def run_development_baseline_sweep(
             order = list(actions)
             rng.shuffle(order)
             for action in order:
-                output, measured = meter.run(
-                    lambda: generate(
+                if ordinary_impl == "hf" and action.depth == 0:
+                    # Ordinary decoding through the model's own forward and cache
+                    # (native_greedy), with the same stop rule as every other config.
+                    request = lambda: {"tokens": native_greedy(
+                        model, task_info["ids"], limit=tokens, eos=eos,
+                        stop_criteria=task_info["stop"], tokenizer=tokenizer if stops else None,
+                    ), "cycles": []}
+                else:
+                    request = lambda: generate(
                         model,
                         task_info["ids"],
                         tokens,
@@ -222,9 +230,8 @@ def run_development_baseline_sweep(
                         eos=eos,
                         stop_criteria=task_info["stop"],
                         tokenizer=tokenizer if stops else None,
-                    ),
-                    min_seconds,
-                )
+                    )
+                output, measured = meter.run(request, min_seconds)
                 cell = acc[(action, repeat)]
                 cell["runs"] += 1
                 cell["tokens"] += len(output["tokens"])
@@ -367,6 +374,9 @@ def main():
     parser.add_argument("--idle-seconds", type=float, default=0.0,
                         help="Measure idle power first so requests carry dynamic energy.")
     parser.add_argument("--idle-samples", type=int, default=3)
+    parser.add_argument("--ordinary-impl", choices=("engine", "hf"), default="engine",
+                        help="d0_k0 through engine.generate (default, as in every earlier sweep) "
+                        "or through the model's own forward/cache (native_greedy); see diag_ordinary.")
     parser.add_argument("--configs", nargs="+", default=None,
                         help="Explicit configs as d4_k1 d0_k0 ... (overrides --depths/--lengths).")
     parser.add_argument("--quantize", choices=("int4", "int8"), default=None,
@@ -432,6 +442,7 @@ def main():
             actions=actions,
             max_prompt_tokens=args.max_prompt_tokens,
             keep_completions=args.split == "test",
+            ordinary_impl=args.ordinary_impl,
         )
         meter_description = meter.describe()
 
