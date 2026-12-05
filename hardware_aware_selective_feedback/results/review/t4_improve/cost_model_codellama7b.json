@@ -1,0 +1,162 @@
+{
+  "CodeLlama-7B T4": {
+    "sweep": "hardware_aware_selective_feedback/results/review/t4_improve/p4_sweep_codellama7b.json",
+    "arch": "codellama-7b",
+    "head_share_of_pass": 0.019847843121695744,
+    "layer_share_of_pass": 0.030629754902447008,
+    "beta_full_fit": 0.027704996253964498,
+    "gamma_full_fit": 0.08265707252511115,
+    "zero_param": {
+      "mae": 0.027975940436216443,
+      "spearman": 0.9999999999999999,
+      "pass": true,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0
+    },
+    "beta_loo": {
+      "mae": 0.010321834575316694,
+      "spearman": 0.9833333333333332,
+      "pass": true,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0
+    },
+    "gamma_loo": {
+      "mae": 0.009133962537090225,
+      "spearman": 0.9999999999999999,
+      "pass": true,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0
+    },
+    "rows": [
+      {
+        "config": "d4_k2",
+        "depth": 4,
+        "k": 2,
+        "k_eff": 1.9918981481481481,
+        "tokens_per_cycle": 2.201388888888889,
+        "acceptance": 0.6089482858803021,
+        "draft_cost": 0.14236686273148377,
+        "draft_cost_without_head": 0.12251901960978803,
+        "measured": 0.6276441366689275,
+        "ideal": 0.5830774819983615,
+        "beta_loo": 0.6063632672902011,
+        "gamma_loo": 0.6190648330060431
+      },
+      {
+        "config": "d4_k3",
+        "depth": 4,
+        "k": 3,
+        "k_eff": 2.981283422459893,
+        "tokens_per_cycle": 2.5427807486631018,
+        "acceptance": 0.5233183856502243,
+        "draft_cost": 0.14236686273148377,
+        "draft_cost_without_head": 0.12251901960978803,
+        "measured": 0.6023231989488711,
+        "ideal": 0.5601882775453253,
+        "beta_loo": 0.5910912153228973,
+        "gamma_loo": 0.5911752073315578
+      },
+      {
+        "config": "d4_k4",
+        "depth": 4,
+        "k": 4,
+        "k_eff": 3.969521044992743,
+        "tokens_per_cycle": 2.760522496371553,
+        "acceptance": 0.4486288848263254,
+        "draft_cost": 0.14236686273148377,
+        "draft_cost_without_head": 0.12251901960978803,
+        "measured": 0.6097191194644609,
+        "ideal": 0.5669681228026331,
+        "beta_loo": 0.6060253151700477,
+        "gamma_loo": 0.5952355132096901
+      },
+      {
+        "config": "d8_k2",
+        "depth": 8,
+        "k": 2,
+        "k_eff": 1.9935979513444302,
+        "tokens_per_cycle": 2.443021766965429,
+        "acceptance": 0.7315350032113038,
+        "draft_cost": 0.2648858823412718,
+        "draft_cost_without_head": 0.24503803921957606,
+        "measured": 0.6563007412299585,
+        "ideal": 0.625486016145367,
+        "beta_loo": 0.6474943073966943,
+        "gamma_loo": 0.6598430785845113
+      },
+      {
+        "config": "d8_k3",
+        "depth": 8,
+        "k": 3,
+        "k_eff": 2.987577639751553,
+        "tokens_per_cycle": 2.953416149068323,
+        "acceptance": 0.6616424116424117,
+        "draft_cost": 0.2648858823412718,
+        "draft_cost_without_head": 0.24503803921957606,
+        "measured": 0.6323085544838475,
+        "ideal": 0.6065407137879112,
+        "beta_loo": 0.6348301788537353,
+        "gamma_loo": 0.6347770816553522
+      },
+      {
+        "config": "d8_k4",
+        "depth": 8,
+        "k": 4,
+        "k_eff": 3.9824868651488616,
+        "tokens_per_cycle": 3.330998248686515,
+        "acceptance": 0.592788038698329,
+        "draft_cost": 0.2648858823412718,
+        "draft_cost_without_head": 0.24503803921957606,
+        "measured": 0.6444873844373319,
+        "ideal": 0.6169035207381977,
+        "beta_loo": 0.6509761845377482,
+        "gamma_loo": 0.6414790591591033
+      },
+      {
+        "config": "d12_k3",
+        "depth": 12,
+        "k": 3,
+        "k_eff": 2.987034035656402,
+        "tokens_per_cycle": 3.092382495948136,
+        "acceptance": 0.7069994574064026,
+        "draft_cost": 0.3874049019510598,
+        "draft_cost_without_head": 0.36755705882936407,
+        "measured": 0.7186343257066884,
+        "ideal": 0.6975824079118467,
+        "beta_loo": 0.7249461368924216,
+        "gamma_loo": 0.724888046009822
+      },
+      {
+        "config": "d16_k3",
+        "depth": 16,
+        "k": 3,
+        "k_eff": 2.9807355516637477,
+        "tokens_per_cycle": 3.3415061295971977,
+        "acceptance": 0.7943595769682726,
+        "draft_cost": 0.5099239215608479,
+        "draft_cost_without_head": 0.49007607843915213,
+        "measured": 0.7683936346430813,
+        "ideal": 0.7541354897780729,
+        "beta_loo": 0.7797759944440804,
+        "gamma_loo": 0.7797699668470267
+      },
+      {
+        "config": "d24_k3",
+        "depth": 24,
+        "k": 3,
+        "k_eff": 2.9599236641221376,
+        "tokens_per_cycle": 3.6297709923664123,
+        "acceptance": 0.8987749838813669,
+        "draft_cost": 0.7549619607804239,
+        "draft_cost_without_head": 0.7351141176587281,
+        "measured": 0.8939932009276979,
+        "ideal": 0.8911388018772016,
+        "beta_loo": 0.9151720255161341,
+        "gamma_loo": 0.9153387199151763
+      }
+    ]
+  }
+}

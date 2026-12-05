@@ -1,0 +1,438 @@
+commit a621b8ddc0b1157c611bfdd9cae1c76a1e28db6b
+part: B
+=== [14:06:08] pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== [14:06:23] hf_login
+HF login ok
+Sat Dec  5 14:06:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   53C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== [14:06:25] datasets
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796479611.517784     111 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+datasets cached
+1B frozen: d4_k3  decision: d4_k2  admitted: d12_k1,d12_k2,d12_k3,d12_k4,d4_k1,d4_k2,d4_k3,d4_k4,d8_k1,d8_k2,d8_k3,d8_k4
+I1 skipped; draft vocabulary from run A: '8192'
+=== [14:07:00] i2a_1b_large
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796479627.609087     153 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:04,  1.71it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:11<00:20,  4.15s/it]Fetching 8 files: 100%|██████████| 8/8 [00:11<00:00,  1.42s/it]
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_unused_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 1.297737510374447}}
+=== [15:03:54] i2a_stats
+# T4 1B, 200 held-out prompts x 2 repeats, lean ordinary baseline, incl. cost-model controller (exploratory)
+
+Exploratory. Token cap 256; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary decoding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k2 | all | all_runs | 0.888 | 0.862–0.918 | candidate better |
+| d4_k2 | all | no_cap | 1.006 | 0.982–1.032 | equivalent within +/-3% |
+| d4_k2 | gsm8k | all_runs | 0.934 | 0.891–0.983 | candidate better |
+| d4_k2 | gsm8k | no_cap | 1.041 | 1.010–1.072 | candidate worse |
+| d4_k2 | humaneval | all_runs | 0.843 | 0.815–0.879 | candidate better |
+| d4_k2 | humaneval | no_cap | 0.956 | 0.923–0.995 | candidate better |
+| d4_k3 | all | all_runs | 0.918 | 0.880–0.962 | candidate better |
+| d4_k3 | all | no_cap | 1.085 | 1.053–1.120 | candidate worse |
+| d4_k3 | gsm8k | all_runs | 0.991 | 0.933–1.058 | inconclusive |
+| d4_k3 | gsm8k | no_cap | 1.140 | 1.101–1.179 | candidate worse |
+| d4_k3 | humaneval | all_runs | 0.844 | 0.804–0.896 | candidate better |
+| d4_k3 | humaneval | no_cap | 1.008 | 0.963–1.062 | inconclusive |
+| d4_km6 | all | all_runs | 0.877 | 0.844–0.913 | candidate better |
+| d4_km6 | all | no_cap | 1.004 | 0.983–1.026 | equivalent within +/-3% |
+| d4_km6 | gsm8k | all_runs | 0.922 | 0.878–0.970 | candidate better |
+| d4_km6 | gsm8k | no_cap | 1.024 | 0.996–1.050 | inconclusive |
+| d4_km6 | humaneval | all_runs | 0.833 | 0.790–0.883 | candidate better |
+| d4_km6 | humaneval | no_cap | 0.977 | 0.948–1.009 | inconclusive |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 400 | 64 | 0 | 0.7724 | 0.030 (100) | n/a | gsm8k 87, humaneval 90 |
+| d4_k2 | 400 | 66 | 22 | 0.6862 | 0.030 (100) | n/a | gsm8k 88, humaneval 93 |
+| d4_k3 | 400 | 64 | 6 | 0.7093 | 0.030 (100) | n/a | gsm8k 87, humaneval 90 |
+| d4_km6 | 400 | 66 | 16 | 0.6777 | 0.030 (100) | n/a | gsm8k 88, humaneval 93 |
+
+=== [15:03:59] i2b_1b_large_dv
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796483047.541078     239 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_unused_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 1.3445911327015996}}
+=== [15:48:38] i2b_stats
+# T4 1B, 200 held-out prompts x 2 repeats, reduced draft vocabulary (8192) (exploratory)
+
+Exploratory. Token cap 256; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary decoding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k2 | all | all_runs | 0.851 | 0.825–0.881 | candidate better |
+| d4_k2 | all | no_cap | 0.946 | 0.924–0.970 | candidate better |
+| d4_k2 | gsm8k | all_runs | 0.910 | 0.872–0.953 | candidate better |
+| d4_k2 | gsm8k | no_cap | 0.984 | 0.957–1.011 | inconclusive |
+| d4_k2 | humaneval | all_runs | 0.793 | 0.763–0.827 | candidate better |
+| d4_k2 | humaneval | no_cap | 0.893 | 0.863–0.926 | candidate better |
+| d4_k3 | all | all_runs | 0.867 | 0.832–0.907 | candidate better |
+| d4_k3 | all | no_cap | 1.001 | 0.971–1.033 | equivalent within +/-3% |
+| d4_k3 | gsm8k | all_runs | 0.951 | 0.902–1.006 | inconclusive |
+| d4_k3 | gsm8k | no_cap | 1.057 | 1.023–1.090 | candidate worse |
+| d4_k3 | humaneval | all_runs | 0.781 | 0.741–0.831 | candidate better |
+| d4_k3 | humaneval | no_cap | 0.924 | 0.882–0.972 | candidate better |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 400 | 64 | 0 | 0.7509 | 0.030 (100) | n/a | gsm8k 87, humaneval 90 |
+| d4_k2 | 400 | 66 | 22 | 0.6389 | 0.030 (100) | n/a | gsm8k 88, humaneval 93 |
+| d4_k3 | 400 | 64 | 6 | 0.6512 | 0.030 (100) | n/a | gsm8k 87, humaneval 90 |
+
+=== [15:48:42] i4_download
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796485729.459577     281 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:05,  1.66it/s]Fetching 10 files:  30%|███       | 3/10 [02:35<06:43, 57.70s/it]Fetching 10 files:  40%|████      | 4/10 [02:43<04:03, 40.51s/it]Fetching 10 files: 100%|██████████| 10/10 [02:43<00:00, 16.40s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:06<00:03,  3.21s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:19<00:00,  7.24s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:19<00:00,  6.43s/it]
+codellama ok 56198818dd8c3a2eb494abff7626365838ca31f0 32
+=== [15:52:18] i4_diag
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796485949.654754     316 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 17667.67it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.98s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:08<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:08<00:00,  2.68s/it]
+{"prompt_id": "gsm8k-train-6069", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 60.55094409374817, "j_per_token": 4.0819375, "ms_per_layer_pass": 1.9071163494093912, "reserved_gb": 12.912109375}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 59.911374382807026, "j_per_token": 4.0684375, "ms_per_layer_pass": 1.886972421505733, "reserved_gb": 12.912109375}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.69101894531792, "j_per_token": 4.1814453125, "ms_per_layer_pass": 1.9430242187501707, "reserved_gb": 12.912109375}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 49.020376617185946, "j_per_token": 3.295265625, "ms_per_layer_pass": 2.1458988396032153, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 48.41318383594029, "j_per_token": 3.2233515625, "ms_per_layer_pass": 2.082287476814636, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-4730", "impl": "engine", "config": "d0_k0", "tokens": 83, "match_ref": true, "ms_per_token": 62.302140000008286, "j_per_token": 4.169771084337349, "ms_per_layer_pass": 1.970685068597823, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_loop", "config": "d0_k0", "tokens": 83, "match_ref": true, "ms_per_token": 69.12537650601647, "j_per_token": 4.635843373493976, "ms_per_layer_pass": 2.1865115282009784, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_generate", "config": "d0_k0", "tokens": 83, "match_ref": true, "ms_per_token": 71.36083983132048, "j_per_token": 4.7900602409638555, "ms_per_layer_pass": 2.257221686737652, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d4_k3", "tokens": 83, "match_ref": true, "ms_per_token": 35.0521188915717, "j_per_token": 2.345879518072289, "ms_per_layer_pass": 2.2107339422495826, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d8_k3", "tokens": 83, "match_ref": true, "ms_per_token": 41.44650300000342, "j_per_token": 2.7640722891566267, "ms_per_layer_pass": 2.1287498446783935, "reserved_gb": 12.91796875}
+{"prompt_id": "gsm8k-train-6323", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 62.16311777343719, "j_per_token": 4.211359375, "ms_per_layer_pass": 1.9578934731791242, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.27290832812804, "j_per_token": 4.159359375, "ms_per_layer_pass": 1.9298553804134815, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.39944937499564, "j_per_token": 4.163328125, "ms_per_layer_pass": 1.933840925196713, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 40.101461312502806, "j_per_token": 2.6853984375, "ms_per_layer_pass": 2.171314318105059, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 38.13147830469177, "j_per_token": 2.5968984375, "ms_per_layer_pass": 2.103805699569201, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-793", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.41598429687889, "j_per_token": 4.1047421875, "ms_per_layer_pass": 1.9343617101379178, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.12249634374933, "j_per_token": 4.148328125, "ms_per_layer_pass": 1.9251179950787192, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.463800710939154, "j_per_token": 4.1542734375, "ms_per_layer_pass": 1.9358677389272174, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 33.28658048437205, "j_per_token": 2.220203125, "ms_per_layer_pass": 2.1605894026367256, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 34.323806492189135, "j_per_token": 2.3281953125, "ms_per_layer_pass": 2.0881403189164494, "reserved_gb": 12.9375}
+{"prompt_id": "gsm8k-train-6980", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 63.0432033203121, "j_per_token": 4.250875, "ms_per_layer_pass": 1.985612703001956, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 62.48101651562621, "j_per_token": 4.24940625, "ms_per_layer_pass": 1.9679060319882271, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 62.691573976564996, "j_per_token": 4.2003046875, "ms_per_layer_pass": 1.9745377630414171, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 56.50186272656299, "j_per_token": 3.81421875, "ms_per_layer_pass": 2.1995858968978292, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 53.554089335939636, "j_per_token": 3.5986875, "ms_per_layer_pass": 2.126216946340035, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-816", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.98947472656613, "j_per_token": 4.1596015625, "ms_per_layer_pass": 1.9524244008367284, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.42014735937806, "j_per_token": 4.1568046875, "ms_per_layer_pass": 1.934492830216632, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 61.69778937499615, "j_per_token": 4.1557265625, "ms_per_layer_pass": 1.9432374606298, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 56.28360040624614, "j_per_token": 3.816609375, "ms_per_layer_pass": 2.1621551176469103, "reserved_gb": 12.99609375}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 51.40501250780716, "j_per_token": 3.43528125, "ms_per_layer_pass": 2.0981637758288634, "reserved_gb": 12.99609375}
+# Ordinary-decoding baseline check (56198818dd8c3a2eb494abff7626365838ca31f0, 32 layers)
+
+| Implementation | Requests | ms/token | J/token | ms per layer pass | vs engine ordinary | Acceptance | Exact |
+|---|---:|---:|---:|---:|---:|---:|---|
+| engine:d0_k0 | 6 | 61.9 | 4.163 | 1.95 | 1.000 | n/a | True |
+| hf_generate:d0_k0 | 6 | 62.9 | 4.242 | 1.98 | 1.016 | n/a | True |
+| hf_loop:d0_k0 | 6 | 62.1 | 4.211 | 1.96 | 1.004 | n/a | True |
+| spec:d4_k3 | 6 | 45.7 | 3.072 | 2.17 | 0.738 | 0.362 | True |
+| spec:d8_k3 | 6 | 44.7 | 3.005 | 2.10 | 0.723 | 0.541 | True |
+=== [15:57:05] i4_sweep
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486236.562264     349 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 35787.58it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:05<00:02,  2.50s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.15s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.22s/it]
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_improve/frozen_codellama7b.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_improve/p4_sweep_codellama7b.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 4.271474062390465}}
+=== [16:14:18] i4_phase0
+# Phase 0: CodeLlama-7B LayerSkip on the T4, lean ordinary baseline
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k3 | 2.5728 | 0.602 (0.502-0.736) | 0.0384 | 1 | gsm8k-train-5876 |
+| d4_k4 | 2.6044 | 0.610 (0.496-0.760) | 0.0388 | 1 | gsm8k-train-5876 |
+| d4_k2 | 2.6810 | 0.628 (0.556-0.720) | 0.0400 | 1 | gsm8k-train-5876 |
+| d8_k3 | 2.7009 | 0.632 (0.556-0.732) | 0.0406 | 1 | gsm8k-train-5876 |
+| d8_k4 | 2.7529 | 0.644 (0.554-0.769) | 0.0411 | 1 | gsm8k-train-5876 |
+| d8_k2 | 2.8034 | 0.656 (0.607-0.721) | 0.0420 | 2 | gsm8k-train-5876, gsm8k-train-6980 |
+| d12_k3 | 3.0696 | 0.719 (0.644-0.818) | 0.0458 | 2 | gsm8k-train-5876, gsm8k-train-6980 |
+| d16_k3 | 3.2822 | 0.768 (0.708-0.847) | 0.0488 | 2 | gsm8k-train-5876, gsm8k-train-6980 |
+| d24_k3 | 3.8187 | 0.894 (0.863-0.943) | 0.0567 | 1 | gsm8k-train-5876 |
+| d0_k0 | 4.2715 | 1.000 (1.000-1.000) | 0.0632 | 0 | - |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d12_k3 | gsm8k-train-5876 | 1/1 | no |
+| d12_k3 | gsm8k-train-6980 | 1/1 | no |
+| d16_k3 | gsm8k-train-5876 | 1/1 | no |
+| d16_k3 | gsm8k-train-6980 | 1/1 | no |
+| d24_k3 | gsm8k-train-5876 | 1/1 | no |
+| d4_k2 | gsm8k-train-5876 | 1/1 | no |
+| d4_k3 | gsm8k-train-5876 | 1/1 | no |
+| d4_k4 | gsm8k-train-5876 | 1/1 | no |
+| d8_k2 | gsm8k-train-5876 | 1/1 | no |
+| d8_k2 | gsm8k-train-6980 | 1/1 | no |
+| d8_k3 | gsm8k-train-5876 | 1/1 | no |
+| d8_k4 | gsm8k-train-5876 | 1/1 | no |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d0_k0 | d0_k0 (0.66) | d0_k0 |
+| margin | d0_k0 | d0_k0 (0.66) | d0_k0 |
+| unfiltered | d4_k3 | d4_k3 (0.68) | d4_k3 |
+
+=== [16:14:19] i4_cost_model
+# H1: cost model vs measured energy ratios
+
+Pass: MAE <= 0.05 and Spearman >= 0.8. Zero-parameter model: verification costs one pass. One-parameter: +beta per drafted token (pre-specified) or +gamma per cycle (post hoc), fitted per sweep, scored leave-one-config-out.
+
+## CodeLlama-7B T4 (codellama-7b; LM head = 2.0% of a pass)
+
+- Zero-parameter: MAE 0.028, Spearman 1.00, pass True; predicted best d4_k3 vs measured d4_k3 (regret 0.0%)
+- Per drafted token (beta +0.028): MAE 0.010, Spearman 0.98, pass True; predicted best d4_k3 (regret 0.0%)
+- Per-cycle, post hoc (gamma +0.083 passes): MAE 0.009, Spearman 1.00, pass True; predicted best d4_k3 (regret 0.0%)
+
+| Config | Acceptance | Tokens/cycle | Draft step (passes) | Ideal | +beta | +gamma | Measured |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| d4_k3 | 0.52 | 2.54 | 0.142 | 0.560 | 0.591 | 0.591 | 0.602 |
+| d4_k4 | 0.45 | 2.76 | 0.142 | 0.567 | 0.606 | 0.595 | 0.610 |
+| d4_k2 | 0.61 | 2.20 | 0.142 | 0.583 | 0.606 | 0.619 | 0.628 |
+| d8_k3 | 0.66 | 2.95 | 0.265 | 0.607 | 0.635 | 0.635 | 0.632 |
+| d8_k4 | 0.59 | 3.33 | 0.265 | 0.617 | 0.651 | 0.641 | 0.644 |
+| d8_k2 | 0.73 | 2.44 | 0.265 | 0.625 | 0.647 | 0.660 | 0.656 |
+| d12_k3 | 0.71 | 3.09 | 0.387 | 0.698 | 0.725 | 0.725 | 0.719 |
+| d16_k3 | 0.79 | 3.34 | 0.510 | 0.754 | 0.780 | 0.780 | 0.768 |
+| d24_k3 | 0.90 | 3.63 | 0.755 | 0.891 | 0.915 | 0.915 | 0.894 |
+
+CodeLlama-7B sweep winner: d0_k0; held-out configs: d0_k0 d4_k3 d4_km6
+=== [16:14:19] i4_heldout
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796487268.117000     404 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 11104.86it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.50s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.39s/it]
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_unused_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 4.730810102489019}}
+=== [16:41:47] i4_stats
+# CodeLlama-7B LayerSkip on the T4, held-out, lean ordinary baseline (exploratory)
+
+Exploratory. Token cap 256; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary decoding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k3 | all | all_runs | 0.665 | 0.627–0.706 | candidate better |
+| d4_k3 | all | no_cap | 0.740 | 0.702–0.776 | candidate better |
+| d4_k3 | gsm8k | all_runs | 0.680 | 0.635–0.730 | candidate better |
+| d4_k3 | gsm8k | no_cap | 0.801 | 0.772–0.831 | candidate better |
+| d4_k3 | humaneval | all_runs | 0.618 | 0.574–0.683 | candidate better |
+| d4_k3 | humaneval | no_cap | 0.664 | 0.633–0.711 | candidate better |
+| d4_km6 | all | all_runs | 0.658 | 0.613–0.704 | candidate better |
+| d4_km6 | all | no_cap | 0.734 | 0.698–0.767 | candidate better |
+| d4_km6 | gsm8k | all_runs | 0.672 | 0.619–0.728 | candidate better |
+| d4_km6 | gsm8k | no_cap | 0.786 | 0.763–0.813 | candidate better |
+| d4_km6 | humaneval | all_runs | 0.612 | 0.559–0.693 | candidate better |
+| d4_km6 | humaneval | no_cap | 0.670 | 0.632–0.719 | candidate better |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 60 | 16 | 0 | 2.6192 | 0.167 (30) | n/a | gsm8k 169, humaneval 58 |
+| d4_k3 | 60 | 16 | 3 | 1.7414 | 0.167 (30) | n/a | gsm8k 169, humaneval 59 |
+| d4_km6 | 60 | 17 | 3 | 1.7233 | 0.167 (30) | n/a | gsm8k 174, humaneval 58 |
+
+=== [16:41:49] i5_download
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796488917.192065     455 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:   8%|▊         | 1/13 [00:00<00:06,  1.91it/s]Fetching 13 files:  23%|██▎       | 3/13 [02:49<10:28, 62.80s/it]Fetching 13 files:  31%|███       | 4/13 [02:55<06:26, 42.90s/it]Fetching 13 files: 100%|██████████| 13/13 [02:55<00:00, 13.46s/it]
+The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
+`low_cpu_mem_usage` was None, now default to True since model is quantized.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:06<00:19,  6.48s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:12<00:12,  6.10s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:23<00:08,  8.55s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  6.97s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:28<00:00,  7.08s/it]
+llama3-8B int8 ok 3b9e03eaf3cc90812a7bd2b69106b626d63bac1f 32
+=== [16:45:28] i5_diag
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796489136.179065     490 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 22291.89it/s]
+The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
+`low_cpu_mem_usage` was None, now default to True since model is quantized.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:13,  4.50s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:08<00:08,  4.38s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:13<00:04,  4.32s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.02s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.52s/it]
+{"draft_vocab_seen_tokens": 483, "draft_vocab_sizes": {"16384": 16384, "32768": 32768}}
+{"prompt_id": "gsm8k-train-6069", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 136.7373269374923, "j_per_token": 8.3997421875, "ms_per_layer_pass": 4.306687462598183, "reserved_gb": 9.0625}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 131.6496853359439, "j_per_token": 8.307953125, "ms_per_layer_pass": 4.146446782234453, "reserved_gb": 9.0625}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 140.2510730312514, "j_per_token": 8.2480703125, "ms_per_layer_pass": 4.417356630905556, "reserved_gb": 9.0625}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 89.94635113282357, "j_per_token": 5.72428125, "ms_per_layer_pass": 4.962557303879921, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 94.15729255468364, "j_per_token": 6.1198046875, "ms_per_layer_pass": 4.678623232530864, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 121.00232331250993, "j_per_token": 7.718734375, "ms_per_layer_pass": 4.42017619406429, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 83.68963829687459, "j_per_token": 4.87903125, "ms_per_layer_pass": 4.617359354310322, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 90.27937432031763, "j_per_token": 4.959921875, "ms_per_layer_pass": 4.499906508177825, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 144.83148065625073, "j_per_token": 7.5694453125, "ms_per_layer_pass": 4.372271114150966, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 87.14038490624887, "j_per_token": 4.6355390625, "ms_per_layer_pass": 4.807745374137869, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 91.49392707031723, "j_per_token": 5.153296875, "ms_per_layer_pass": 4.546282090450545, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 123.17748786718141, "j_per_token": 7.004171875, "ms_per_layer_pass": 4.341056841134146, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 136.90536409374943, "j_per_token": 8.4257734375, "ms_per_layer_pass": 4.311979971456675, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 131.64161856249734, "j_per_token": 8.3496484375, "ms_per_layer_pass": 4.146192710629838, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 139.7925919921903, "j_per_token": 8.1000078125, "ms_per_layer_pass": 4.402916283218592, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 103.83623082032045, "j_per_token": 6.6563125, "ms_per_layer_pass": 4.959342367537693, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 112.87057045312565, "j_per_token": 7.333578125, "ms_per_layer_pass": 4.560427089015178, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 126.05849871874852, "j_per_token": 8.107578125, "ms_per_layer_pass": 4.4037903482532235, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 92.12923664063055, "j_per_token": 5.3324140625, "ms_per_layer_pass": 4.64273318503965, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 123.12576688280785, "j_per_token": 6.6299453125, "ms_per_layer_pass": 4.487499476366573, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 133.46249774998853, "j_per_token": 7.3224921875, "ms_per_layer_pass": 4.322671991902462, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 99.00823444530715, "j_per_token": 5.6209921875, "ms_per_layer_pass": 4.728751495895267, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 115.70899990624639, "j_per_token": 6.99771875, "ms_per_layer_pass": 4.43967385731401, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 135.0696228046928, "j_per_token": 7.939328125, "ms_per_layer_pass": 4.287924533482312, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 135.874674187491, "j_per_token": 8.2624140625, "ms_per_layer_pass": 4.279517297243811, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 132.16773980468588, "j_per_token": 8.40490625, "ms_per_layer_pass": 4.162763458415303, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 139.11223103906423, "j_per_token": 8.095859375, "ms_per_layer_pass": 4.381487591781551, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 66.95016793750597, "j_per_token": 4.284265625, "ms_per_layer_pass": 4.993951920746365, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 81.90336107030305, "j_per_token": 5.322203125, "ms_per_layer_pass": 4.614273863115665, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d16_k3", "tokens": 128, "match_ref": true, "ms_per_token": 95.90190976562951, "j_per_token": 6.1685078125, "ms_per_layer_pass": 4.384087303571635, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 62.071371140618226, "j_per_token": 3.79271875, "ms_per_layer_pass": 4.630032346153341, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 79.15854703905723, "j_per_token": 4.45434375, "ms_per_layer_pass": 4.459636452904633, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d16_k3", "tokens": 128, "match_ref": true, "ms_per_token": 93.2746730625098, "j_per_token": 5.4243359375, "ms_per_layer_pass": 4.263985054286162, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 64.04472452344123, "j_per_token": 3.5340546875, "ms_per_layer_pass": 4.777228868881397, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 80.0189365703119, "j_per_token": 4.708296875, "ms_per_layer_pass": 4.508109102552782, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d16_k3", "tokens": 128, "match_ref": true, "ms_per_token": 93.21128703125225, "j_per_token": 5.833953125, "ms_per_layer_pass": 4.26108740714296, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "engine", "config": "d0_k0", "tokens": 37, "match_ref": true, "ms_per_token": 138.8746313513292, "j_per_token": 8.350027027027028, "ms_per_layer_pass": 4.4603831249992885, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_loop", "config": "d0_k0", "tokens": 37, "match_ref": true, "ms_per_token": 131.63264310812363, "j_per_token": 8.170243243243243, "ms_per_layer_pass": 4.227784544271332, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_generate", "config": "d0_k0", "tokens": 37, "match_ref": false, "ms_per_token": 141.43982967569272, "j_per_token": 8.501972972972972, "ms_per_layer_pass": 4.542772307292214, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d4_k3", "tokens": 37, "match_ref": false, "ms_per_token": 117.17684213515501, "j_per_token": 7.2725405405405406, "ms_per_layer_pass": 5.041329254652018, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d8_k3", "tokens": 37, "match_ref": false, "ms_per_token": 136.05585659462196, "j_per_token": 8.72927027027027, "ms_per_layer_pass": 4.7671086117433825, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d16_k3", "tokens": 37, "match_ref": false, "ms_per_token": 127.59989756754344, "j_per_token": 8.082648648648648, "ms_per_layer_pass": 4.610543173827253, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 37, "match_ref": false, "ms_per_token": 96.8262046756757, "j_per_token": 5.874594594594595, "ms_per_layer_pass": 4.841310233783784, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 37, "match_ref": false, "ms_per_token": 130.63815629730752, "j_per_token": 7.049486486486487, "ms_per_layer_pass": 4.5772838854170255, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d16_k3", "tokens": 37, "match_ref": false, "ms_per_token": 124.58913245943738, "j_per_token": 6.506810810810811, "ms_per_layer_pass": 4.501755762694515, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 37, "match_ref": false, "ms_per_token": 113.88310494594161, "j_per_token": 5.878432432432433, "ms_per_layer_pass": 4.899621956976557, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 37, "match_ref": false, "ms_per_token": 130.8234336486478, "j_per_token": 7.166243243243244, "ms_per_layer_pass": 4.583775610795425, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d16_k3", "tokens": 37, "match_ref": false, "ms_per_token": 127.02977694597566, "j_per_token": 6.712972972972973, "ms_per_layer_pass": 4.589943112305761, "reserved_gb": 9.064453125}
+{"prompt_id": "gsm8k-train-6980", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 137.35793754688075, "j_per_token": 8.605890625, "ms_per_layer_pass": 4.326234253445063, "reserved_gb": 9.095703125}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 132.57477724219768, "j_per_token": 8.4065390625, "ms_per_layer_pass": 4.175583535187329, "reserved_gb": 9.095703125}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 139.81423328125686, "j_per_token": 8.2942890625, "ms_per_layer_pass": 4.403597898622263, "reserved_gb": 9.095703125}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 89.93891623437378, "j_per_token": 5.781375, "ms_per_layer_pass": 4.95360640189322, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 91.53692990625473, "j_per_token": 5.935359375, "ms_per_layer_pass": 4.679204084664779, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 113.66564080468322, "j_per_token": 7.359421875, "ms_per_layer_pass": 4.4357323240851985, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 86.6681206484401, "j_per_token": 4.9422265625, "ms_per_layer_pass": 4.773459312822863, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 88.37726564844672, "j_per_token": 5.10853125, "ms_per_layer_pass": 4.5176877008790655, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 109.35090597655517, "j_per_token": 6.6682734375, "ms_per_layer_pass": 4.267352428353372, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": true, "ms_per_token": 85.81609286719072, "j_per_token": 5.1793046875, "ms_per_layer_pass": 4.726531793029437, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": true, "ms_per_token": 87.37202064061478, "j_per_token": 5.4687421875, "ms_per_layer_pass": 4.466301374600117, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 111.71502279688639, "j_per_token": 6.77803125, "ms_per_layer_pass": 4.359610645732151, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 134.93756489063458, "j_per_token": 8.3173046875, "ms_per_layer_pass": 4.2500020437995145, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 129.82528473436616, "j_per_token": 8.2610546875, "ms_per_layer_pass": 4.088985345964288, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 135.886433773436, "j_per_token": 8.3280390625, "ms_per_layer_pass": 4.2798876779034964, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 123.8778807421852, "j_per_token": 7.9451484375, "ms_per_layer_pass": 4.961316875782136, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 130.3847498281243, "j_per_token": 8.426328125, "ms_per_layer_pass": 4.605200876931543, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 141.38086964844376, "j_per_token": 9.079453125, "ms_per_layer_pass": 4.400960922908755, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 113.39871429687776, "j_per_token": 6.68671875, "ms_per_layer_pass": 4.599187398605942, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 124.81051036718327, "j_per_token": 6.984359375, "ms_per_layer_pass": 4.40831824696453, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 138.85756233592872, "j_per_token": 7.7134375, "ms_per_layer_pass": 4.3224143917798825, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d4_k3", "tokens": 128, "match_ref": false, "ms_per_token": 117.76412183593266, "j_per_token": 6.7368671875, "ms_per_layer_pass": 4.716460448998554, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d8_k3", "tokens": 128, "match_ref": false, "ms_per_token": 126.36228738280408, "j_per_token": 7.3807109375, "ms_per_layer_pass": 4.46312714817851, "reserved_gb": 9.09765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d16_k3", "tokens": 128, "match_ref": false, "ms_per_token": 139.32337114844984, "j_per_token": 7.95265625, "ms_per_layer_pass": 4.3369142769945475, "reserved_gb": 9.09765625}
+# Ordinary-decoding baseline check (3b9e03eaf3cc90812a7bd2b69106b626d63bac1f, 32 layers)
+
+| Implementation | Requests | ms/token | J/token | ms per layer pass | vs engine ordinary | Acceptance | Exact |
+|---|---:|---:|---:|---:|---:|---:|---|
+| engine:d0_k0 | 6 | 136.5 | 8.399 | 4.30 | 1.000 | n/a | True |
+| hf_generate:d0_k0 | 6 | 139.1 | 8.229 | 4.39 | 1.019 | n/a | False |
+| hf_loop:d0_k0 | 6 | 131.6 | 8.336 | 4.15 | 0.964 | n/a | True |
+| spec:d16_k3 | 6 | 120.0 | 7.708 | 4.42 | 0.879 | 0.640 | False |
+| spec:d4_k3 | 6 | 96.1 | 6.144 | 4.97 | 0.704 | 0.422 | False |
+| spec:d8_k3 | 6 | 104.0 | 6.742 | 4.63 | 0.762 | 0.493 | False |
+| spec_dv16384:d16_k3 | 6 | 124.0 | 6.916 | 4.33 | 0.908 | 0.589 | False |
+| spec_dv16384:d4_k3 | 6 | 88.1 | 5.168 | 4.66 | 0.645 | 0.439 | False |
+| spec_dv16384:d8_k3 | 6 | 102.8 | 5.705 | 4.48 | 0.753 | 0.475 | False |
+| spec_dv32768:d16_k3 | 6 | 120.9 | 7.080 | 4.33 | 0.885 | 0.615 | False |
+| spec_dv32768:d4_k3 | 6 | 92.0 | 5.182 | 4.76 | 0.674 | 0.422 | False |
+| spec_dv32768:d8_k3 | 6 | 101.9 | 6.009 | 4.49 | 0.746 | 0.483 | False |
+=== [17:04:21] i3_controllers
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490269.239388     532 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+Completed test prompt 1/60
+Completed test prompt 2/60
+Completed test prompt 3/60
+Completed test prompt 4/60
+Completed test prompt 5/60
+Completed test prompt 6/60
+Completed test prompt 7/60
+Completed test prompt 8/60
+Completed test prompt 9/60
+Completed test prompt 10/60
+Completed test prompt 11/60
+Completed test prompt 12/60
+Completed test prompt 13/60
+Completed test prompt 14/60
+Completed test prompt 15/60
+Completed test prompt 16/60
+Completed test prompt 17/60
+Completed test prompt 18/60
+Completed test prompt 19/60
+Completed test prompt 20/60
+Completed test prompt 21/60
+Completed test prompt 22/60
+Completed test prompt 23/60
+Completed test prompt 24/60
+Completed test prompt 25/60
+Completed test prompt 26/60
+Completed test prompt 27/60
+Completed test prompt 28/60
+Completed test prompt 29/60
+Completed test prompt 30/60
+Completed test prompt 31/60
+Completed test prompt 32/60
+Completed test prompt 33/60
+Completed test prompt 34/60
+Completed test prompt 35/60
+Completed test prompt 36/60
+Completed test prompt 37/60
+Completed test prompt 38/60
+Completed test prompt 39/60
+Completed test prompt 40/60
+Completed test prompt 41/60
+Completed test prompt 42/60
+Completed test prompt 43/60
+Completed test prompt 44/60
+Completed test prompt 45/60
+Completed test prompt 46/60
+Completed test prompt 47/60
+Completed test prompt 48/60
+Completed test prompt 49/60
+Completed test prompt 50/60
+Completed test prompt 51/60
+Completed test prompt 52/60
+Completed test prompt 53/60
+Completed test prompt 54/60
+Completed test prompt 55/60
+Completed test prompt 56/60
+Completed test prompt 57/60
+Completed test prompt 58/60
+Completed test prompt 59/60
+Completed test prompt 60/60
+{"result": "hardware_aware_selective_feedback/results/review/t4_improve/p5_prior_controllers.json", "runs": 1539, "objective": "energy", "greedy_matches": 1472}
+=== [17:58:17] i3_stats
+{"output": "hardware_aware_selective_feedback/results/review/t4_improve/review_stats_prior.json"}
+=== [17:58:33] i3_p6
+{"output": "hardware_aware_selective_feedback/results/review/t4_improve/p6_prior_controllers.json", "adaptive_beats_fixed": false}

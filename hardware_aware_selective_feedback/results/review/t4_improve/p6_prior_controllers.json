@@ -1,0 +1,185 @@
+{
+  "controller_metrics": {
+    "fixed": {
+      "runs": 120,
+      "energy_j_per_token": 1.3053886624227533,
+      "latency_s_per_token": 0.019277304473346024,
+      "greedy_mismatches": 8
+    },
+    "frozen_context": {
+      "runs": 120,
+      "energy_j_per_token": 1.3848959922989967,
+      "latency_s_per_token": 0.020504702315979523,
+      "greedy_mismatches": 6
+    },
+    "bandit": {
+      "runs": 120,
+      "energy_j_per_token": 1.3563446246819337,
+      "latency_s_per_token": 0.01998331493429255,
+      "greedy_mismatches": 6
+    },
+    "adaptive": {
+      "runs": 120,
+      "energy_j_per_token": 1.3352889955451845,
+      "latency_s_per_token": 0.01968185963072815,
+      "greedy_mismatches": 6
+    },
+    "ordinary": {
+      "runs": 120,
+      "energy_j_per_token": 1.4959779911180773,
+      "latency_s_per_token": 0.021982085936725137,
+      "greedy_mismatches": 0
+    },
+    "never_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.3897127048890774,
+      "latency_s_per_token": 0.020536102928676907,
+      "greedy_mismatches": 6
+    },
+    "selected_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.4391749682068673,
+      "latency_s_per_token": 0.021400929282994648,
+      "greedy_mismatches": 6
+    },
+    "always_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.4663992157693937,
+      "latency_s_per_token": 0.021785380574413222,
+      "greedy_mismatches": 6
+    }
+  },
+  "adaptive_beats_fixed": false,
+  "probe_economics": {
+    "probe_cost_j": 3.361749999999997,
+    "probe_costs": {
+      "selected_observe": {
+        "median_j_per_request": 3.361749999999997,
+        "pairs": 120
+      },
+      "always_observe": {
+        "median_j_per_request": 6.217500000000001,
+        "pairs": 120
+      }
+    },
+    "decision_cost": {
+      "median_j_per_request": 0.8244968828499477,
+      "median_overhead_s": 0.012161448998085689,
+      "mean_board_power_w": 67.7959413372313,
+      "method": "ledger overhead seconds x mean adaptive board power (estimate)"
+    },
+    "tokens_per_request": 74.61666666666666,
+    "adaptive_minus_fixed_j_per_request": 2.2310631898187436,
+    "decision": {
+      "buy": false,
+      "hurdle_cost_j": 4.187246882849945,
+      "expected_future_benefit_j": -22.310631898187438,
+      "net_expected_gain_j": -26.497878781037382
+    },
+    "economic_justification": false
+  },
+  "recommendation": "Retain the development-selected fixed baseline as deployment choice; adaptive selector overhead exceeds its benefit.",
+  "environment_provenance": {
+    "timestamp_utc": "2026-12-05T17:58:33.588320+00:00",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.55+",
+      "version": "#1 SMP Thu Oct 22 16:37:21 UTC 2026",
+      "machine": "x86_64",
+      "python_version": "3.13.16",
+      "python_compiler": "GCC 13.3.0"
+    },
+    "git": {
+      "commit": "a621b8ddc0b1157c611bfdd9cae1c76a1e28db6b",
+      "dirty": true,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_files_count": 30,
+      "untracked_files": {
+        "hardware_aware_selective_feedback/results/review/t4_improve/cost_model_codellama7b.json": "242e8be33a03d673701a213e14a094e81ee63faa8b2541d38f34d9bd3c4d9d35",
+        "hardware_aware_selective_feedback/results/review/t4_improve/cost_model_codellama7b.md": "d1bf5e5d7ca1a331eadadb0e82077ec2f20fafc25e4b507cc0d54d920888b10d",
+        "hardware_aware_selective_feedback/results/review/t4_improve/diag_codellama7b.json": "b4dc87bd3e88ce992ff7995678acd7db309bb734c53d4ab32af1d05d00b08382",
+        "hardware_aware_selective_feedback/results/review/t4_improve/diag_codellama7b.md": "0f398135162eb60a3428d5f9c9506efb3062ccf657c7acb152f3e626da3f9efe",
+        "hardware_aware_selective_feedback/results/review/t4_improve/diag_llama3_8b_int8.json": "f41ebd3e3af32be7d96a100d930313deedd14db80dfebf60599487326dc9cdd4",
+        "hardware_aware_selective_feedback/results/review/t4_improve/diag_llama3_8b_int8.md": "122be8b343078a05567426a5a137ad7374dd4f61be0d02450e87158a63c67c3e",
+        "hardware_aware_selective_feedback/results/review/t4_improve/frozen_codellama7b.json": "a716dd0900a5a3ce0d95b024fc5e3007c633077243cddb4319daf15f67946074",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b.json": "5c87cbf0903d06963d764071b06c24e97e599e9c1b9346e23ad73919775d4c9f",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b.md": "616fc4e76bef76aacae80ba8e32598096f1d535a6d38d6f0ffcf46e505e6e78d",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_analysis.json": "45e6a9cdb9292742a50df5625724a88a32727a68ccc3f9ed828e350c3d1f5aea",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_analysis.md": "162da2b4562adb032991d7d67af2edf903f835f769834cfb232605c8fa3cc78c",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_unused_frozen.json": "0c714748e2e333db7df1704d6a32cbdc1a2ede577bdc26471423ed74a36e4404",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large.json": "d11f6f378f84157dc5e84c0230632126537bb935dbed1aa7817caa0983c5400a",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large.md": "3188b9682326b0e8971c2238c76611068cb53f8b077752403f3855deaff81a6f",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_analysis.json": "ca12490f2d3a245ee83ff6393bdcccb1e42764b39e5ea7374d9ab53059744703",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_analysis.md": "f539daa958db889bd814da35014743850e19b88b6c017ad905f75c8d8f8d02b3",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv.json": "f7e87b7431a0a8d32e3268b665f438f4ba1a876f4e9f562940d43a43c9df8c4c",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv.md": "d2851b4c8b86694915cd45eabe5827e997709dc20aba202da0ad9ec6f470e4f0",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_analysis.json": "14d10c2d03be7f251173f18a719ea49ec3ab5c8d6a0a984d4cb26a8bd6e57f2e",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_analysis.md": "3a2a0ddf36217a2bfce6139782e04c6fc38eca1d8d7ba06b7ea4fd0bddc31cfc",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_unused_frozen.json": "44d02d762c976d1c05daf6a11db0bfdfa21a61924c674d4c30e1ad577fd90669",
+        "hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_unused_frozen.json": "57771a469e798603d0041602d2c88842505ca355e36497ac7ef362731649c9ee",
+        "hardware_aware_selective_feedback/results/review/t4_improve/p4_sweep_codellama7b.json": "a279072b18fe9a0e7844513f42a8b43a0a6899b70d08c8f389885988c688e33a",
+        "hardware_aware_selective_feedback/results/review/t4_improve/p4_sweep_codellama7b.md": "4654e08a7c84ba857f8ae94e115e138a7096f5e80d2dd941886d674b76e2fc19",
+        "hardware_aware_selective_feedback/results/review/t4_improve/p5_prior_controllers.json": "ca76b652bd364ded2e55f27d15169eda8a2c7a18aaeadf7024f6166ae27a223f",
+        "hardware_aware_selective_feedback/results/review/t4_improve/p5_prior_controllers.md": "a06d2ef20f31a464ff86addcc751f3b244bd7d90a5da2233fd02a19035c8ddb3",
+        "hardware_aware_selective_feedback/results/review/t4_improve/phase0_codellama7b.json": "5361e6a03bd84fe467ed7d113ed6dde68f5cc79243bd414c2fa56ecff6c565f7",
+        "hardware_aware_selective_feedback/results/review/t4_improve/phase0_codellama7b.md": "3296104e51ea5484fa429ad173e721532b699fc27103b09478936e336a6e3448",
+        "hardware_aware_selective_feedback/results/review/t4_improve/review_stats_prior.json": "051ff56fcf12fff99cf9579672a9b33f011708a8fd0e75bd34b638606dfeed4c",
+        "hardware_aware_selective_feedback/results/review/t4_improve/review_stats_prior.md": "cba7faa89f491d4396f7c134a0b653e040b9d7917d67d629ea65537fad90abe8"
+      },
+      "working_tree_sha256": "7372dce4c0120baa8856bb73684302ae7d7df2f361c148352b5c0b3e4eb8e50d",
+      "status_summary": [
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/cost_model_codellama7b.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/cost_model_codellama7b.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/diag_codellama7b.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/diag_codellama7b.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/diag_llama3_8b_int8.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/diag_llama3_8b_int8.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/frozen_codellama7b.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_analysis.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_analysis.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_codellama7b_unused_frozen.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_analysis.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_analysis.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_analysis.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_analysis.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_dv_unused_frozen.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/heldout_large_unused_frozen.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/p4_sweep_codellama7b.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/p4_sweep_codellama7b.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/p5_prior_controllers.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/p5_prior_controllers.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/phase0_codellama7b.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/phase0_codellama7b.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/review_stats_prior.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_improve/review_stats_prior.md"
+      ]
+    },
+    "torch": {
+      "version": "2.11.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "device_count": 1,
+      "gpu_device": {
+        "name": "Tesla T4",
+        "total_memory_bytes": 15636037632,
+        "total_memory_mb": 14911.69,
+        "major": 7,
+        "minor": 5,
+        "multi_processor_count": 40
+      }
+    },
+    "transformers": {
+      "version": "4.50.0"
+    }
+  },
+  "arguments": {
+    "experiment_file": "hardware_aware_selective_feedback/results/review/t4_improve/p5_prior_controllers.json",
+    "output": "hardware_aware_selective_feedback/results/review/t4_improve/p6_prior_controllers.json"
+  }
+}

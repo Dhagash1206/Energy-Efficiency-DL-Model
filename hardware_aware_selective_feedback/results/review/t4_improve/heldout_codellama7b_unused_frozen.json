@@ -1,0 +1,79 @@
+{
+  "frozen_at_utc": "2026-12-05T16:41:45.646827+00:00",
+  "selection_objective": "energy_j_per_token",
+  "chosen_fixed_action": {
+    "depth": 0,
+    "draft_length": 0,
+    "name": "ordinary",
+    "metric_value": 4.730810102489019
+  },
+  "development_tuning_cost": {
+    "total_tuning_energy_j": 75697.98049999998,
+    "total_tuning_time_s": 1125.5709183290119,
+    "candidates_evaluated": 3
+  },
+  "anchors": {
+    "ordinary": {
+      "depth": 0,
+      "draft_length": 0,
+      "name": "ordinary",
+      "is_anchor": true,
+      "runs": 60,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 4.730810102489019,
+      "latency_s_per_token": 0.07014956635153743,
+      "energy_j_per_token": 4.730810102489019
+    },
+    "fixed_d4_k3": {
+      "depth": 4,
+      "draft_length": 3,
+      "name": "fixed_d4_k3",
+      "is_anchor": true,
+      "runs": 60,
+      "greedy_mismatches": 3,
+      "all_greedy_match": false,
+      "metric_value": 3.1594578392621853,
+      "latency_s_per_token": 0.04711016661660137,
+      "energy_j_per_token": 3.1594578392621853
+    }
+  },
+  "all_candidates": [
+    {
+      "depth": 4,
+      "draft_length": "m6",
+      "name": "fixed_d4_km6",
+      "is_anchor": false,
+      "runs": 60,
+      "greedy_mismatches": 3,
+      "all_greedy_match": false,
+      "metric_value": 3.122929103408765,
+      "latency_s_per_token": 0.046496681751648124,
+      "energy_j_per_token": 3.122929103408765
+    },
+    {
+      "depth": 4,
+      "draft_length": 3,
+      "name": "fixed_d4_k3",
+      "is_anchor": true,
+      "runs": 60,
+      "greedy_mismatches": 3,
+      "all_greedy_match": false,
+      "metric_value": 3.1594578392621853,
+      "latency_s_per_token": 0.04711016661660137,
+      "energy_j_per_token": 3.1594578392621853
+    },
+    {
+      "depth": 0,
+      "draft_length": 0,
+      "name": "ordinary",
+      "is_anchor": true,
+      "runs": 60,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 4.730810102489019,
+      "latency_s_per_token": 0.07014956635153743,
+      "energy_j_per_token": 4.730810102489019
+    }
+  ]
+}
