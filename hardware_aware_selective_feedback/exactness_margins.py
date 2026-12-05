@@ -17,6 +17,11 @@ logits). A speculative output that runs past the end of the reference
         --sweep results_t4/p4_sweep.json --output results_t4/margins.json
 
 Needs a CUDA GPU when the sweep ran in FP16 (as on the T4).
+
+Held-out reports (baseline_selection --split test) work too: the prompts come from the
+split the report names, prompts are cut at its --max-prompt-tokens, a reduced draft head
+(--draft-vocab) is rebuilt from the calibration prompts for each precision, and cost-model
+configurations (dX_kmK) replay with the per-cycle draft length.
 """
 
 import argparse
@@ -46,10 +51,13 @@ def top2(model, ids: List[int]) -> Dict[str, Any]:
 def mismatch_pairs(sweep: Dict[str, Any]) -> List[Dict[str, Any]]:
     pairs = []
     for name, cells in phase0.per_prompt_totals(sweep).items():
-        depth, length = (int(x) for x in name.lstrip("d").split("_k"))
+        d, k = name.lstrip("d").split("_k")
+        depth, model_k = int(d), str(k).startswith("m")
+        length = int(str(k).lstrip("m"))
         for pid, cell in cells.items():
             if cell["mismatches"]:
-                pairs.append({"config": name, "depth": depth, "draft_length": length, "prompt_id": pid,
+                pairs.append({"config": name, "depth": depth, "draft_length": length, "model_k": model_k,
+                              "prompt_id": pid,
                               "mismatched_repeats": cell["mismatches"], "repeats": cell["repeats"]})
     return sorted(pairs, key=lambda p: (p["config"], p["prompt_id"]))
 
@@ -74,6 +82,9 @@ def main() -> None:
     tokens = int(sweep_args.get("tokens", 128))
     task_stops = bool(sweep_args.get("task_stops", False))
     split_path = args.split_config or Path(sweep_args["split_config"])
+    split = "test_prompts" if sweep_args.get("split") == "test" else "calibration_prompts"
+    max_prompt = int(sweep_args.get("max_prompt_tokens") or 256)
+    dv_size = sweep_args.get("draft_vocab")
 
     pairs = mismatch_pairs(sweep)
     result: Dict[str, Any] = {"sweep": str(args.sweep), "precision": precision, "tokens": tokens,
@@ -85,30 +96,41 @@ def main() -> None:
         return
 
     cfg = protocol.SplitConfig(**json.loads(split_path.read_text(encoding="utf-8")))
-    tasks = {str(t["id"]): t for t in protocol.load_dataset_splits(cfg)["calibration_prompts"]}
+    splits = protocol.load_dataset_splits(cfg)
+    tasks = {str(t["id"]): t for t in splits[split]}
 
     model_lo, tokenizer, revision = run.load_model(args.device, precision)
     fp32_device = args.fp32_device or args.device
     model_32 = (model_lo if precision == "fp32" and fp32_device == args.device
                 else run.load_model(fp32_device, "fp32")[0])
     eos = (tokenizer.eos_token_id,) if tokenizer.eos_token_id is not None else ()
-    result["revision"] = revision
+    result.update({"revision": revision, "split": split, "max_prompt_tokens": max_prompt, "draft_vocab": dv_size})
+    heads = {}
+    if dv_size:
+        from hardware_aware_selective_feedback import draft_vocab
+        seen = set()
+        for t in splits["calibration_prompts"]:  # as in baseline_selection: calibration data only
+            seen.update(tokenizer.encode(t.get("prompt") or t.get("text", "")))
+        for m in {id(model_lo): model_lo, id(model_32): model_32}.values():
+            heads[id(m)] = draft_vocab.build(m, seen, int(dv_size), always=(tokenizer.eos_token_id or 128001,))
 
-    def decode(model, ids, task, depth, length):
+    def decode(model, ids, task, pair):
         stop = run.task_stop_criteria(task.get("dataset", ""), eos, tokens) if task_stops else None
         tok = tokenizer if task_stops else None
         ref = native_greedy(model, ids, tokens, eos, stop_criteria=stop, tokenizer=tok)
-        out = generate(model, ids, tokens, depth, length, eos=eos, stop_criteria=stop, tokenizer=tok)["tokens"]
+        out = generate(model, ids, tokens, pair["depth"], pair["draft_length"], eos=eos, stop_criteria=stop,
+                       tokenizer=tok, draft_vocab=heads.get(id(model)),
+                       adaptive_drafts="model" if pair.get("model_k") else False)["tokens"]
         return ref, out
 
     for pair in pairs:
         task = tasks.get(pair["prompt_id"])
         if task is None:
-            pair["error"] = "prompt not in the sweep's calibration split"
+            pair["error"] = f"prompt not in the sweep's {split}"
             result["pairs"].append(pair)
             continue
-        ids = tokenizer.encode(task.get("prompt") or task.get("text", ""), add_special_tokens=True)[:256]
-        ref, out = decode(model_lo, ids, task, pair["depth"], pair["draft_length"])
+        ids = tokenizer.encode(task.get("prompt") or task.get("text", ""), add_special_tokens=True)[:max_prompt]
+        ref, out = decode(model_lo, ids, task, pair)
         pos = first_divergence(ref, out)
         pair["reproduced"] = pos is not None
         if pos is not None and pos < len(ref):
@@ -135,7 +157,7 @@ def main() -> None:
         elif pos is not None:
             pair.update({"divergence_index": pos, "divergence_kind": "late_end",
                          "explained_by_near_tie": False})
-        ref32, out32 = decode(model_32, ids, task, pair["depth"], pair["draft_length"])
+        ref32, out32 = decode(model_32, ids, task, pair)
         pair["exact_in_fp32"] = ref32 == out32
         pair["fp32_greedy_equals_sweep_greedy"] = ref32 == ref
         result["pairs"].append(pair)

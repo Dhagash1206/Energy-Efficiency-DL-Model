@@ -64,5 +64,17 @@ class ExactnessMarginsTests(unittest.TestCase):
         self.assertEqual(result["summary"]["pairs"], 1)
 
 
+
+
+class MismatchPairsTest(unittest.TestCase):
+    def test_cost_model_config_is_parsed(self):
+        report = {"sweep_records": [
+            {"depth": 4, "draft_length": "m6", "requests": [{"prompt_id": "a", "greedy_match": False}]},
+            {"depth": 4, "draft_length": 2, "requests": [{"prompt_id": "b", "greedy_match": True}]}]}
+        pairs = exactness_margins.mismatch_pairs(report)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual((pairs[0]["config"], pairs[0]["draft_length"], pairs[0]["model_k"]), ("d4_km6", 6, True))
+
+
 if __name__ == "__main__":
     unittest.main()
