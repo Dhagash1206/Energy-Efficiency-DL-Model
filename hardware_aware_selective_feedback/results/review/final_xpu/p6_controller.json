@@ -1,0 +1,141 @@
+{
+  "controller_metrics": {
+    "fixed": {
+      "runs": 30,
+      "energy_j_per_token": 2.623203742584661,
+      "latency_s_per_token": 0.15930620137711476,
+      "greedy_mismatches": 13
+    },
+    "frozen_context": {
+      "runs": 30,
+      "energy_j_per_token": 3.056837114468453,
+      "latency_s_per_token": 0.18552586535220233,
+      "greedy_mismatches": 12
+    },
+    "bandit": {
+      "runs": 30,
+      "energy_j_per_token": 2.9797309223476995,
+      "latency_s_per_token": 0.1806930787097938,
+      "greedy_mismatches": 0
+    },
+    "adaptive": {
+      "runs": 30,
+      "energy_j_per_token": 2.9187099700823245,
+      "latency_s_per_token": 0.17676259517465498,
+      "greedy_mismatches": 0
+    },
+    "ordinary": {
+      "runs": 30,
+      "energy_j_per_token": 3.0239726968179865,
+      "latency_s_per_token": 0.18312398004148583,
+      "greedy_mismatches": 0
+    },
+    "never_observe": {
+      "runs": 30,
+      "energy_j_per_token": 2.969786728181164,
+      "latency_s_per_token": 0.18069363093415072,
+      "greedy_mismatches": 12
+    },
+    "selected_observe": {
+      "runs": 30,
+      "energy_j_per_token": 3.423976053597703,
+      "latency_s_per_token": 0.2069423832695142,
+      "greedy_mismatches": 12
+    },
+    "always_observe": {
+      "runs": 30,
+      "energy_j_per_token": 3.59319799387075,
+      "latency_s_per_token": 0.21695018330778512,
+      "greedy_mismatches": 12
+    }
+  },
+  "adaptive_beats_fixed": false,
+  "probe_economics": {
+    "probe_cost_j": 34.18610800139997,
+    "probe_costs": {
+      "selected_observe": {
+        "median_j_per_request": 34.18610800139997,
+        "pairs": 30
+      },
+      "always_observe": {
+        "median_j_per_request": 38.423899997999996,
+        "pairs": 30
+      }
+    },
+    "decision_cost": {
+      "median_j_per_request": 0.01991843489440769,
+      "median_overhead_s": 0.0012054499966325238,
+      "mean_board_power_w": 16.5236508773078,
+      "method": "ledger overhead seconds x mean adaptive board power (estimate)"
+    },
+    "tokens_per_request": 78.66666666666667,
+    "adaptive_minus_fixed_j_per_request": 23.246489896482856,
+    "decision": {
+      "buy": false,
+      "hurdle_cost_j": 34.20702643629438,
+      "expected_future_benefit_j": -232.46489896482856,
+      "net_expected_gain_j": -266.67192540112296
+    },
+    "economic_justification": false
+  },
+  "recommendation": "Retain the development-selected fixed baseline as deployment choice; adaptive selector overhead exceeds its benefit.",
+  "environment_provenance": {
+    "timestamp_utc": "2026-12-05T02:06:59.225089+00:00",
+    "platform": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26100",
+      "machine": "AMD64",
+      "python_version": "3.12.15",
+      "python_compiler": "MSC v.1944 64 bit (AMD64)"
+    },
+    "git": {
+      "commit": "88a6f66d247e216ea4f0d6beee1ea406dc36b821",
+      "dirty": true,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_files_count": 12,
+      "untracked_files": {
+        "hardware_aware_selective_feedback/results/review/final_xpu/cpu_probe.json": "2d06b3c221e6dc72cca1f21c01b4353b95abe15f13176ffffa630820b13b4d08",
+        "hardware_aware_selective_feedback/results/review/final_xpu/decision_commit.txt": "a6ed35cba46bf709fd4d8f58ef35960b9f19a517cc44da7a414a5d49a63b65ac",
+        "hardware_aware_selective_feedback/results/review/final_xpu/frozen_fixed_baseline.json": "ac8b2f7de4a5200805331ce3c49eb94e9abe3f939e786235c639609509606ca3",
+        "hardware_aware_selective_feedback/results/review/final_xpu/frozen_primary.json": "6af8d27aad9775611d1e46770274a574b38dcc111c63a797de22927ec24110fd",
+        "hardware_aware_selective_feedback/results/review/final_xpu/margins.json": "db4a093c9f7231f65724983e5be4cc1ce1bff3ae1a59084b2f6b14eb53ea4dd3",
+        "hardware_aware_selective_feedback/results/review/final_xpu/micro.md": "897c75fa07a54cfa5465f728839d481c8dab10962b6b3fe9506645ffc86cd874",
+        "hardware_aware_selective_feedback/results/review/final_xpu/p4_sweep.json": "6953514115a0d0925b48824a9268d90ca43121d2bae42a85b6ae0aa12f3ccd53",
+        "hardware_aware_selective_feedback/results/review/final_xpu/p4_sweep.md": "209b60453241684e26f8f00595d6d931f70c42a8efae1b6892a50399e105b370",
+        "hardware_aware_selective_feedback/results/review/final_xpu/p5_live.json": "b451f189d8e47aadb585a75afb58845de228eae7415118cddb2e5198b30d9ab6",
+        "hardware_aware_selective_feedback/results/review/final_xpu/p5_live.md": "d520b733a64324badcd5c4d72b41287224146f99de5679bfb085367d80c13874",
+        "hardware_aware_selective_feedback/results/review/final_xpu/phase0.json": "3caa65b224e48cbc0dac361c90e6203f95510e9a9b84ff6f6cd7bbd9c13374b7",
+        "hardware_aware_selective_feedback/results/review/final_xpu/phase0.md": "34456113ebad13bfcb7445350711d1a178da66756441842011bacc46ae32aec6"
+      },
+      "working_tree_sha256": "dd4f7b4bda6fe8df647bae889d2a33d535cb086ce2cde7f539721bf160e5e7ae",
+      "status_summary": [
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/cpu_probe.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/decision_commit.txt",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/frozen_fixed_baseline.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/frozen_primary.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/margins.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/micro.md",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/p4_sweep.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/p4_sweep.md",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/p5_live.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/p5_live.md",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/phase0.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/phase0.md"
+      ]
+    },
+    "torch": {
+      "version": "2.6.0+xpu",
+      "cuda_available": false,
+      "cuda_version": null,
+      "device_count": 0
+    },
+    "transformers": {
+      "version": "4.50.0"
+    }
+  },
+  "arguments": {
+    "experiment_file": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\p5_live.json",
+    "output": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\p6_controller.json"
+  }
+}

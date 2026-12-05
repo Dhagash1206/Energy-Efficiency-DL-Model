@@ -1,0 +1,57 @@
+{
+  "layers": 16,
+  "coefficients": {
+    "draft_layer_passes": 2.7297665143554664,
+    "verify_passes": 3.01714201356855,
+    "draft_positions": 0.5882133788229909,
+    "prompt_tokens": -0.05075280440683616,
+    "intercept": 5.185360567082516
+  },
+  "r2_in_sample": 0.9937692867303485,
+  "r2_leave_one_prompt_out": 0.9928875232123339,
+  "alpha_by_depth": {
+    "12": 0.9204325961251627,
+    "8": 0.8073959931564756,
+    "4": 0.7650608992674406
+  },
+  "configs": [
+    {
+      "config": "d0_k0",
+      "measured_j_per_token": 2.980484549809976,
+      "predicted_j_per_token": 2.8159976860878255,
+      "alpha": null,
+      "break_even_alpha": null
+    },
+    {
+      "config": "d4_k2",
+      "measured_j_per_token": 2.4178729593000003,
+      "predicted_j_per_token": 2.163772922846094,
+      "alpha": 0.7650608992674406,
+      "break_even_alpha": 0.5451270193734568
+    },
+    {
+      "config": "d8_k3",
+      "measured_j_per_token": 2.9426891543741522,
+      "predicted_j_per_token": 2.7719208961835475,
+      "alpha": 0.8073959931564756,
+      "break_even_alpha": 0.7977839275565402
+    },
+    {
+      "config": "d12_k3",
+      "measured_j_per_token": 3.049875042649065,
+      "predicted_j_per_token": 2.8782119292343684,
+      "alpha": 0.9204325961251627,
+      "break_even_alpha": 0.9338956809064849
+    }
+  ],
+  "spearman_rank": 1.0,
+  "mean_abs_pct_error": 0.06864925032073892,
+  "best_measured": "d4_k2",
+  "best_predicted": "d4_k2",
+  "fit_requests": 314,
+  "eval_requests": 224,
+  "inputs": {
+    "fit": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\p4_sweep.json",
+    "eval": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\p5_live.json"
+  }
+}

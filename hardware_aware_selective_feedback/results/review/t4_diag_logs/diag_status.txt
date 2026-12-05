@@ -1,0 +1,12 @@
+pip OK 13s
+hf_login OK 1s
+datasets OK 33s
+d1_1b OK 185s
+d3_1b_heldout OK 449s
+d3_stats OK 1s
+d7_download OK 249s
+d1_7b OK 276s
+d2_7b_sweep OK 739s
+d2_7b_phase0 OK 1s
+d2_7b_heldout OK 1684s
+d2_stats OK 1s
