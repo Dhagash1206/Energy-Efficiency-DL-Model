@@ -516,7 +516,7 @@ if ($Stage -in "all", "base") {
 #    8k/16k/32k ids (chosen from calibration-prompt tokens only; outputs stay exact because
 #    the full model verifies every token) next to ordinary decoding. About 15 min on a GPU.
 if ($Stage -in "all", "dv") {
-    $frozen = if (Test-Path "$outrozen_primary.json") { "$outrozen_primary.json" } else { "$outrozen_fixed_baseline.json" }
+    $frozen = if (Test-Path "$out\frozen_primary.json") { "$out\frozen_primary.json" } else { "$out\frozen_fixed_baseline.json" }
     if (-not (Test-Path $frozen)) { throw "Run -Stage freeze first (no $frozen)" }
     $dvConfigs = @((& $Python -m hardware_aware_selective_feedback.admitted frozen $frozen).Trim())
     if (Test-Path "$out\decision.json") {
