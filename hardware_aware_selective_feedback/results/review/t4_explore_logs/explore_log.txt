@@ -1,0 +1,219 @@
+commit 0133589aae93cbdaf55d3dab37bd297a8f137737
+=== [17:38:14] pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== [17:38:28] hf_login
+HF login ok
+Fri Dec  4 17:38:29 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   46C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   53C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== [17:38:29] datasets
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796405937.715417     104 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+datasets cached
+margin-admitted: d12_k1,d12_k2,d12_k3,d12_k4,d4_k1,d4_k2,d4_k3,d4_k4,d8_k1,d8_k2,d8_k3,d8_k4
+frozen: d4_k3  decision: d4_k2
+=== [17:39:05] e1_main
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796405953.229647     138 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  2.68it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:26<00:49,  9.92s/it]Fetching 8 files: 100%|██████████| 8/8 [00:26<00:00,  3.36s/it]
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+Completed test prompt 1/60
+Completed test prompt 2/60
+Completed test prompt 3/60
+Completed test prompt 4/60
+Completed test prompt 5/60
+Completed test prompt 6/60
+Completed test prompt 7/60
+Completed test prompt 8/60
+Completed test prompt 9/60
+Completed test prompt 10/60
+Completed test prompt 11/60
+Completed test prompt 12/60
+Completed test prompt 13/60
+Completed test prompt 14/60
+Completed test prompt 15/60
+Completed test prompt 16/60
+Completed test prompt 17/60
+Completed test prompt 18/60
+Completed test prompt 19/60
+Completed test prompt 20/60
+Completed test prompt 21/60
+Completed test prompt 22/60
+Completed test prompt 23/60
+Completed test prompt 24/60
+Completed test prompt 25/60
+Completed test prompt 26/60
+Completed test prompt 27/60
+Completed test prompt 28/60
+Completed test prompt 29/60
+Completed test prompt 30/60
+Completed test prompt 31/60
+Completed test prompt 32/60
+Completed test prompt 33/60
+Completed test prompt 34/60
+Completed test prompt 35/60
+Completed test prompt 36/60
+Completed test prompt 37/60
+Completed test prompt 38/60
+Completed test prompt 39/60
+Completed test prompt 40/60
+Completed test prompt 41/60
+Completed test prompt 42/60
+Completed test prompt 43/60
+Completed test prompt 44/60
+Completed test prompt 45/60
+Completed test prompt 46/60
+Completed test prompt 47/60
+Completed test prompt 48/60
+Completed test prompt 49/60
+Completed test prompt 50/60
+Completed test prompt 51/60
+Completed test prompt 52/60
+Completed test prompt 53/60
+Completed test prompt 54/60
+Completed test prompt 55/60
+Completed test prompt 56/60
+Completed test prompt 57/60
+Completed test prompt 58/60
+Completed test prompt 59/60
+Completed test prompt 60/60
+{"result": "hardware_aware_selective_feedback/results/review/t4_explore/p5_margin_controllers.json", "runs": 1659, "objective": "energy", "greedy_matches": 1594}
+=== [18:37:02] e1_stats
+{"output": "hardware_aware_selective_feedback/results/review/t4_explore/review_stats_margin.json"}
+=== [18:37:20] e1_p6
+{"output": "hardware_aware_selective_feedback/results/review/t4_explore/p6_margin_controllers.json", "adaptive_beats_fixed": false}
+=== [18:37:23] e2_cap512
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796409450.898302     201 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_explore/cap512_unused_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_explore/cap512_heldout.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 1.4438609332179433}}
+=== [18:47:24] e2_stats
+# T4 1B held-out, 512-token cap (exploratory)
+
+Exploratory. Token cap 512; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary decoding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k2 | all | all_runs | 0.738 | 0.695–0.809 | candidate better |
+| d4_k2 | all | no_cap | 0.918 | 0.881–0.956 | candidate better |
+| d4_k2 | gsm8k | all_runs | 0.788 | 0.718–0.915 | candidate better |
+| d4_k2 | gsm8k | no_cap | 0.921 | 0.872–0.973 | candidate better |
+| d4_k2 | humaneval | all_runs | 0.700 | 0.657–0.794 | candidate better |
+| d4_k2 | humaneval | no_cap | 0.912 | 0.862–0.976 | candidate better |
+| d4_k3 | all | all_runs | 0.752 | 0.690–0.857 | candidate better |
+| d4_k3 | all | no_cap | 0.992 | 0.947–1.040 | inconclusive |
+| d4_k3 | gsm8k | all_runs | 0.820 | 0.719–1.012 | inconclusive |
+| d4_k3 | gsm8k | no_cap | 1.021 | 0.959–1.083 | inconclusive |
+| d4_k3 | humaneval | all_runs | 0.693 | 0.633–0.838 | candidate better |
+| d4_k3 | humaneval | no_cap | 0.949 | 0.895–1.025 | inconclusive |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 60 | 8 | 0 | 0.7545 | 0.067 (30) | n/a | gsm8k 105, humaneval 126 |
+| d4_k2 | 60 | 9 | 5 | 0.5564 | 0.067 (30) | n/a | gsm8k 106, humaneval 143 |
+| d4_k3 | 60 | 8 | 1 | 0.5677 | 0.067 (30) | n/a | gsm8k 106, humaneval 126 |
+
+=== [18:47:25] e3_download
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796410052.731161     236 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:02,  3.01it/s]Fetching 10 files:  30%|███       | 3/10 [01:24<03:38, 31.16s/it]Fetching 10 files: 100%|██████████| 10/10 [01:24<00:00,  8.42s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:09<00:04,  4.71s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:22<00:00,  8.37s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:22<00:00,  7.64s/it]
+7B ok 7e0b20094ef76fb18fd8a9bdf7ee019c3d7b8880 32
+memory.used [MiB], memory.total [MiB]
+0 MiB, 15360 MiB
+0 MiB, 15360 MiB
+=== [18:49:45] e3_sweep
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796410197.266014     274 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 21890.94it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.06s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:08<00:00,  2.87s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:08<00:00,  2.71s/it]
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_7b/frozen_7b.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_7b/p4_sweep_7b.json", "winner": {"depth": 4, "draft_length": 3, "name": "fixed_d4_k3", "metric_value": 2.686202183984116}}
+=== [19:09:40] e3_phase0
+# Phase 0: Llama2-7B on the T4
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k3 | 2.6862 | 0.235 (0.207-0.280) | 0.0412 | 0 | - |
+| d8_k3 | 3.0113 | 0.264 (0.235-0.320) | 0.0463 | 0 | - |
+| d8_k2 | 3.0903 | 0.271 (0.253-0.305) | 0.0473 | 0 | - |
+| d8_k4 | 3.1488 | 0.276 (0.238-0.357) | 0.0488 | 0 | - |
+| d12_k3 | 3.5858 | 0.314 (0.286-0.369) | 0.0559 | 1 | gsm8k-train-6980 |
+| d16_k3 | 4.8871 | 0.428 (0.402-0.483) | 0.0791 | 0 | - |
+| d24_k3 | 7.4536 | 0.653 (0.620-0.718) | 0.1246 | 0 | - |
+| d0_k0 | 11.4124 | 1.000 (1.000-1.000) | 0.1981 | 0 | - |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d12_k3 | gsm8k-train-6980 | 1/1 | no |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (1.00) | d4_k3 |
+| margin | d4_k3 | d4_k3 (1.00) | d4_k3 |
+| unfiltered | d4_k3 | d4_k3 (1.00) | d4_k3 |
+
+7B sweep winner (strict): d4_k3; held-out configs: d0_k0 d8_k3 d4_k3
+=== [19:09:41] e3_heldout
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796411398.623508     323 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 11551.37it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:05<00:02,  2.53s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.13s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.21s/it]
+{"frozen_output": "hardware_aware_selective_feedback/results/review/t4_7b/heldout_unused_frozen.json", "report_output": "hardware_aware_selective_feedback/results/review/t4_7b/heldout_7b.json", "winner": {"depth": 0, "draft_length": 0, "name": "ordinary", "metric_value": 10.776784138342279}}
+=== [20:06:24] e3_stats
+# Llama2-7B on the T4, held-out (exploratory, H9)
+
+Exploratory. Token cap 256; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary decoding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k3 | all | all_runs | 0.371 | 0.342–0.405 | candidate better |
+| d4_k3 | all | no_cap | 0.423 | 0.392–0.455 | candidate better |
+| d4_k3 | gsm8k | all_runs | 0.417 | 0.387–0.455 | candidate better |
+| d4_k3 | gsm8k | no_cap | 0.473 | 0.437–0.510 | candidate better |
+| d4_k3 | humaneval | all_runs | 0.292 | 0.267–0.330 | candidate better |
+| d4_k3 | humaneval | no_cap | 0.343 | 0.323–0.368 | candidate better |
+| d8_k3 | all | all_runs | 0.396 | 0.370–0.427 | candidate better |
+| d8_k3 | all | no_cap | 0.442 | 0.418–0.468 | candidate better |
+| d8_k3 | gsm8k | all_runs | 0.431 | 0.401–0.466 | candidate better |
+| d8_k3 | gsm8k | no_cap | 0.473 | 0.440–0.507 | candidate better |
+| d8_k3 | humaneval | all_runs | 0.337 | 0.310–0.379 | candidate better |
+| d8_k3 | humaneval | no_cap | 0.393 | 0.373–0.420 | candidate better |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 60 | 14 | 0 | 4.8546 | 0.167 (30) | n/a | gsm8k 143, humaneval 80 |
+| d4_k3 | 60 | 13 | 3 | 1.7989 | 0.133 (30) | n/a | gsm8k 142, humaneval 77 |
+| d8_k3 | 60 | 13 | 5 | 1.9213 | 0.133 (30) | n/a | gsm8k 142, humaneval 77 |
+

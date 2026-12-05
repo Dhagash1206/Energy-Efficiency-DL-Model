@@ -1,0 +1,203 @@
+{
+  "coefficients": {
+    "draft_layer_passes": 2.2592620188649226,
+    "verify_passes": 3.644153398265807,
+    "draft_positions": 1.4626419251188834,
+    "prompt_tokens": 0.2908524381622466,
+    "intercept": 3.022665510803455
+  },
+  "alpha_sd_by_depth": {
+    "4": 0.12731081088441867,
+    "8": 0.09124251141346844,
+    "12": 0.053601627317532693
+  },
+  "predicted": {
+    "headroom": 0.021371540158928837,
+    "best_fixed": "d4_k1",
+    "best_fixed_j_per_token": 3.4349993799479184,
+    "oracle_j_per_token": 3.3615881527534657,
+    "prompts": 12,
+    "ci95": [
+      0.0008151077794678052,
+      0.04044093368149071
+    ]
+  },
+  "variance_curve": [
+    {
+      "scale": 0.0,
+      "headroom": 0.0,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 3.4129427151716896,
+      "oracle_j_per_token": 3.4129427151716896,
+      "prompts": 12
+    },
+    {
+      "scale": 0.5,
+      "headroom": 0.005035254613787288,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 3.418171265158802,
+      "oracle_j_per_token": 3.400959902525196,
+      "prompts": 12
+    },
+    {
+      "scale": 1.0,
+      "headroom": 0.021371540158928837,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 3.4349993799479184,
+      "oracle_j_per_token": 3.3615881527534657,
+      "prompts": 12
+    },
+    {
+      "scale": 1.5,
+      "headroom": 0.05684196144612308,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 3.4659228880079116,
+      "oracle_j_per_token": 3.2689130328325304,
+      "prompts": 12
+    },
+    {
+      "scale": 2.0,
+      "headroom": 0.09528654566014116,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 3.5150466806131835,
+      "oracle_j_per_token": 3.1801100245834077,
+      "prompts": 12
+    },
+    {
+      "scale": 3.0,
+      "headroom": 0.13299810731093153,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 3.5557670144354248,
+      "oracle_j_per_token": 3.0828567314768716,
+      "prompts": 12
+    }
+  ],
+  "cost_map": [
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.004631865545791536
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.0007612668198682115
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.005035254613787288
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.002377854237583965
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.014152570810019749
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.025464251067951138
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.021371540158928837
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.012724742210347584
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.06676194012476455
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.09340884475928202
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.09528654566014116
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.046856362786402705
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.11426057201586315
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.1403785616346478
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.13299810731093153
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.0726489029203764
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    }
+  ],
+  "input": "hardware_aware_selective_feedback\\results\\review\\final_cpu\\p4_sweep.json"
+}

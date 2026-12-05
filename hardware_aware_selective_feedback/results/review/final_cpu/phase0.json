@@ -1,0 +1,222 @@
+{
+  "prompts": 12,
+  "bootstraps": 1000,
+  "freeze_share": 0.6,
+  "configs": [
+    {
+      "config": "d4_k3",
+      "j_per_token": 3.8516404368241934,
+      "j_per_token_reported": 3.8516404368241934,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.23715141223121503,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    },
+    {
+      "config": "d0_k0",
+      "j_per_token": 3.868822759403226,
+      "j_per_token_reported": 3.8688227594032254,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.2389477529569738,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    },
+    {
+      "config": "d4_k2",
+      "j_per_token": 3.8821728225774192,
+      "j_per_token_reported": 3.88217282257742,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.238144584005372,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    },
+    {
+      "config": "d8_k2",
+      "j_per_token": 4.1216770241951615,
+      "j_per_token_reported": 4.1216770241951615,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.25270726075265676,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    },
+    {
+      "config": "d4_k1",
+      "j_per_token": 4.144412888443548,
+      "j_per_token_reported": 4.144412888443548,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.2565521755376164,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    },
+    {
+      "config": "d8_k1",
+      "j_per_token": 4.1818778750032255,
+      "j_per_token_reported": 4.1818778750032255,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.25657535766125267,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    },
+    {
+      "config": "d12_k3",
+      "j_per_token": 4.259751344085484,
+      "j_per_token_reported": 4.259751344085484,
+      "j_per_token_sd_over_repeats": null,
+      "latency_s_per_token": 0.26238167244626176,
+      "greedy_mismatches": 0,
+      "mismatch_prompts": [],
+      "requests": 12
+    }
+  ],
+  "mismatch_table": [],
+  "selection": {
+    "strict": "d4_k3",
+    "margin": "d4_k3",
+    "unfiltered": "d4_k3"
+  },
+  "selection_stability": {
+    "strict": {
+      "win_share": {
+        "d0_k0": 0.413,
+        "d4_k3": 0.405,
+        "d4_k2": 0.179,
+        "d8_k2": 0.003
+      },
+      "top": "d0_k0",
+      "top_share": 0.413,
+      "freeze": false,
+      "frozen": "d4_k3",
+      "decision": "d4_k3 (unstable: top share 0.41 < 0.60; tie reported)"
+    },
+    "margin": {
+      "win_share": {
+        "d0_k0": 0.413,
+        "d4_k3": 0.405,
+        "d4_k2": 0.179,
+        "d8_k2": 0.003
+      },
+      "top": "d0_k0",
+      "top_share": 0.413,
+      "freeze": false,
+      "frozen": "d4_k3",
+      "decision": "d4_k3 (unstable: top share 0.41 < 0.60; tie reported)"
+    },
+    "unfiltered": {
+      "win_share": {
+        "d0_k0": 0.413,
+        "d4_k3": 0.405,
+        "d4_k2": 0.179,
+        "d8_k2": 0.003
+      },
+      "top": "d0_k0",
+      "top_share": 0.413,
+      "freeze": false,
+      "frozen": "d4_k3",
+      "decision": "d4_k3 (unstable: top share 0.41 < 0.60; tie reported)"
+    }
+  },
+  "ratio_to_ordinary": {
+    "d0_k0": {
+      "ratio": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "d4_k1": {
+      "ratio": 1.0712335886596243,
+      "ci95": [
+        1.0228651500844677,
+        1.1346884991574977
+      ]
+    },
+    "d4_k2": {
+      "ratio": 1.0034506784116035,
+      "ci95": [
+        0.9377493890484171,
+        1.092466771468775
+      ]
+    },
+    "d4_k3": {
+      "ratio": 0.9955587723585242,
+      "ci95": [
+        0.9084186734490218,
+        1.0957355333854792
+      ]
+    },
+    "d8_k1": {
+      "ratio": 1.0809174095244127,
+      "ci95": [
+        1.00300362495319,
+        1.1401063247792704
+      ]
+    },
+    "d8_k2": {
+      "ratio": 1.06535690066891,
+      "ci95": [
+        0.9660419894799389,
+        1.1474318055636994
+      ]
+    },
+    "d12_k3": {
+      "ratio": 1.1010458759663004,
+      "ci95": [
+        1.0026302356465562,
+        1.1728644879879322
+      ]
+    }
+  },
+  "micro_vs_sweep": {
+    "predicted_best": "d4_k1",
+    "calibration_energy_j": 8765.184916000799,
+    "calibration_requests": 36,
+    "predicted_j_per_token": {
+      "d4_k1": 4.274189988727514,
+      "d4_k2": 4.448146437429222,
+      "d4_k3": 4.748724673334223,
+      "d4_k4": 5.114285165847252,
+      "d8_k1": 4.419792256018555,
+      "d8_k2": 4.620163651817151,
+      "d8_k3": 4.9134513383032825,
+      "d8_k4": 5.25578414811752,
+      "d12_k1": 4.407434373103365,
+      "d12_k2": 4.464693680618387,
+      "d12_k3": 4.569432943571014,
+      "d12_k4": 4.695513699307371,
+      "d0_k0": 4.528252578322466
+    },
+    "note": "micro_calibrate.predict does not apply the exactness filter; the predicted config is checked against the sweep's mismatches here.",
+    "by_rule": {
+      "strict": {
+        "sweep_winner": "d4_k3",
+        "prediction_admissible": true,
+        "config_used": "d4_k1",
+        "relative_regret": 0.0760124046939219
+      },
+      "margin": {
+        "sweep_winner": "d4_k3",
+        "prediction_admissible": true,
+        "config_used": "d4_k1",
+        "relative_regret": 0.0760124046939219
+      },
+      "unfiltered": {
+        "sweep_winner": "d4_k3",
+        "prediction_admissible": true,
+        "config_used": "d4_k1",
+        "relative_regret": 0.0760124046939219
+      }
+    }
+  },
+  "inputs": {
+    "sweep": "hardware_aware_selective_feedback\\results\\review\\final_cpu\\p4_sweep.json",
+    "micro": "hardware_aware_selective_feedback\\results\\review\\final_cpu\\micro_raw.json",
+    "margins": "hardware_aware_selective_feedback\\results\\review\\final_cpu\\margins.json",
+    "margin_threshold": 0.5
+  }
+}

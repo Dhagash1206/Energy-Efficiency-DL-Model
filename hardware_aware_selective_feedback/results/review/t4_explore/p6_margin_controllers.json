@@ -1,0 +1,133 @@
+{
+  "controller_metrics": {
+    "fixed": {
+      "runs": 120,
+      "energy_j_per_token": 1.258715527510982,
+      "latency_s_per_token": 0.019145999296506063,
+      "greedy_mismatches": 8
+    },
+    "frozen_context": {
+      "runs": 120,
+      "energy_j_per_token": 1.3375963950120107,
+      "latency_s_per_token": 0.0203399319678625,
+      "greedy_mismatches": 6
+    },
+    "bandit": {
+      "runs": 120,
+      "energy_j_per_token": 1.3073943289859682,
+      "latency_s_per_token": 0.019817006816668224,
+      "greedy_mismatches": 6
+    },
+    "adaptive": {
+      "runs": 120,
+      "energy_j_per_token": 1.4346646253172115,
+      "latency_s_per_token": 0.02173388443889927,
+      "greedy_mismatches": 0
+    },
+    "ordinary": {
+      "runs": 120,
+      "energy_j_per_token": 1.434028317659352,
+      "latency_s_per_token": 0.021786693693890812,
+      "greedy_mismatches": 0
+    },
+    "never_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.3371169457397203,
+      "latency_s_per_token": 0.020336079254292254,
+      "greedy_mismatches": 6
+    },
+    "selected_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.4031673290235975,
+      "latency_s_per_token": 0.021522496461998334,
+      "greedy_mismatches": 6
+    },
+    "always_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.4405606189063163,
+      "latency_s_per_token": 0.02199629267690219,
+      "greedy_mismatches": 6
+    }
+  },
+  "adaptive_beats_fixed": false,
+  "probe_economics": {
+    "probe_cost_j": 5.730000000000004,
+    "probe_costs": {
+      "selected_observe": {
+        "median_j_per_request": 5.730000000000004,
+        "pairs": 120
+      },
+      "always_observe": {
+        "median_j_per_request": 6.521000000000004,
+        "pairs": 120
+      }
+    },
+    "decision_cost": {
+      "median_j_per_request": 0.8339713599289553,
+      "median_overhead_s": 0.012663173500072844,
+      "mean_board_power_w": 65.85800628287672,
+      "method": "ledger overhead seconds x mean adaptive board power (estimate)"
+    },
+    "tokens_per_request": 74.61666666666666,
+    "adaptive_minus_fixed_j_per_request": 13.128735181308155,
+    "decision": {
+      "buy": false,
+      "hurdle_cost_j": 6.564971359928959,
+      "expected_future_benefit_j": -131.28735181308156,
+      "net_expected_gain_j": -137.85232317301052
+    },
+    "economic_justification": false
+  },
+  "recommendation": "Retain the development-selected fixed baseline as deployment choice; adaptive selector overhead exceeds its benefit.",
+  "environment_provenance": {
+    "timestamp_utc": "2026-12-04T18:37:20.942215+00:00",
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.55+",
+      "version": "#1 SMP Thu Oct 22 16:37:21 UTC 2026",
+      "machine": "x86_64",
+      "python_version": "3.13.16",
+      "python_compiler": "GCC 13.3.0"
+    },
+    "git": {
+      "commit": "0133589aae93cbdaf55d3dab37bd297a8f137737",
+      "dirty": true,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_files_count": 4,
+      "untracked_files": {
+        "hardware_aware_selective_feedback/results/review/t4_explore/p5_margin_controllers.json": "91f3ab9dbd5fb3af43e5be545fb415b785259888ae10237a3d5405e5000884c1",
+        "hardware_aware_selective_feedback/results/review/t4_explore/p5_margin_controllers.md": "675530890128510f6b1066ac92ba65e462b78b1474b6047ccaa118bdd2c3e488",
+        "hardware_aware_selective_feedback/results/review/t4_explore/review_stats_margin.json": "8242bdfe9c523a2c3cf3d3e7e42fa6b788bf092efbd26ad2fddac822853d8a8f",
+        "hardware_aware_selective_feedback/results/review/t4_explore/review_stats_margin.md": "a6d8d9b972f9417e4f0bc241d7bedeadb9d5e0df9cc85485575795e5938faf9f"
+      },
+      "working_tree_sha256": "56116858ad1acc95643fc074dad7bc9870338243258d0d396126d10308628bff",
+      "status_summary": [
+        "?? hardware_aware_selective_feedback/results/review/t4_explore/p5_margin_controllers.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_explore/p5_margin_controllers.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_explore/review_stats_margin.json",
+        "?? hardware_aware_selective_feedback/results/review/t4_explore/review_stats_margin.md"
+      ]
+    },
+    "torch": {
+      "version": "2.11.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "device_count": 1,
+      "gpu_device": {
+        "name": "Tesla T4",
+        "total_memory_bytes": 15636037632,
+        "total_memory_mb": 14911.69,
+        "major": 7,
+        "minor": 5,
+        "multi_processor_count": 40
+      }
+    },
+    "transformers": {
+      "version": "4.50.0"
+    }
+  },
+  "arguments": {
+    "experiment_file": "hardware_aware_selective_feedback/results/review/t4_explore/p5_margin_controllers.json",
+    "output": "hardware_aware_selective_feedback/results/review/t4_explore/p6_margin_controllers.json"
+  }
+}

@@ -1,0 +1,13 @@
+pip OK 14s
+hf_login OK 1s
+datasets OK 36s
+e1_main OK 3477s
+e1_stats OK 18s
+e1_p6 OK 3s
+e2_cap512 OK 601s
+e2_stats OK 1s
+e3_download OK 140s
+e3_sweep OK 1195s
+e3_phase0 OK 1s
+e3_heldout OK 3403s
+e3_stats OK 1s

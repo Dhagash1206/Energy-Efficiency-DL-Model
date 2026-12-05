@@ -1,0 +1,8 @@
+{
+  "sweep": "hardware_aware_selective_feedback\\results\\review\\final_cpu\\p4_sweep.json",
+  "precision": "fp32",
+  "tokens": 128,
+  "threshold": 0.5,
+  "pairs": [],
+  "note": "No exactness failures in the sweep."
+}

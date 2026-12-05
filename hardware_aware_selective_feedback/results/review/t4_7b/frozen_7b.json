@@ -1,0 +1,163 @@
+{
+  "frozen_at_utc": "2026-12-04T19:09:36.886960+00:00",
+  "selection_objective": "energy_j_per_token",
+  "chosen_fixed_action": {
+    "depth": 4,
+    "draft_length": 3,
+    "name": "fixed_d4_k3",
+    "metric_value": 2.686202183984116
+  },
+  "development_tuning_cost": {
+    "total_tuning_energy_j": 59345.272,
+    "total_tuning_time_s": 969.0746211484998,
+    "candidates_evaluated": 8
+  },
+  "anchors": {
+    "ordinary": {
+      "depth": 0,
+      "draft_length": 0,
+      "name": "ordinary",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 11.412380542686963,
+      "latency_s_per_token": 0.19811776733156944,
+      "energy_j_per_token": 11.412380542686963
+    },
+    "fixed_d4_k3": {
+      "depth": 4,
+      "draft_length": 3,
+      "name": "fixed_d4_k3",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 2.686202183984116,
+      "latency_s_per_token": 0.04121743918894761,
+      "energy_j_per_token": 2.686202183984116
+    },
+    "fixed_d8_k3": {
+      "depth": 8,
+      "draft_length": 3,
+      "name": "fixed_d8_k3",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.011329913964262,
+      "latency_s_per_token": 0.04633109679417646,
+      "energy_j_per_token": 3.011329913964262
+    },
+    "fixed_d12_k3": {
+      "depth": 12,
+      "draft_length": 3,
+      "name": "fixed_d12_k3",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 1,
+      "all_greedy_match": false,
+      "metric_value": 3.5858345466578423,
+      "latency_s_per_token": 0.055900650637325085,
+      "energy_j_per_token": 3.5858345466578423
+    }
+  },
+  "all_candidates": [
+    {
+      "depth": 4,
+      "draft_length": 3,
+      "name": "fixed_d4_k3",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 2.686202183984116,
+      "latency_s_per_token": 0.04121743918894761,
+      "energy_j_per_token": 2.686202183984116
+    },
+    {
+      "depth": 8,
+      "draft_length": 3,
+      "name": "fixed_d8_k3",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.011329913964262,
+      "latency_s_per_token": 0.04633109679417646,
+      "energy_j_per_token": 3.011329913964262
+    },
+    {
+      "depth": 8,
+      "draft_length": 2,
+      "name": "fixed_d8_k2",
+      "is_anchor": false,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.0903087359364654,
+      "latency_s_per_token": 0.04730299771078783,
+      "energy_j_per_token": 3.0903087359364654
+    },
+    {
+      "depth": 8,
+      "draft_length": 4,
+      "name": "fixed_d8_k4",
+      "is_anchor": false,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.1487547981469226,
+      "latency_s_per_token": 0.04880045734281741,
+      "energy_j_per_token": 3.1487547981469226
+    },
+    {
+      "depth": 12,
+      "draft_length": 3,
+      "name": "fixed_d12_k3",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 1,
+      "all_greedy_match": false,
+      "metric_value": 3.5858345466578423,
+      "latency_s_per_token": 0.055900650637325085,
+      "energy_j_per_token": 3.5858345466578423
+    },
+    {
+      "depth": 16,
+      "draft_length": 3,
+      "name": "fixed_d16_k3",
+      "is_anchor": false,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 4.887069490403706,
+      "latency_s_per_token": 0.0790787635704832,
+      "energy_j_per_token": 4.887069490403706
+    },
+    {
+      "depth": 24,
+      "draft_length": 3,
+      "name": "fixed_d24_k3",
+      "is_anchor": false,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 7.453614162806089,
+      "latency_s_per_token": 0.12459736690006754,
+      "energy_j_per_token": 7.453614162806089
+    },
+    {
+      "depth": 0,
+      "draft_length": 0,
+      "name": "ordinary",
+      "is_anchor": true,
+      "runs": 16,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 11.412380542686963,
+      "latency_s_per_token": 0.19811776733156944,
+      "energy_j_per_token": 11.412380542686963
+    }
+  ]
+}
