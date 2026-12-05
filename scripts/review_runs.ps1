@@ -82,6 +82,16 @@ function Invoke-Py {
     if ($LASTEXITCODE -ne 0) { throw "python exited with $LASTEXITCODE" }
 }
 
+# CPU clock log (cpu and xpu): the EMI package energy includes the cores, so log their
+# effective clock once a second; the logger stops when this window's process ends.
+# hardware_aware_selective_feedback.clock_log joins it with each measurement's timestamps.
+if (($Device -ne "cuda") -and ($Stage -ne "analyze")) {
+    $clockCsv = Join-Path (Resolve-Path $out) "cpu_clock_$Stage.csv"
+    Start-Process powershell -WindowStyle Hidden -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", (Join-Path $PSScriptRoot "cpu_clock_logger.ps1"), "-Out", "`"$clockCsv`"", "-ParentPid", $PID) | Out-Null
+    Write-Host "CPU clock log: $clockCsv" -ForegroundColor DarkGray
+}
+
 # 0. Teammate single run (docs/teammate_runbook.md): one command collects everything.
 #    Pre-flight checks first (minutes, so nothing fails after hours), then every stage in
 #    order, each skipped if its output already exists (rerunning the same command resumes),

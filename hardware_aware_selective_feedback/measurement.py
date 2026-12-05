@@ -359,6 +359,7 @@ class Meter:
         temp_start = self.gpu_temperature()
         secondary_before = self.secondary.counter() if self.secondary is not None else None
         before = self.counter()
+        wall_start = time.time()   # wall clock, to join with external logs (cpu_clock_logger.ps1)
         start = time.perf_counter()
         repetitions = 0
         try:
@@ -391,6 +392,8 @@ class Meter:
             "idle_power_w": self.idle_power_w,
             "measure_repetitions": repetitions,
             "measure_window_s": elapsed,
+            "t_start_unix": wall_start,
+            "t_end_unix": wall_start + elapsed,
             "secondary_energy_j": per(secondary),
             "secondary_boundary": self.secondary.scope if self.secondary is not None else None,
             "gpu_temp_c_start": temp_start,

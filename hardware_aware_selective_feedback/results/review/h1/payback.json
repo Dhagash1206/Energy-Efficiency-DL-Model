@@ -1,0 +1,119 @@
+{
+  "rule": "deploy iff H * s_LCB * E_req > E_cal",
+  "devices": [
+    {
+      "device": "Tesla T4",
+      "committed_decision": "d4_k2",
+      "candidate": "d4_k2",
+      "calibration_energy_j": 3699.924066666667,
+      "calibration_time_s": 54.41703663466661,
+      "ordinary_j_per_request": 140.3109769345238,
+      "tokens_per_request": 96.625,
+      "calibration_cost_in_requests": 26.36945553014885,
+      "variants": {
+        "committed (strict rule)": {
+          "decision": "d4_k2",
+          "candidate": "d4_k2",
+          "predicted_saving": 0.2571936154694975,
+          "saving_lcb": 0.17231964395967347,
+          "payback_requests": 153.0264044435925,
+          "net_saving_share_at": {
+            "10": -2.464625909055212,
+            "100": -0.09137491134181507,
+            "1000": 0.14595018842952462,
+            "10000": 0.1696826984066586
+          }
+        },
+        "margin rule (post hoc)": {
+          "decision": "d4_k2",
+          "candidate": "d4_k2",
+          "predicted_saving": 0.2571936154694977,
+          "saving_lcb": 0.1723196439596737,
+          "payback_requests": 153.0264044435923,
+          "net_saving_share_at": {
+            "10": -2.464625909055212,
+            "100": -0.09137491134181483,
+            "1000": 0.14595018842952484,
+            "10000": 0.1696826984066588
+          }
+        }
+      }
+    },
+    {
+      "device": "Intel Arc iGPU",
+      "committed_decision": "d0_k0",
+      "candidate": "d0_k0",
+      "calibration_energy_j": 6844.272284995199,
+      "calibration_time_s": 415.05508720003127,
+      "ordinary_j_per_request": 323.9730187185375,
+      "tokens_per_request": 107.8125,
+      "calibration_cost_in_requests": 21.12605646009488,
+      "variants": {
+        "committed (strict rule)": {
+          "decision": "d0_k0",
+          "candidate": "d0_k0",
+          "predicted_saving": 0.0,
+          "saving_lcb": null,
+          "payback_requests": null
+        },
+        "margin rule (post hoc)": {
+          "decision": "d4_k2",
+          "candidate": "d4_k2",
+          "predicted_saving": 0.19638107840750485,
+          "saving_lcb": 0.10323390975843783,
+          "payback_requests": 204.64260735187491,
+          "net_saving_share_at": {
+            "10": -2.00937173625105,
+            "100": -0.10802665484251098,
+            "1000": 0.08210785329834293,
+            "10000": 0.10112130411242835
+          }
+        }
+      }
+    },
+    {
+      "device": "Intel Core Ultra CPU",
+      "committed_decision": "d0_k0",
+      "candidate": "d4_k1",
+      "calibration_energy_j": 8765.184916000799,
+      "calibration_time_s": 531.2775876000087,
+      "ordinary_j_per_request": 239.86701108299997,
+      "tokens_per_request": 62.0,
+      "calibration_cost_in_requests": 36.54185240573922,
+      "variants": {
+        "committed (strict rule)": {
+          "decision": "d0_k0",
+          "candidate": "d4_k1",
+          "predicted_saving": 0.056106099472276294,
+          "saving_lcb": -0.020015279782804374,
+          "payback_requests": null
+        },
+        "margin rule (post hoc)": {
+          "decision": "d0_k0",
+          "candidate": "d4_k1",
+          "predicted_saving": 0.056106099472276294,
+          "saving_lcb": -0.020015279782804374,
+          "payback_requests": null
+        }
+      }
+    }
+  ],
+  "online_learner_break_even_t4": {
+    "0.02": {
+      "requests_per_arm": 2777,
+      "arms": 13,
+      "exploration_requests": 36101,
+      "exploration_cost_request_equivalents": 4309.755163988464,
+      "best_possible_gain_per_request (per-task oracle vs best fixed)": 0.025735681065993554,
+      "break_even_requests": 167463
+    },
+    "0.05": {
+      "requests_per_arm": 445,
+      "arms": 13,
+      "exploration_requests": 5785,
+      "exploration_cost_request_equivalents": 690.616149792894,
+      "best_possible_gain_per_request (per-task oracle vs best fixed)": 0.025735681065993554,
+      "break_even_requests": 26835
+    }
+  }
+}

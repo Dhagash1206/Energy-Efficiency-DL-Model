@@ -140,6 +140,7 @@ def main() -> None:
                     "ms_per_layer_pass": 1000 * m["latency_s"] / passes if passes else None,
                     "gpu_clock_mhz_end": m.get("gpu_clock_mhz_end"),
                     "gpu_temp_c_end": m.get("gpu_temp_c_end"),
+                    "t_start_unix": m.get("t_start_unix"), "t_end_unix": m.get("t_end_unix"),
                     **memory(),
                 })
                 print(json.dumps({k2: rows[-1].get(k2) for k2 in ("prompt_id", "impl", "config", "tokens",

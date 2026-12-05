@@ -396,6 +396,8 @@ def row(prompt, policy, action, output, measured, split, repeat=0, order=0):
         "dynamic_energy_j": measured.get("dynamic_energy_j"),
         "idle_power_w": measured.get("idle_power_w"),
         "measure_repetitions": measured.get("measure_repetitions", 1),
+        "t_start_unix": measured.get("t_start_unix"),
+        "t_end_unix": measured.get("t_end_unix"),
         "cpu_energy_j": measured.get("secondary_energy_j"),
         "cpu_energy_boundary": measured.get("secondary_boundary"),
         "gpu_temp_c_start": measured.get("gpu_temp_c_start"),
