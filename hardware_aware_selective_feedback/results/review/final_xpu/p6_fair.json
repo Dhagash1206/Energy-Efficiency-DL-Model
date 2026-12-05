@@ -1,0 +1,131 @@
+{
+  "controller_metrics": {
+    "fixed": {
+      "runs": 30,
+      "energy_j_per_token": 2.6263468709725424,
+      "latency_s_per_token": 0.15963397211864072,
+      "greedy_mismatches": 13
+    },
+    "frozen_context": {
+      "runs": 30,
+      "energy_j_per_token": 2.914433104895559,
+      "latency_s_per_token": 0.1766788625191529,
+      "greedy_mismatches": 12
+    },
+    "bandit": {
+      "runs": 30,
+      "energy_j_per_token": 2.7302978569835568,
+      "latency_s_per_token": 0.16537290198853538,
+      "greedy_mismatches": 8
+    },
+    "adaptive": {
+      "runs": 30,
+      "energy_j_per_token": 2.7275314143408202,
+      "latency_s_per_token": 0.16556273384436757,
+      "greedy_mismatches": 12
+    },
+    "ordinary": {
+      "runs": 30,
+      "energy_j_per_token": 3.062580347976133,
+      "latency_s_per_token": 0.18544751241786175,
+      "greedy_mismatches": 0
+    },
+    "never_observe": {
+      "runs": 30,
+      "energy_j_per_token": 2.967874896627565,
+      "latency_s_per_token": 0.18040689464012152,
+      "greedy_mismatches": 12
+    },
+    "selected_observe": {
+      "runs": 30,
+      "energy_j_per_token": 3.3659526060468608,
+      "latency_s_per_token": 0.20278768943338177,
+      "greedy_mismatches": 12
+    },
+    "always_observe": {
+      "runs": 30,
+      "energy_j_per_token": 3.561522692959571,
+      "latency_s_per_token": 0.2148504911561998,
+      "greedy_mismatches": 12
+    }
+  },
+  "adaptive_beats_fixed": false,
+  "probe_economics": {
+    "probe_cost_j": 26.068746499200003,
+    "probe_costs": {
+      "selected_observe": {
+        "median_j_per_request": 26.068746499200003,
+        "pairs": 30
+      },
+      "always_observe": {
+        "median_j_per_request": 38.65200950159999,
+        "pairs": 30
+      }
+    },
+    "decision_cost": {
+      "median_j_per_request": 0.019617990787294315,
+      "median_overhead_s": 0.0011950000043725595,
+      "mean_board_power_w": 16.41672863222694,
+      "method": "ledger overhead seconds x mean adaptive board power (estimate)"
+    },
+    "tokens_per_request": 78.66666666666667,
+    "adaptive_minus_fixed_j_per_request": 7.959850744971193,
+    "decision": {
+      "buy": false,
+      "hurdle_cost_j": 26.0893644899873,
+      "expected_future_benefit_j": -79.59850744971193,
+      "net_expected_gain_j": -105.68787193969924
+    },
+    "economic_justification": false
+  },
+  "recommendation": "Retain the development-selected fixed baseline as deployment choice; adaptive selector overhead exceeds its benefit.",
+  "environment_provenance": {
+    "timestamp_utc": "2026-12-05T20:51:34.506443+00:00",
+    "platform": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26100",
+      "machine": "AMD64",
+      "python_version": "3.12.15",
+      "python_compiler": "MSC v.1944 64 bit (AMD64)"
+    },
+    "git": {
+      "commit": "8fb729c60b4cd3eefa4f93dec8d432c8e79b8e11",
+      "dirty": true,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_files_count": 7,
+      "untracked_files": {
+        "hardware_aware_selective_feedback/results/review/final_xpu/cpu_clock_fair.csv": "917c2077e5e0e3b08e8d43d3bea0a8b9e33b1af32371f68d0f30492c6df17ca6",
+        "hardware_aware_selective_feedback/results/review/final_xpu/p5_fair.json": "be73e61f00f4518a214af8e5939f6ebd9d4cb6aa875cb15ce8ecc77d8063eadb",
+        "hardware_aware_selective_feedback/results/review/final_xpu/p5_fair.md": "e3999c69597f7f2370f4bcb63e0d0100bd2eb8b1ab168d20d9c84f0843cdfa05",
+        "hardware_aware_selective_feedback/results/review/final_xpu/review_stats_fair.json": "de90d7916a8cfa8a6351be4d15570ecfc9ddc9cc3869c65ff590fa543c99d16d",
+        "hardware_aware_selective_feedback/results/review/final_xpu/review_stats_fair.md": "88a26119fd955a45d90ab1fc65d9552302c83896fd28e125f2f1b7f856e7a9e4",
+        "hardware_aware_selective_feedback/results/review/t4_margins/README.md": "f608ab7ea9dbb0aa9f47f87cbf6a15caa98e6a54460b8ed1b85903790d8174b2",
+        "hardware_aware_selective_feedback/results/review/xpu_fair_cap_20261205_0739.txt": "5ff0aae0766d6a73bf7dbd5df05b605c2ab080fe5b48809e8f9d368bf4a627b7"
+      },
+      "working_tree_sha256": "f52160780187b54421af624f93b99f8edfd2ce48d1c1e040d0046edd5214d908",
+      "status_summary": [
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/cpu_clock_fair.csv",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/p5_fair.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/p5_fair.md",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/review_stats_fair.json",
+        "?? hardware_aware_selective_feedback/results/review/final_xpu/review_stats_fair.md",
+        "?? hardware_aware_selective_feedback/results/review/t4_margins/README.md",
+        "?? hardware_aware_selective_feedback/results/review/xpu_fair_cap_20261205_0739.txt"
+      ]
+    },
+    "torch": {
+      "version": "2.6.0+xpu",
+      "cuda_available": false,
+      "cuda_version": null,
+      "device_count": 0
+    },
+    "transformers": {
+      "version": "4.50.0"
+    }
+  },
+  "arguments": {
+    "experiment_file": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\p5_fair.json",
+    "output": "hardware_aware_selective_feedback\\results\\review\\final_xpu\\p6_fair.json"
+  }
+}

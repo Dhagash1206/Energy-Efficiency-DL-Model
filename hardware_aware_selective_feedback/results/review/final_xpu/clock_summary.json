@@ -1,0 +1,155 @@
+{
+  "folder": "hardware_aware_selective_feedback\\results\\review\\final_xpu",
+  "samples": 12375,
+  "log": {
+    "median_mhz": 420.5,
+    "p5_mhz": 312.3,
+    "p95_mhz": 822.9,
+    "busy_samples": 2,
+    "busy_share_below_90pct_median": 0.0
+  },
+  "files": {
+    "diag_ordinary.json": {
+      "configs": {
+        "engine:d0_k0": {
+          "records": 6,
+          "mean_mhz": 467.304890215215,
+          "cv": 0.23243035793888522
+        },
+        "hf_generate:d0_k0": {
+          "records": 6,
+          "mean_mhz": 397.5461275127005,
+          "cv": 0.1411492793808838
+        },
+        "hf_loop:d0_k0": {
+          "records": 6,
+          "mean_mhz": 441.5958930555325,
+          "cv": 0.20315149494931464
+        },
+        "spec:d4_k2": {
+          "records": 6,
+          "mean_mhz": 372.8695658982774,
+          "cv": 0.14677457993033963
+        }
+      },
+      "max_gap_between_configs": 0.2532663777196031,
+      "flag": true
+    },
+    "p5_fair.json": {
+      "configs": {
+        "adaptive": {
+          "records": 30,
+          "mean_mhz": 442.6169415325956,
+          "cv": 0.2699550379759957
+        },
+        "adaptive_calibration": {
+          "records": 11,
+          "mean_mhz": 752.9084025319822,
+          "cv": 0.03868616234666124
+        },
+        "always_observe": {
+          "records": 30,
+          "mean_mhz": 508.19166483514584,
+          "cv": 0.26100731524473136
+        },
+        "bandit": {
+          "records": 30,
+          "mean_mhz": 442.34462436014593,
+          "cv": 0.30835671618836624
+        },
+        "bandit_calibration": {
+          "records": 11,
+          "mean_mhz": 743.5805515171498,
+          "cv": 0.04570952627027431
+        },
+        "calibration": {
+          "records": 7,
+          "mean_mhz": 902.3269323099037,
+          "cv": 0.22691784942936002
+        },
+        "calibration_pair_all_base": {
+          "records": 8,
+          "mean_mhz": 740.8296396062941,
+          "cv": 0.06513225312985477
+        },
+        "calibration_pair_all_observed": {
+          "records": 8,
+          "mean_mhz": 713.8499413690681,
+          "cv": 0.1618640696825548
+        },
+        "calibration_pair_selected_base": {
+          "records": 8,
+          "mean_mhz": 744.315922621732,
+          "cv": 0.06165385525890693
+        },
+        "calibration_pair_selected_observed": {
+          "records": 8,
+          "mean_mhz": 756.9567950023503,
+          "cv": 0.023946851591145686
+        },
+        "del": {
+          "records": 30,
+          "mean_mhz": 514.3817952965596,
+          "cv": 0.319702229701868
+        },
+        "dynamic_k": {
+          "records": 30,
+          "mean_mhz": 452.95579108355275,
+          "cv": 0.24145371102911553
+        },
+        "exp3": {
+          "records": 30,
+          "mean_mhz": 460.3521259230043,
+          "cv": 0.32063913127727384
+        },
+        "exp3_calibration": {
+          "records": 11,
+          "mean_mhz": 746.9291339129976,
+          "cv": 0.06257132500621906
+        },
+        "fixed": {
+          "records": 30,
+          "mean_mhz": 452.9296585978029,
+          "cv": 0.3464033692160738
+        },
+        "fixed_d12_k3": {
+          "records": 30,
+          "mean_mhz": 451.0755784322842,
+          "cv": 0.23558022798967312
+        },
+        "frozen_context": {
+          "records": 30,
+          "mean_mhz": 425.92174489533613,
+          "cv": 0.2194577532703601
+        },
+        "never_observe": {
+          "records": 30,
+          "mean_mhz": 421.1314297990126,
+          "cv": 0.26044001420822144
+        },
+        "ordinary": {
+          "records": 30,
+          "mean_mhz": 435.04177510827196,
+          "cv": 0.24661944509552486
+        },
+        "selected_observe": {
+          "records": 30,
+          "mean_mhz": 481.8869600782577,
+          "cv": 0.2726159392487419
+        },
+        "thompson": {
+          "records": 30,
+          "mean_mhz": 454.1498637601882,
+          "cv": 0.23856658811683382
+        },
+        "thompson_calibration": {
+          "records": 11,
+          "mean_mhz": 741.6124227614954,
+          "cv": 0.029373432201436057
+        }
+      },
+      "max_gap_between_configs": 0.2214281787090821,
+      "flag": true
+    }
+  }
+}

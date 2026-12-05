@@ -1,0 +1,80 @@
+{
+  "folder": "hardware_aware_selective_feedback\\results\\review\\final_cpu",
+  "samples": 2492,
+  "log": {
+    "median_mhz": 937.95,
+    "p5_mhz": 740.6850000000001,
+    "p95_mhz": 1074.4,
+    "busy_samples": 39,
+    "busy_share_below_90pct_median": 0.15384615384615385
+  },
+  "files": {
+    "diag_dv.json": {
+      "configs": {
+        "engine:d0_k0": {
+          "records": 6,
+          "mean_mhz": 914.3196249205447,
+          "cv": 0.06487183564099538
+        },
+        "hf_generate:d0_k0": {
+          "records": 6,
+          "mean_mhz": 954.4903787898403,
+          "cv": 0.013670611948528836
+        },
+        "hf_loop:d0_k0": {
+          "records": 6,
+          "mean_mhz": 918.6044612428263,
+          "cv": 0.06367450679925614
+        },
+        "spec:d4_k3": {
+          "records": 6,
+          "mean_mhz": 940.4232348349915,
+          "cv": 0.044064628694045455
+        },
+        "spec_dv16384:d4_k3": {
+          "records": 6,
+          "mean_mhz": 980.1361614006802,
+          "cv": 0.034395812110201776
+        },
+        "spec_dv32768:d4_k3": {
+          "records": 6,
+          "mean_mhz": 950.6961495053802,
+          "cv": 0.06716846000435986
+        },
+        "spec_dv8192:d4_k3": {
+          "records": 6,
+          "mean_mhz": 892.1082970355351,
+          "cv": 0.08940699807660235
+        }
+      },
+      "max_gap_between_configs": 0.09867396666711946,
+      "flag": true
+    },
+    "diag_ordinary.json": {
+      "configs": {
+        "engine:d0_k0": {
+          "records": 6,
+          "mean_mhz": 919.6970746902106,
+          "cv": 0.06351160658484174
+        },
+        "hf_generate:d0_k0": {
+          "records": 6,
+          "mean_mhz": 957.8829003127671,
+          "cv": 0.029613580724872315
+        },
+        "hf_loop:d0_k0": {
+          "records": 6,
+          "mean_mhz": 945.3392576165215,
+          "cv": 0.03178859793288118
+        },
+        "spec:d4_k3": {
+          "records": 6,
+          "mean_mhz": 938.6416383285055,
+          "cv": 0.1187507490662377
+        }
+      },
+      "max_gap_between_configs": 0.04152000335047167,
+      "flag": false
+    }
+  }
+}

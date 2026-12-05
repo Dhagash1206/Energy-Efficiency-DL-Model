@@ -54,25 +54,36 @@ def window_clock(samples, t0: float, t1: float):
     return num / den if den else None
 
 
-def find_records(obj, path=""):
-    """Yield every dict with numeric t_start_unix and t_end_unix, with the JSON path it sits at."""
+_LABELS = ("config", "impl", "policy", "action", "depth", "draft_length")
+
+
+def find_records(obj, path="", context=None):
+    """Yield every dict with numeric t_start_unix and t_end_unix, with the JSON path it sits at.
+
+    Idle-calibration samples are skipped (they are not decoding requests). A record without its own
+    configuration label inherits the labels of the nearest enclosing dict (held-out reports keep
+    depth and draft length on the sweep record, not on each request)."""
+    context = dict(context or {})
     if isinstance(obj, dict):
+        context.update({k: obj[k] for k in _LABELS if k in obj})
         if isinstance(obj.get("t_start_unix"), (int, float)) and isinstance(obj.get("t_end_unix"), (int, float)):
-            yield path, obj
+            yield path, {**context, **obj}
         for k, v in obj.items():
-            if k != "tokens":
-                yield from find_records(v, f"{path}.{k}" if path else k)
+            if k not in ("tokens", "idle_calibration"):
+                yield from find_records(v, f"{path}.{k}" if path else k, context)
     elif isinstance(obj, list):
         for v in obj:
-            yield from find_records(v, path)
+            yield from find_records(v, path, context)
 
 
 def config_key(rec: dict) -> str:
     if "config" in rec:
         return f"{rec.get('impl', '')}:{rec['config']}".lstrip(":")
-    if "depth" in rec:
+    if rec.get("policy"):
+        return str(rec["policy"])
+    if rec.get("depth") is not None:
         return f"d{rec['depth']}_k{rec.get('draft_length', 0)}"
-    return rec.get("policy") or rec.get("action") or "record"
+    return rec.get("action") or "record"
 
 
 def analyse(folder: Path) -> dict:
@@ -103,7 +114,9 @@ def analyse(folder: Path) -> dict:
             per = {k: {"records": len(v), "mean_mhz": statistics.fmean(v),
                        "cv": statistics.pstdev(v) / statistics.fmean(v) if len(v) > 1 else 0.0}
                    for k, v in sorted(groups.items())}
-            means = [g["mean_mhz"] for g in per.values()]
+            # Calibration groups are listed but not compared: they are not the policies under test.
+            means = [g["mean_mhz"] for k, g in per.items() if "calibration" not in k] or \
+                [g["mean_mhz"] for g in per.values()]
             gap = (max(means) - min(means)) / min(means) if len(means) > 1 else 0.0
             files[f.name] = {"configs": per, "max_gap_between_configs": gap, "flag": gap > GAP_FLAG}
     out["files"] = files

@@ -260,6 +260,8 @@ def run_development_baseline_sweep(
                     "generated_tokens": len(output["tokens"]),
                     "dynamic_energy_j": measured.get("dynamic_energy_j"),
                     "hit_token_limit": len(output["tokens"]) >= tokens,
+                    "t_start_unix": measured.get("t_start_unix"),
+                    "t_end_unix": measured.get("t_end_unix"),
                     **({"completion": visible_text(output["tokens"], tokenizer, TASK_STOP_STRINGS.get(task_info["dataset"], ()))}
                        if keep_completions and repeat == 0 else {}),
                     "prompt_tokens": len(task_info["ids"]),

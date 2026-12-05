@@ -1,0 +1,167 @@
+{
+  "token_cap": 256,
+  "energy_key": "dynamic_energy_j",
+  "comparisons": [
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 30,
+      "ratio": 0.8162831976014873,
+      "saving": 0.18371680239851274,
+      "ci95": [
+        0.7636840077655047,
+        0.8899871982240886
+      ],
+      "ci90": [
+        0.7700566062802927,
+        0.8775101294561776
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 24,
+      "ratio": 0.885144488728923,
+      "saving": 0.11485551127107696,
+      "ci95": [
+        0.8188681176057631,
+        0.9555590713558588
+      ],
+      "ci90": [
+        0.8308222163852594,
+        0.9459148397785693
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 15,
+      "ratio": 0.8488906650767211,
+      "saving": 0.15110933492327894,
+      "ci95": [
+        0.7743975410600906,
+        0.9449438811018581
+      ],
+      "ci90": [
+        0.7858012253471542,
+        0.9310425943507833
+      ],
+      "p_bootstrap": 0.001,
+      "verdict": "candidate better",
+      "dataset": "gsm8k",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 13,
+      "ratio": 0.9159615907909259,
+      "saving": 0.08403840920907413,
+      "ci95": [
+        0.8487938360429115,
+        0.9821719443670687
+      ],
+      "ci90": [
+        0.8610285194252629,
+        0.9725703566326425
+      ],
+      "p_bootstrap": 0.0115,
+      "verdict": "candidate better",
+      "dataset": "gsm8k",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 15,
+      "ratio": 0.7726747819743658,
+      "saving": 0.2273252180256342,
+      "ci95": [
+        0.7191378388051055,
+        0.8791559134731683
+      ],
+      "ci90": [
+        0.7258405832558366,
+        0.8569934519923046
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 11,
+      "ratio": 0.8488476163279632,
+      "saving": 0.15115238367203676,
+      "ci95": [
+        0.7663834475231163,
+        0.960579050261024
+      ],
+      "ci90": [
+        0.7780093656477609,
+        0.9481161048553739
+      ],
+      "p_bootstrap": 0.0055,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "no_cap"
+    }
+  ],
+  "by_policy": {
+    "d0_k0": {
+      "requests": 30,
+      "capped": 5,
+      "greedy_mismatches": 0,
+      "j_per_token": 2.1767450267843587,
+      "capped_by_dataset": {
+        "gsm8k": 1,
+        "humaneval": 4
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 78.66666666666667,
+        "humaneval": 116.6
+      },
+      "gsm8k_accuracy": 0.13333333333333333,
+      "gsm8k_scored": 15
+    },
+    "d4_k2": {
+      "requests": 30,
+      "capped": 4,
+      "greedy_mismatches": 14,
+      "j_per_token": 1.7768403908266714,
+      "capped_by_dataset": {
+        "gsm8k": 2,
+        "humaneval": 2
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 89.13333333333334,
+        "humaneval": 89.46666666666667
+      },
+      "gsm8k_accuracy": 0.13333333333333333,
+      "gsm8k_scored": 15
+    }
+  },
+  "sp_leading_space_restored": false
+}

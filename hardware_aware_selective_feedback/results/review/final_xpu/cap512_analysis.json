@@ -1,0 +1,167 @@
+{
+  "token_cap": 512,
+  "energy_key": "dynamic_energy_j",
+  "comparisons": [
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 30,
+      "ratio": 0.7805985890915954,
+      "saving": 0.2194014109084046,
+      "ci95": [
+        0.7107042052907672,
+        0.8981022694750064
+      ],
+      "ci90": [
+        0.7205316671088745,
+        0.8735891725829643
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 24,
+      "ratio": 0.8838501401529288,
+      "saving": 0.11614985984707116,
+      "ci95": [
+        0.8074862838397457,
+        0.9771601663262197
+      ],
+      "ci90": [
+        0.8186222323110286,
+        0.9620544366236183
+      ],
+      "p_bootstrap": 0.0135,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 15,
+      "ratio": 0.8346285739881744,
+      "saving": 0.16537142601182564,
+      "ci95": [
+        0.7246006053062447,
+        1.003044874888343
+      ],
+      "ci90": [
+        0.7395291966616742,
+        0.9817267994543444
+      ],
+      "p_bootstrap": 0.056,
+      "verdict": "inconclusive",
+      "dataset": "gsm8k",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 13,
+      "ratio": 0.9608036809568009,
+      "saving": 0.03919631904319909,
+      "ci95": [
+        0.858315490119267,
+        1.0626856406241465
+      ],
+      "ci90": [
+        0.876174161163377,
+        1.0451156804730233
+      ],
+      "p_bootstrap": 0.4535,
+      "verdict": "inconclusive",
+      "dataset": "gsm8k",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 15,
+      "ratio": 0.7201624604594614,
+      "saving": 0.2798375395405386,
+      "ci95": [
+        0.6632611434222752,
+        0.8737477711944359
+      ],
+      "ci90": [
+        0.6708739514043153,
+        0.8421537262146888
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 11,
+      "ratio": 0.7986290865990905,
+      "saving": 0.2013709134009095,
+      "ci95": [
+        0.7334881402911851,
+        0.9159789762582495
+      ],
+      "ci90": [
+        0.7410658751980493,
+        0.8995450502222838
+      ],
+      "p_bootstrap": 0.0005,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "no_cap"
+    }
+  ],
+  "by_policy": {
+    "d0_k0": {
+      "requests": 30,
+      "capped": 5,
+      "greedy_mismatches": 0,
+      "j_per_token": 2.1538478144874595,
+      "capped_by_dataset": {
+        "gsm8k": 1,
+        "humaneval": 4
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 95.73333333333333,
+        "humaneval": 184.86666666666667
+      },
+      "gsm8k_accuracy": 0.13333333333333333,
+      "gsm8k_scored": 15
+    },
+    "d4_k2": {
+      "requests": 30,
+      "capped": 4,
+      "greedy_mismatches": 14,
+      "j_per_token": 1.6812905651069272,
+      "capped_by_dataset": {
+        "gsm8k": 2,
+        "humaneval": 2
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 123.26666666666667,
+        "humaneval": 123.6
+      },
+      "gsm8k_accuracy": 0.13333333333333333,
+      "gsm8k_scored": 15
+    }
+  },
+  "sp_leading_space_restored": false
+}

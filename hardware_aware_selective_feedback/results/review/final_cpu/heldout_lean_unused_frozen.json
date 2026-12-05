@@ -1,0 +1,67 @@
+{
+  "frozen_at_utc": "2026-12-05T22:38:37.102975+00:00",
+  "selection_objective": "energy_j_per_token",
+  "chosen_fixed_action": {
+    "depth": 4,
+    "draft_length": 3,
+    "name": "fixed_d4_k3",
+    "metric_value": 3.4779453083531418
+  },
+  "development_tuning_cost": {
+    "total_tuning_energy_j": 15694.2571439952,
+    "total_tuning_time_s": 950.9640378999175,
+    "candidates_evaluated": 2
+  },
+  "anchors": {
+    "ordinary": {
+      "depth": 0,
+      "draft_length": 0,
+      "name": "ordinary",
+      "is_anchor": true,
+      "runs": 30,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.566155743709336,
+      "latency_s_per_token": 0.21679846086175192,
+      "energy_j_per_token": 3.566155743709336
+    },
+    "fixed_d4_k3": {
+      "depth": 4,
+      "draft_length": 3,
+      "name": "fixed_d4_k3",
+      "is_anchor": true,
+      "runs": 30,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.4779453083531418,
+      "latency_s_per_token": 0.21002561359961142,
+      "energy_j_per_token": 3.4779453083531418
+    }
+  },
+  "all_candidates": [
+    {
+      "depth": 4,
+      "draft_length": 3,
+      "name": "fixed_d4_k3",
+      "is_anchor": true,
+      "runs": 30,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.4779453083531418,
+      "latency_s_per_token": 0.21002561359961142,
+      "energy_j_per_token": 3.4779453083531418
+    },
+    {
+      "depth": 0,
+      "draft_length": 0,
+      "name": "ordinary",
+      "is_anchor": true,
+      "runs": 30,
+      "greedy_mismatches": 0,
+      "all_greedy_match": true,
+      "metric_value": 3.566155743709336,
+      "latency_s_per_token": 0.21679846086175192,
+      "energy_j_per_token": 3.566155743709336
+    }
+  ]
+}
