@@ -129,6 +129,50 @@ def _adaptive_k(
     return 0
 
 
+def draft_cost_from_parameters(model: torch.nn.Module, depth: int) -> float:
+    """Cost of one draft step at `depth` as a fraction of a full pass, from parameter counts.
+
+    Memory-bound decoding reads every weight once per step, so cost follows parameters:
+    (layers[:depth] + final norm + LM head) / (all layers + final norm + LM head).
+    """
+    def count(module):
+        return sum(p.numel() for p in module.parameters())
+    layers = [count(layer) for layer in model.model.layers]
+    head = count(model.lm_head) + count(model.model.norm)
+    return (sum(layers[:depth]) + head) / (sum(layers) + head)
+
+
+MODEL_K_PRIOR = (0.6, 4.0)  # (acceptance, pseudo-count) per draft position
+
+
+def _model_k(max_k: int, budget: int, c_draft: float, accepted: list, reached: list,
+             ordinary_streak: int) -> int:
+    """Draft length that maximises expected committed tokens per unit cost this cycle.
+
+    accepted[i] / reached[i] is the running conditional acceptance of draft position i+1 in
+    this request (a draft position is reached only if all earlier ones were accepted). Each
+    position's prior is the estimate of the position before it (the first starts at
+    MODEL_K_PRIOR), so positions not yet tried borrow evidence instead of staying at a fixed
+    prior that could keep k short for good. Expected tokens for k drafts: 1 + sum_j prod_{i<=j} p_i; cost: k*c_draft + 1
+    (the verification pass). k = 0 (ordinary step) scores 1. Acceptance is observed for free
+    in every cycle, so this controller pays no energy probes; it re-probes with k = 1 after
+    PROBE_EVERY ordinary steps.
+    """
+    prior_p, prior_n = MODEL_K_PRIOR
+    best_k, best_score, expected, survive = 0, 1.0, 1.0, 1.0
+    for j in range(min(max_k, budget)):
+        p = (accepted[j] + prior_p * prior_n) / (reached[j] + prior_n)
+        prior_p = p
+        survive *= p
+        expected += survive
+        score = expected / ((j + 1) * c_draft + 1)
+        if score > best_score:
+            best_k, best_score = j + 1, score
+    if best_k == 0 and ordinary_streak >= PROBE_EVERY and budget > 0:
+        return 1
+    return best_k
+
+
 # ---------------------------------------------------------------------------
 # Public: native greedy decoding (exact-output reference)
 # ---------------------------------------------------------------------------
@@ -289,6 +333,9 @@ def generate(
         adaptive_drafts: Scale draft length per cycle using a rolling acceptance
                          rate window, falling back to ordinary steps when
                          acceptance is very low. Reduces wasted draft passes.
+                         "model": choose k each cycle from this request's running
+                         per-position acceptance and the parameter-count cost model
+                         (`_model_k`); `drafts` is then the maximum k.
         log_margins:     Store top-1 vs top-2 logit margin per cycle under
                          'top2_margin' for near-tie mismatch diagnosis.
         graph_drafter:   Optional GraphDrafter (graph_drafter.py) for this
@@ -334,6 +381,10 @@ def generate(
 
     eos_t = torch.tensor(list(eos), dtype=torch.long, device=model.device) if eos else None
     accept_window: list[float] = []  # rolling acceptance rates for adaptive_drafts
+    model_k = adaptive_drafts == "model" and depth > 0
+    pos_accepted = [0] * max(drafts, 0)  # per draft position, for adaptive_drafts="model"
+    pos_reached = [0] * max(drafts, 0)
+    c_draft = draft_cost_from_parameters(model, depth) if model_k else 0.0
     ordinary_streak = 0  # consecutive adaptive fallback cycles
     criteria = stop_criteria or StopCriteria(eos_token_ids=tuple(eos), max_tokens=limit)
     stopped = False
@@ -364,11 +415,13 @@ def generate(
         _check_cache(cache, layers, len(context) - 1)
 
         # Number of draft tokens this cycle.
-        k = (
-            _adaptive_k(drafts, limit, len(tokens), accept_window, ordinary_streak)
-            if adaptive_drafts and depth
-            else min(drafts, limit - len(tokens) - 1)
-        )
+        if model_k:
+            k = _model_k(drafts, limit - len(tokens) - 1, c_draft, pos_accepted, pos_reached,
+                         ordinary_streak)
+        elif adaptive_drafts and depth:
+            k = _adaptive_k(drafts, limit, len(tokens), accept_window, ordinary_streak)
+        else:
+            k = min(drafts, limit - len(tokens) - 1)
         ordinary_streak = ordinary_streak + 1 if (adaptive_drafts and depth and k == 0) else 0
 
         # Observer exit depths for this cycle.
@@ -451,6 +504,10 @@ def generate(
         pending = target_ids[:, len(committed) - 1 : len(committed)]
 
         # Update acceptance window for adaptive draft length.
+        if model_k and proposed:
+            for i in range(min(matched + 1, len(proposed))):
+                pos_reached[i] += 1
+                pos_accepted[i] += int(i < matched)
         if depth and proposed:
             accept_window.append(matched / len(proposed))
             if len(accept_window) > ADAPTIVE_WINDOW:

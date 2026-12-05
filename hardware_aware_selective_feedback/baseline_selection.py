@@ -154,11 +154,15 @@ def run_development_baseline_sweep(
     keep_completions: bool = False,
     ordinary_impl: str = "engine",
     draft_vocab: Any = None,
+    model_k: Sequence[Tuple[int, int]] = (),
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Execute fixed configuration sweep on development/calibration prompts only.
 
     Validates token exactness against native greedy reference and measures latency + energy.
+    `model_k` lists (depth, max_k) actions that choose k per cycle (engine `_model_k`); they are
+    recorded with draft_length "m<max_k>".
     """
+    model_k = {tuple(a) for a in model_k}
     eos_id = tokenizer.eos_token_id or 128001
     eos = (eos_id,)
 
@@ -232,6 +236,7 @@ def run_development_baseline_sweep(
                         stop_criteria=task_info["stop"],
                         tokenizer=tokenizer if stops else None,
                         draft_vocab=draft_vocab,
+                        adaptive_drafts="model" if action.key in model_k else False,
                     )
                 output, measured = meter.run(request, min_seconds)
                 cell = acc[(action, repeat)]
@@ -282,7 +287,7 @@ def run_development_baseline_sweep(
         sweep_records.append(
             {
                 "depth": action.depth,
-                "draft_length": action.length,
+                "draft_length": f"m{action.length}" if action.key in model_k else action.length,
                 "runs": sum(c["runs"] for c in cells),
                 "repeats": repeats,
                 "greedy_mismatches": sum(c["mismatches"] for c in cells),
@@ -428,9 +433,18 @@ def main():
             seen.update(tokenizer.encode(t.get("prompt") or t.get("text", "")))
         head = draft_vocab.build(model, seen, args.draft_vocab,
                                  always=(tokenizer.eos_token_id or 128001,))
-    actions = None
+    actions, model_k = None, []
     if args.configs:
-        actions = [tuple(int(x) for x in c.lstrip("d").split("_k")) for c in args.configs]
+        # "d4_k3" = fixed k; "d4_km6" = k chosen per cycle by the cost model, at most 6.
+        actions = []
+        for c in args.configs:
+            d, k = c.lstrip("d").split("_k")
+            if k.startswith("m"):
+                model_k.append((int(d), int(k[1:])))
+                k = k[1:]
+            actions.append((int(d), int(k)))
+        if len(set(actions)) != len(actions):
+            parser.error("a fixed d_k and a model-chosen d_km config with the same numbers cannot share a run")
 
     from hardware_aware_selective_feedback.gpu_clocks import pinned_gpu
 
@@ -458,6 +472,7 @@ def main():
             keep_completions=args.split == "test",
             ordinary_impl=args.ordinary_impl,
             draft_vocab=head,
+            model_k=model_k,
         )
         meter_description = meter.describe()
 

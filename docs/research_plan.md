@@ -1,129 +1,210 @@
-# Research plan: from "does it save energy?" to "when, why, and how to make it save energy"
+# Research plan v2: when, why, and how early-exit self-speculation saves energy on everyday hardware
 
-Written Friday 5 Dec 2026, before any of the runs below. Submission is Saturday 6 Dec (two_day_plan.md),
-so every loop below has a time box; anything that does not fit goes to "limitations and future work".
-Heavy measurements on the laptop run only at night; Kaggle runs can go by day.
+Version 2, Friday 5 Dec 2026 (afternoon). Replaces v1 of the same morning. Written before any of the runs
+below. Submission: Saturday 6 Dec (two_day_plan.md). Heavy laptop measurements run only at night.
+Everything not done by the deadline moves to "limitations and future work", in the priority order of §7.
 
-## 1. Research question and claim we want to be able to make
+---
 
-**RQ.** When does early-exit self-speculative decoding (LayerSkip) reduce the energy per generated token,
-and can a short on-device calibration predict that before deployment?
+## 1. What the paper should be
 
-**Target claim (to be earned, not assumed).** A three-term cost model (draft depth incl. LM head, acceptance
-curve, device verification cost) explains the measured saving on every device and model we test; it tells
-us *why* the 1B saves little (LM head), *why* the CPU saves nothing (compute-bound verification) and *why*
-adaptive control loses (exploration cost > headroom). Using it, (a) a reduced-vocabulary draft head
-recovers part of the lost 1B saving with exact outputs, and (b) calibrate-then-decide picks a configuration,
-or correctly abstains, with low regret.
+**Old framing (reviewed):** "LayerSkip saves 13 % energy on one GPU; adaptive control does not help."
+A single-device effect size, partly produced by measurement artefacts (D1–D4), with an unexplained null.
 
-If the fixes fail, the paper is still a sound **audit with a validated explanation** — a negative result
-with a mechanism is publishable; a negative result without one is what the review criticised.
+**New framing:** *Energy of early-exit self-speculative decoding is predictable from model structure:
+a zero-measurement cost model explains when it saves (and when it cannot) across devices and models,
+and turns the configuration choice into a calculation instead of a search.*
 
-## 2. Problems (from the review and from our own data)
+**Research questions**
+- RQ1 *(explain)*: what determines the energy saving of early-exit self-speculation at batch 1 on
+  consumer and edge hardware?
+- RQ2 *(predict)*: can the best configuration on a new device be chosen without measuring energy on it?
+- RQ3 *(improve)*: which bottleneck, once identified, can be removed without changing outputs?
+- RQ4 *(bound)*: when can an online controller beat a fixed calibrated choice at all?
 
-| # | Problem | Evidence | Status |
-|---|---|---|---|
-| P1 | Held-out set is small (60 prompts) | 1B CI half-width about ±0.055 | open |
-| P2 | Adaptive ≤ fixed is null/negative | E1: adaptive 1.143; ran ordinary on 120/120 requests | cause found |
-| P3 | Overhead/measured ratios do not match expectations | 7B ratio below the k=3 bound (power-cap clocks); 1B small saving | cause found |
-| P4 | One model, one GPU, two tasks | — | partly fixed (T4, iGPU, CPU, 7B; teammates pending) |
-| P5 | Low accuracy, runs hitting max_tokens | GSM8K 5/30, HumanEval 2/30; 1B saving lives in capped runs | open |
-| P6 | GPU-only energy, no repeats, no thermal/idle control | idle subtraction and clocks added; repeats still 1 on held-out | partly fixed |
-| P7 | `decide.py` strict vs freeze margin rule | iGPU abstained although both rules point to d4_k2 | disclose |
+**Position against prior work (checked today)**
 
-## 3. Hypotheses, tests, and what we do if each fails
+| Work | What it does | What it does not do (our gap) |
+|---|---|---|
+| Ma et al., *Only Accepted Tokens Count* (arXiv 2610.40287) | Energy of speculative decoding, 11 models, H100/H200, batch 1–64; saving ∝ accepted tokens | No self-speculation/early exit; datacenter GPUs only; no predictive model; no controllers |
+| Niu et al., *Token-Energy Law* (arXiv 2610.28576) | Affine J/token law (bytes + time), within 3.7 % | No speculation; calibrated per model and hardware; GH200/GB300 only |
+| Chordiya, *Lossless but Not Free* (arXiv 2607.17283) | Speculative decoding anatomy on an Apple laptop | Time only (no energy); separate draft models; self-speculation is future work |
+| Wilkins et al. (arXiv 2504.17674) | Speculative decoding saves energy only at batch ≤ 16 | No early exit; no consumer CPU/iGPU |
+| Leviathan-style speedup formula; *Decoding Speculative Decoding* (arXiv 2402.01528) | Analytical speedup with i.i.d. acceptance | Known to mispredict tokens per cycle; time, not energy; separate drafts |
+| LayerSkip (Elhoushi et al. 2024), SWIFT (ICLR 2025), PELM (arXiv 2609.09662) | Self-speculation speedups; PELM adds DVFS on-device | No cross-device energy audit, no zero-measurement model, no LM-head analysis |
+| FR-Spec (Zhao et al., ACL 2025) | Reduced draft vocabulary for EAGLE-style drafts (speed) | Not for early-exit self-speculation; not energy |
 
-Each hypothesis has a pass threshold fixed **now**. "Rework" is tried once inside the time box; if it still
-fails, the failure is reported with its mechanism.
+**Claimed contributions (each tied to a hypothesis in §3)**
+1. A cross-device energy audit of early-exit self-speculation (datacenter-class T4, laptop CPU, laptop
+   iGPU, two laptop RTX GPUs; 1B–8B models) with exact outputs under a stated admission rule. (H6, H8)
+2. A **zero-measurement cost model**: parameter counts + acceptance (a model property) predict the energy
+   ratio of every configuration on memory-bound devices, without fitting. (H1, H7)
+3. The **LM-head bottleneck** of small large-vocabulary models, and a lossless fix. (H2, H3)
+4. A **break-even bound** showing why online controllers cannot beat a calibrated fixed choice at this
+   headroom, and a model-based controller that needs no energy probes. (H4)
 
-### H1 — The cost model explains the measured ratios (core of the paper)
-- **Model.** ratio = (k·c_draft + c_verify(k)) / (tokens per cycle), with c_draft = (d·layer + head)/pass and
-  c_verify(k) = 1 on memory-bound devices.
-- **Test.** Predict every config on every device/model from parameters + measured acceptance; compare with
-  measured J/token ratio. Data: existing sweeps (T4 1B, iGPU, CPU, 7B) + new (CodeLlama-7B, Llama3-8B).
-- **Pass.** Mean absolute error ≤ 0.05 and rank correlation ≥ 0.8 per device.
-- **If it fails.** (a) CPU: fit c_verify(k) = 1 + β·k from the 90-s micro-calibration (compute-bound term);
-  (b) T4: add a clock term (ordinary runs slower under the 70 W cap) using the logged clocks;
-  (c) still failing → report where the model breaks and use it only qualitatively.
+---
 
-### H2 — The LM head is the 1B bottleneck, and a reduced draft vocabulary removes most of it
-- **Prediction (from H1).** At 16k ids the head share falls from 21 % to about 3 %; the speculative cycle
-  cost for d4_k3 falls from about 2.23 to 1.69 passes, i.e. **about 20–24 % less energy per token for the
-  speculative path**, if acceptance is unchanged.
-- **Test.** I1 (Kaggle T4, calibration prompts): d4_k2/d4_k3/d8_k3 × {full, 32k, 16k, 8k}; exact outputs,
-  acceptance, J/token. Plus the same diagnostic on the iGPU and CPU tonight (10 min each).
-- **Pass.** ≥ 10 % lower J/token than the full-head config, acceptance drop ≤ 2 points, 100 % exact.
-- **If it fails.**
-  - Acceptance drops → build the subset from token frequencies of a larger corpus (calibration outputs +
-    GSM8K/HumanEval training text), retry 32k.
-  - No speed gain although acceptance holds → the head matmul is not the limiting cost on that device
-    (launch-bound small kernels). Time the head alone (micro-benchmark) to confirm; try the CUDA-graph drafter.
-  - Works on T4 but not CPU → consistent with H1 (CPU verify-bound); report as device dependence.
+## 1b. Progress log (Friday afternoon, all light analysis; no laptop measurement runs)
 
-### H3 — With the reduced head the 1B saving survives outside capped runs
-- **Test.** I2 on the enlarged held-out set (see P1 below), lean ordinary baseline, chosen subset size.
-- **Pass.** Ratio without capped runs < 0.95, CI excluding 1 (Holm-corrected).
-- **If it fails.** Conclusion: on a 1B model, self-speculation saves energy only in long/looping generations;
-  state the boundary condition and quantify it (saving vs output length). This answers P5 honestly.
+| Item | Result | File |
+|---|---|---|
+| H1 cost model | passes T4 1B, iGPU 1B, T4 7B with zero parameters; CPU fails | `results/review/h1/cost_model_check.md` |
+| H1-CPU | two causes rejected (compute-bound verify, repeated head); kernels match the model; excess is variable between prompts/runs → CPU clock state suspected; partly resolved | `results/review/h1/cpu_investigation.md` |
+| H7 transfer (post hoc) | T4→iGPU and iGPU→T4: regret 0 %, MAE 0.023–0.032; i.i.d. formula misses tokens/cycle by 10–15 % | `results/review/h1/transfer_check.md` |
+| Predict-then-verify (post hoc) | model's pick vs ordinary on 16 calibration prompts: deploy T4 0.727 (0.68–0.80), iGPU 0.748 (0.71–0.81), 7B 0.527 (0.47–0.63); abstain CPU 1.003 (0.94–1.09): right on all four, incl. the iGPU where the pre-registered rule abstained | analysis in this log |
+| H4a bound | J/token varies 27 % between prompts of one config but 0.8 % between repeats; an unpaired learner needs 445–2777 requests per arm; break-even 27k–167k requests vs 60 available | `results/review/h1/controller_bound.md` |
+| H4c controller | `adaptive_drafts="model"` (configs `dX_kmK`): k per cycle from the request's own per-position acceptance + parameter-count draft cost; exact (tests), adapts 0–6 on real prompts | `engine._model_k`, `tests/test_model_k.py` |
+| H7 prospective predictions | RTX 3050/4050 best d4_k2 (0.751), CodeLlama-7B d4_k3 (0.535), Llama3-8B int8 d4_k3 (0.584), committed before results | `docs/prediction_h7.md` |
+| Run A | queued on Kaggle (V7) | — |
+| Run B | ready: 200-prompt held-out × 2 repeats (H3, H4c), CodeLlama-7B (H5/H7), Llama3-8B int8, controllers with priors (H4b) | `scripts/kaggle_improve.sh`, `configs/review_heldout_large.json` |
 
-### H4 — Adaptive control fails because of exploration cost, not because adaptivity is useless
-- **Predictions.** (a) With calibrated priors the adaptive selector is equivalent to fixed (TOST ±3 %);
-  (b) no online controller can beat fixed by more than headroom − probe cost: 11.6 % oracle headroom vs
-  5.7–6.5 J/request probe cost → break-even only after N requests (compute N from the data).
-- **Test.** I3 (controllers with `--selector-priors`), plus the break-even calculation from existing E1 data.
-- **Pass.** (a) TOST equivalence or better; (b) measured controllers fall inside the bound.
-- **If it fails.** Try a per-prompt normalised cost (cost relative to the prompt's predicted ordinary cost,
-  which removes the prompt-length noise that misled the selector) or a task-level context selector; if
-  still worse, report "a calibrated fixed choice is sufficient at this headroom" with the bound as the reason.
+## 2. What we know (evidence so far)
 
-### H5 — The findings generalise across models
-- **Predictions (written before running).** CodeLlama-7B (32k vocab, head about 2 %): ratio ≤ 0.75 like
-  Llama2-7B; Llama3-8B (128k, head about 6.5 %): between the 1B and the 7B; reduced head helps the 8B
-  less than the 1B. Calibrate-then-decide regret ≤ 2 % on CodeLlama-7B.
-- **Test.** I4 (CodeLlama-7B sweep → freeze → held-out), I5 (Llama3-8B int8 diagnostic).
-- **If it fails.** Check whether the miss is acceptance (model-specific early-exit quality) or cost
-  (int8 kernels change the cost structure) — the second is a confound to report, not a model failure.
+| Finding | Evidence | File |
+|---|---|---|
+| Zero-parameter model fits T4 1B, Arc iGPU 1B, T4 7B | MAE 0.036 / 0.035 / 0.017; Spearman 0.94 / 0.98 / 1.00; regret ≤ 0.5 % | `results/review/h1/cost_model_check.md` |
+| Model fails on CPU | MAE 0.168, Spearman 0.60; a constant +0.38 pass per cycle fits (post hoc) | same |
+| Energy follows time on all three devices | power ratio spec/ordinary 0.99–1.01 | sweeps |
+| Acceptance transfers across devices | T4 vs iGPU per-config acceptance within ~0.03; iGPU predicted from T4 acceptance only: MAE 0.032, Spearman 0.99, correct best config | analysis today |
+| 1B LM head = 21 % of a pass; 7B = 2 % | parameter counts | cost_model_check |
+| 1B saving lives in capped runs | without capped runs 0.99–1.02 | t4, t4_diag |
+| 7B saves 26–35 % held-out | 0.652 (0.61–0.70), uncapped 0.740 | t4_diag |
+| Adaptive ran ordinary 120/120 | one-sample arm scores, pessimistic noise term | E1 |
+| Headroom tiny | per-prompt oracle 11.6 % over fixed; probes 5.7–6.5 J/request | t4 headroom |
+| CPU verification costs ~1.5 passes in the loop, ~1.13 in isolation | profiles today; not compute-bound verify (0.97–1.16 for 2–5 tokens), not repeated head (+0.06 pass) | scratchpad timings |
 
-### H6 — The decision rule transfers across devices
-- **Test.** Existing CPU (abstain, regret 0.4 %), iGPU, T4 + teammates' RTX 3050/4050 + CodeLlama.
-- **Pass.** Regret ≤ 2 % or correct abstention on every device.
-- **If it fails.** Report per-device; apply the margin rule consistently in `decide.py` as a disclosed
-  post-hoc analysis (P7), never replacing the committed decisions.
+---
 
-## 4. Fixing the measurement criticisms (needed for every hypothesis above)
+## 3. Hypotheses: pass criteria, the experiment, and what happens if it fails
 
-- **P1, sample size.** Enlarge the held-out set from 60 to about 200 prompts (100 GSM8K + 100 HumanEval,
-  disjoint from calibration). Expected CI half-width about ±0.03. Cost on the T4: about 25 min per 3 configs.
-- **P6, repeats and noise.** 2 repeats per held-out prompt with randomised config order (already supported);
-  report idle-subtracted *and* total energy; log clocks and temperature per request and give a sensitivity
-  analysis excluding throttled requests; CPU-package energy as a second meter on the laptop GPUs.
-- **P5, accuracy.** Exactness is the claim (outputs are token-identical), so accuracy is a property of the
-  base model. Show it with a stronger model (CodeLlama-7B on HumanEval), report capped-run share per
-  configuration, and give every energy result with and without capped runs.
-- **P3, power cap.** Report the clock of every request; never compare runs at different clocks without saying so.
+Thresholds are fixed now. Each hypothesis gets **one** time-boxed rework; a second failure is reported
+with its mechanism. Post-hoc additions are labelled as such.
 
-## 5. Schedule with decision gates
+### H1 — Zero-parameter cost model (RQ1)
+ratio = (k_eff·c_draft + 1)/(tokens per cycle), c_draft = (d·layer + head)/pass.
+- **Pass:** MAE ≤ 0.05 and Spearman ≥ 0.8 per device/model point. *Now: 3 of 4 pass.*
+- **Deepen:** (a) add the KV-cache read term (bytes per token grow with context; matters for long
+  prompts on the 1B) and test it on prompt-length bins; (b) replace the measured tokens/cycle with a
+  prediction from per-position acceptance (shows why the i.i.d. formula fails); (c) add the new points
+  (CodeLlama-7B, Llama3-8B, RTX 3050/4050) as **out-of-sample** tests, predictions written before runs.
+- **If it fails on a new point:** classify the failure (compute-bound device, throttling/clocks,
+  quantised kernels, per-cycle software overhead) and report the boundary of validity.
 
-| When | Where | What | Gate |
-|---|---|---|---|
-| Fri day | laptop (light) | Done: root causes, `draft_vocab.py`, selector priors, tests. Add: enlarged held-out config, H1 cost-model script on existing data, break-even calculation (H4b) | H1 on existing data passes? If not, rework terms before new runs |
-| Fri day | Kaggle run A (about 45 min) | I1 (H2) + head micro-benchmark | **Gate A:** H2 pass → choose subset size; fail → one rework, then run B with or without it |
-| Fri night | laptop | iGPU fair/cap/base, CPU base (as planned) + `diag_ordinary --draft-vocab` on iGPU and CPU | — |
-| Fri night | Kaggle run B (about 3 h) | Enlarged held-out with 2 repeats (H3), controllers with priors (H4), CodeLlama-7B (H5), Llama3-8B int8 | — |
-| Sat morning | laptop | Analysis: H1–H6 verdicts, cross-device, figures, HumanEval scoring (Docker) | **Gate B:** any failed hypothesis gets one time-boxed rework only if the fix is analysis-only; otherwise reported |
-| Sat | — | Paper rewrite around the cost model; number audit; rebuttal letter mapping P1–P7 | Submit |
+### H1-CPU — Why the CPU breaks the model (investigation, time box 45 min)
+Candidate causes, each with a discriminating test (timing only, light):
+1. Cache format conversion (legacy ↔ DynamicCache, `torch.cat` copies) per call → profile with
+   `torch.profiler` per operator inside the real loop; compare copy time per cycle vs per ordinary step.
+2. Shape-dependent CPU kernels (oneDNN creates/chooses kernels per new M = k+1; ordinary always M = 1)
+   → time the remainder with the same shape repeated vs varying shapes.
+3. Remainder recomputation of the exit-layer hidden states / attention-mask building for multi-token
+   blocks → time `forward_remainder` pieces separately.
+4. Thread-pool behaviour (small vs large GEMMs) → repeat with 4/8/all threads.
+- **Pass:** one cause accounts for ≥ 70 % of the 0.38-pass gap.
+- **Then:** if it is software (1–3), a fixed-shape/static-cache verify path is a fix and becomes part
+  of RQ3; if it is hardware (4), it is a device property and the model gets a stated CPU term.
 
-## 6. Paper shape this leads to
+### H2 — The LM head is the 1B bottleneck; a reduced draft vocabulary removes it (RQ3)
+- **Prediction:** 16k ids cut the d4 draft step from 0.41 to about 0.23 pass, so speculative cost per
+  token drops 20–24 % on memory-bound devices if acceptance holds.
+- **Experiment:** Kaggle run A (I1): d4_k2/d4_k3/d8_k3 × {full, 32k, 16k, 8k}; plus the same on the iGPU
+  and CPU tonight (10 min each). Also log **subset coverage** (share of ordinary output tokens inside
+  the subset) — it should predict any acceptance loss.
+- **Pass:** ≥ 10 % lower J/token than the full head, acceptance −2 points at most, 100 % exact outputs.
+- **If it fails:** acceptance loss → frequency-ranked subset from a larger calibration corpus;
+  no time gain → time the head alone on the T4 (launch-bound?) and combine with the CUDA-graph drafter.
 
-1. Problem: energy claims for self-speculation are hardware- and model-dependent and often untested.
-2. Method: cost model + calibrate-then-decide + exactness under a stated admission rule.
-3. Results: (i) model explains measured ratios across 4–6 device/model points; (ii) LM-head bottleneck and
-   its fix; (iii) when it saves (7B-class, GPU) and when it does not (CPU, short 1B outputs); (iv) why
-   adaptive control loses (bound), with the calibrated variant.
-4. Threats to validity: power-capped clocks, int8 confound, sample size, base-model accuracy, disclosed deviations D1–D4.
+### H3 — With the fix, the 1B saves energy outside capped runs (RQ3)
+- **Experiment:** run B, held-out set enlarged to ~200 prompts (power: ±0.03 CI half-width), 2 repeats,
+  randomised order, lean ordinary baseline.
+- **Pass:** uncapped ratio < 0.95, CI excludes 1 (Holm).
+- **If it fails:** report the boundary: the 1B saves only on long outputs; give saving vs output length
+  and show the cost model predicts the crossover.
 
-## 7. Rules that keep it honest
+### H4 — Online control cannot pay at this headroom; a model-based controller does not need to (RQ4)
+- **H4a (bound, analysis only):** a controller gains at most headroom − probe cost per request; with
+  11.6 % headroom and 5.7–6.5 J probes, derive the break-even number of requests and check every
+  measured controller falls inside it.
+- **H4b (calibrated priors, run B):** adaptive with sweep priors is equivalent to fixed (TOST ±3 %).
+- **H4c (stretch, model-based dynamic k):** choose k each cycle from the running acceptance of the
+  current request and the cost model — acceptance is observed for free, so no energy probes are paid.
+  Pass: ≤ fixed (TOST) and better than the bandits.
+- **If they fail:** the paper's controller claim becomes the bound: "a calibrated fixed choice is
+  sufficient on these devices", which answers review point 2 with a reason.
 
-- Thresholds and predictions above are fixed before the runs; changes are logged as deviations.
-- Confirmatory results (V4) are never overwritten; everything new is labelled exploratory (E5) unless pre-registered here.
-- Every number in the paper traces to a committed JSON file.
+### H5 — Generality across models (RQ1/RQ2)
+- **Predictions (before running):** CodeLlama-7B (32k vocab, head 2 %) ratio ≤ 0.75 like Llama2-7B;
+  Llama3-8B (128k, head ≈ 6.5 %) between 1B and 7B; reduced head helps the 8B less than the 1B.
+- **If it fails:** separate acceptance (model) from cost (int8 kernels) effects.
+
+### H6 — Calibrate-then-decide transfers across devices (RQ2)
+- **Pass:** regret ≤ 2 % or correct abstention on every device. Disclose the strict/margin mismatch
+  and give the margin-consistent decision as a post-hoc analysis.
+
+### H7 — Zero-measurement transfer (RQ2, new, strongest method claim)
+Acceptance measured once (on any device) + parameter counts → best configuration on a new
+memory-bound device without energy measurement there.
+- **Evidence so far (post hoc):** T4 acceptance → iGPU: MAE 0.032, Spearman 0.99, correct best.
+- **Prospective test:** before opening the RTX 3050/4050, CodeLlama-7B and Llama3-8B results, commit
+  predicted best configs and ratios from acceptance measured elsewhere (`docs/prediction_*.md`).
+- **Pass:** regret ≤ 2 % on each new point. Compare with the micro-calibration rule (needs 90 s of
+  measurement per device) and with the sweep (needs the full grid).
+
+### H8 — Measurement validity (all RQs)
+- Energy follows time: power ratio within ±2 % on every device (else report power separately).
+- Throttling: report clock per request; sensitivity analysis excluding requests below the median clock;
+  for the 7B, compare ordinary vs speculative at matched clocks.
+- Static vs dynamic: report idle-subtracted and total energy; idle baseline per run.
+- Boundary: GPU board (NVML) vs CPU package (EMI, includes the iGPU); add CPU package as secondary meter
+  on the laptop GPUs so the RTX results include host energy.
+- Exactness: token-identical outputs per request; FP16 near-ties explained by the FP32 margin replay.
+
+---
+
+## 4. Scope statements (to pre-empt the next review)
+
+- **Batch 1, single stream.** Consumer/edge use; prior work shows savings vanish at batch > 16
+  (arXiv 2504.17674, 2610.40287). We say so, and do not claim server results.
+- **Greedy decoding** (exactness is checkable). Sampling is future work.
+- **Base models, short benchmarks.** Accuracy is the base model's; outputs are identical, so the method
+  does not change accuracy. CodeLlama-7B gives a more realistic code workload.
+
+---
+
+## 5. Experiments and runs
+
+| Run | Where | Content | Tests | Length |
+|---|---|---|---|---|
+| A | Kaggle T4 | I1 reduced draft vocabulary on calibration prompts | H2 | ~45 min |
+| Night | Laptop | iGPU fair/cap/base, CPU base, `diag_ordinary --draft-vocab` on iGPU and CPU | H1, H2, H6, H8 | ~8 h |
+| B | Kaggle T4 | 200-prompt held-out (fix + lean baseline, 2 repeats), controllers with priors, CodeLlama-7B chain, Llama3-8B int8 diagnostic | H3, H4b, H5, H7 | ~4 h |
+| Teammates | RTX 3050/4050 | existing runbook | H1, H6, H7 out-of-sample | — |
+| Light (today) | Laptop CPU | H1-CPU profiling, H1 KV term on existing data, H4a bound, H7 predictions committed | H1, H4a, H7 | ~2 h |
+
+---
+
+## 6. Analysis and writing plan
+
+- **Figures:** (1) predicted vs measured ratio, all devices/models, one panel (H1/H7 headline);
+  (2) cost breakdown per configuration: layers / head / verify (explains 1B vs 7B);
+  (3) saving vs output length, capped vs uncapped (H3 boundary); (4) controller results vs the bound (H4);
+  (5) acceptance vs k per model (acceptance is device-independent).
+- **Statistics:** prompt-cluster bootstrap CIs, Holm across the primary family, TOST ±3 % for
+  equivalence claims, power statement for the enlarged held-out set.
+- **Internal review before submission:** a skeptic pass on the draft (agentic-council Skeptic +
+  Architect lenses) to find over-claims; number audit (every number traced to a JSON file).
+- **Reproducibility:** pinned revisions, run manifests, `docs/analysis_plan.md` deviations D1–D4 and
+  post-hoc labels, one script per figure.
+
+---
+
+## 7. Priority order if time runs out
+
+1. H1 written up with the existing 3 passing points + H7 post-hoc transfer (already have the data).
+2. Run A → H2 verdict.
+3. H1-CPU cause (light) and H4a bound (analysis only).
+4. Run B: H3, H4b, H5, H7 prospective.
+5. Laptop/teammate points as out-of-sample tests.
+6. H4c model-based controller (stretch; otherwise future work).
+
+If the professor allows an extension, items 4–6 are completed fully, including the reworks.

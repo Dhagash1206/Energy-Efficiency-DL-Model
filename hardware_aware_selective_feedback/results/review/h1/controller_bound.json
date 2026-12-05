@@ -1,0 +1,53 @@
+{
+  "best_fixed": "d4_k2",
+  "frozen": "d4_k3",
+  "ceilings": {
+    "global_fixed": {
+      "vs_frozen": 0.049219503043894774,
+      "vs_best_fixed": 0.0
+    },
+    "per_dataset": {
+      "vs_frozen": 0.07368848667732397,
+      "vs_best_fixed": 0.025735681065993554
+    },
+    "per_prompt_crossfit": {
+      "vs_frozen": 0.10964556316330054,
+      "vs_best_fixed": 0.06355416451311091
+    }
+  },
+  "cv_unpaired_within_arm": 0.26612093692223177,
+  "cv_paired_repeat": 0.007534142415630438,
+  "requests_needed": {
+    "0.02": {
+      "requests_per_arm": 2777,
+      "arms": 13,
+      "exploration_requests": 36101,
+      "exploration_cost_request_equivalents": 4309.755163988464,
+      "best_possible_gain_per_request (per-task oracle vs best fixed)": 0.025735681065993554,
+      "break_even_requests": 167463
+    },
+    "0.05": {
+      "requests_per_arm": 445,
+      "arms": 13,
+      "exploration_requests": 5785,
+      "exploration_cost_request_equivalents": 690.616149792894,
+      "best_possible_gain_per_request (per-task oracle vs best fixed)": 0.025735681065993554,
+      "break_even_requests": 26835
+    }
+  },
+  "arm_mean_j_per_token": {
+    "d0_k0": 1.4956043538724861,
+    "d4_k1": 1.296444854514335,
+    "d4_k2": 1.2568650192554558,
+    "d4_k3": 1.321929744330338,
+    "d4_k4": 1.4087935119811732,
+    "d8_k1": 1.368989922978177,
+    "d8_k2": 1.375559050064185,
+    "d8_k3": 1.4401171373555843,
+    "d8_k4": 1.5415517222935389,
+    "d12_k1": 1.4272234435173299,
+    "d12_k2": 1.4287475930680362,
+    "d12_k3": 1.4427886178861793,
+    "d12_k4": 1.4852174261874198
+  }
+}
