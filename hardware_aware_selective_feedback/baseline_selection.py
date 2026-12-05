@@ -153,6 +153,7 @@ def run_development_baseline_sweep(
     max_prompt_tokens: int = 256,
     keep_completions: bool = False,
     ordinary_impl: str = "engine",
+    draft_vocab: Any = None,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Execute fixed configuration sweep on development/calibration prompts only.
 
@@ -230,6 +231,7 @@ def run_development_baseline_sweep(
                         eos=eos,
                         stop_criteria=task_info["stop"],
                         tokenizer=tokenizer if stops else None,
+                        draft_vocab=draft_vocab,
                     )
                 output, measured = meter.run(request, min_seconds)
                 cell = acc[(action, repeat)]
@@ -377,6 +379,9 @@ def main():
     parser.add_argument("--ordinary-impl", choices=("engine", "hf"), default="engine",
                         help="d0_k0 through engine.generate (default, as in every earlier sweep) "
                         "or through the model's own forward/cache (native_greedy); see diag_ordinary.")
+    parser.add_argument("--draft-vocab", type=int, default=None,
+                        help="Draft over a reduced vocabulary of this size (draft_vocab.py), "
+                             "chosen from calibration prompt tokens; verification is unchanged")
     parser.add_argument("--configs", nargs="+", default=None,
                         help="Explicit configs as d4_k1 d0_k0 ... (overrides --depths/--lengths).")
     parser.add_argument("--quantize", choices=("int4", "int8"), default=None,
@@ -414,6 +419,15 @@ def main():
     model, tokenizer, _ = run.load_model(
         device=args.device, precision=args.precision, quantize=args.quantize
     )
+    head = None
+    if args.draft_vocab:
+        from hardware_aware_selective_feedback import draft_vocab
+
+        seen = set()
+        for t in splits["calibration_prompts"]:  # calibration data only, never held-out
+            seen.update(tokenizer.encode(t.get("prompt") or t.get("text", "")))
+        head = draft_vocab.build(model, seen, args.draft_vocab,
+                                 always=(tokenizer.eos_token_id or 128001,))
     actions = None
     if args.configs:
         actions = [tuple(int(x) for x in c.lstrip("d").split("_k")) for c in args.configs]
@@ -443,6 +457,7 @@ def main():
             max_prompt_tokens=args.max_prompt_tokens,
             keep_completions=args.split == "test",
             ordinary_impl=args.ordinary_impl,
+            draft_vocab=head,
         )
         meter_description = meter.describe()
 

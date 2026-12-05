@@ -505,6 +505,19 @@ def main():
         "ordinarily below 30%%, with periodic re-probes.",
     )
     parser.add_argument(
+        "--selector-priors",
+        type=Path,
+        default=None,
+        help="Development sweep report (baseline_selection output); its per-config cost per "
+        "token starts the adaptive selector's arms (exploratory, off by default)",
+    )
+    parser.add_argument(
+        "--selector-prior-weight",
+        type=float,
+        default=3.0,
+        help="Pseudo-samples given to each --selector-priors cost",
+    )
+    parser.add_argument(
         "--context-selector",
         action="store_true",
         help="Score selector arms per prompt context (dataset and "
@@ -780,7 +793,20 @@ def main():
             model, prompt["ids"], args.tokens, eos,
             stop_criteria=prompt["stop"], tokenizer=stop_tokenizer,
         )
-    selector = Selector(objective=objective, context_aware=args.context_selector)
+    priors = None
+    if args.selector_priors:
+        sweep = json.loads(args.selector_priors.read_text(encoding="utf-8"))
+        field = "energy_j_per_token" if objective == "energy" else "latency_s_per_token"
+        priors = {}
+        for r in sweep.get("sweep_records", []):
+            value = r.get(field)
+            if value is None and field == "latency_s_per_token" and r.get("requests"):
+                tok = sum(q["generated_tokens"] for q in r["requests"])
+                value = sum(q["latency_s"] for q in r["requests"]) / tok if tok else None
+            if value is not None:
+                priors[(r["depth"], r["draft_length"])] = value
+    selector = Selector(objective=objective, context_aware=args.context_selector,
+                        priors=priors, prior_weight=args.selector_prior_weight if priors else 0.0)
     drafters = (
         build_graph_drafters(
             model, selector.depths, args.tokens, max(arm.length for arm in selector.arms)

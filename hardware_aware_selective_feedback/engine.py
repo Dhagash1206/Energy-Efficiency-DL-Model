@@ -260,6 +260,7 @@ def generate(
     graph_drafter=None,
     stop_criteria: Optional[StopCriteria] = None,
     tokenizer: Optional[Any] = None,
+    draft_vocab=None,
 ) -> dict:
     """Generate tokens with optional LayerSkip speculative decoding.
 
@@ -294,6 +295,9 @@ def generate(
                          depth; replaces the forward_early loop with a
                          static-cache step (CUDA Graph on CUDA). Requires
                          mode='none' because observer hooks do not fire.
+        draft_vocab:     Optional DraftVocab (draft_vocab.py): draft logits
+                         over a token subset; verification keeps the full
+                         head, so output tokens are unchanged.
 
     Returns:
         dict with keys:
@@ -317,6 +321,8 @@ def generate(
         if mode != "none":
             raise ValueError("graph_drafter requires mode='none' (observer hooks do not fire).")
         graph_drafter.reset()
+        if draft_vocab is not None:
+            raise ValueError("draft_vocab is not supported with graph_drafter.")
 
     # ── State ─────────────────────────────────────────────────────────────
     tokens: list[int] = []
@@ -382,10 +388,12 @@ def generate(
                 # Speculative step: k cheap draft passes + 1 verification pass.
                 query, draft_input = None, pending
                 for _ in range(k):
-                    early = forward_early(model, draft_input, cache, depth, query)
+                    early = forward_early(model, draft_input, cache, depth, query, draft_vocab)
                     cache = early.past_key_values
                     query = early.exit_query_cache
                     draft_input = early.logits[:, -1].argmax(-1).reshape(1, 1)
+                    if draft_vocab is not None:
+                        draft_input = draft_vocab.to_token(draft_input)
                     proposed_tensors.append(draft_input)
                     del early
                     # Early EOS: stop drafting, remainder still verifies what we have.

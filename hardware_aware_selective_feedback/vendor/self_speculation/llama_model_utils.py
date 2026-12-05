@@ -243,8 +243,12 @@ def forward_early(
     past_key_values: Optional[KVCache],
     exit_layer: int,
     exit_query_cache: Optional[torch.Tensor],
+    head=None,
 ) -> ForwardResult:
     """Run layers 0..exit_layer-1 to produce a cheap draft token.
+
+    `head` replaces model.lm_head for the draft logits (for example a
+    reduced-vocabulary head, see draft_vocab.py); verification is unaffected.
 
     The hidden states at the exit boundary are accumulated in
     `exit_query_cache`, which forward_remainder uses to reconstruct the full
@@ -292,7 +296,7 @@ def forward_early(
         else torch.cat([exit_query_cache, hidden], dim=1)
     )
 
-    logits = model.lm_head(model.model.norm(hidden))
+    logits = (model.lm_head if head is None else head)(model.model.norm(hidden))
     return ForwardResult(logits=logits, past_key_values=cache,
                          exit_query_cache=exit_query_cache)
 

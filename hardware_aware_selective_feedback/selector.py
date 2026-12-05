@@ -72,6 +72,8 @@ class Selector:
         lengths: tuple[int, ...] = (1, 3),
         objective: str = "latency",
         context_aware: bool = False,
+        priors: Optional[dict] = None,
+        prior_weight: float = 0.0,
     ) -> None:
         if objective not in ("latency", "energy"):
             raise ValueError("Objective must be 'latency' or 'energy'.")
@@ -83,6 +85,12 @@ class Selector:
         # When True, arms are scored with costs from the same prompt context
         # (e.g. dataset and prompt length) once that context has enough samples.
         self.context_aware = context_aware
+        # Optional calibrated start: per-arm cost per token from a development sweep on
+        # the same device, counted as `prior_weight` pseudo-samples. Without it one noisy
+        # first request (a long or looping prompt) can rule an arm out for good: in the
+        # T4 E1 run every speculative arm was tried once and never again.
+        self.priors = {tuple(k): float(v) for k, v in (priors or {}).items() if v is not None}
+        self.prior_weight = float(prior_weight) if self.priors else 0.0
 
         # Per-arm executed costs (J or s) per token, without observers.
         self._costs: dict[tuple, list[float]] = defaultdict(list)
@@ -206,6 +214,8 @@ class Selector:
             "objective": self.objective,
             "decisions": self.decisions,
             "context_aware": self.context_aware,
+            "priors_per_token": {str(k): v for k, v in self.priors.items()},
+            "prior_weight": self.prior_weight,
             "context_costs_per_token": {
                 context: {str(k): {"mean": mean(v), "n": len(v)} for k, v in costs.items() if v}
                 for context, costs in self._context_costs.items()
@@ -242,7 +252,8 @@ class Selector:
     def _arm_score(self, arm: Action, context: Optional[str] = None) -> float:
         """Lower score = preferred arm.  Returns -inf for unexecuted arms."""
         values = self._costs[arm.key]
-        if not values:
+        prior = self.priors.get(arm.key) if self.prior_weight else None
+        if not values and prior is None:
             return float("-inf")  # force each arm to execute at least once
         if self.context_aware and context is not None:
             context_values = self._context_costs[context][arm.key]
@@ -250,8 +261,16 @@ class Selector:
             # global costs act as the prior for this context.
             if len(context_values) >= 2:
                 values = context_values
-        avg = mean(values)
-        noise = stdev(values) / sqrt(len(values)) if len(values) > 1 else avg * 0.10
+        if prior is not None:
+            # Shrink the executed mean toward the calibrated prior; the noise term
+            # shrinks with real plus pseudo samples.
+            n = len(values) + self.prior_weight
+            avg = (sum(values) + self.prior_weight * prior) / n
+            spread = stdev(values) if len(values) > 1 else avg * 0.10 * sqrt(n)
+            noise = spread / sqrt(n)
+        else:
+            avg = mean(values)
+            noise = stdev(values) / sqrt(len(values)) if len(values) > 1 else avg * 0.10
         uncertainty_penalty = avg * self._uncertainty(arm.depth) * 0.10 if arm.depth else 0.0
         return avg + noise + uncertainty_penalty
 
