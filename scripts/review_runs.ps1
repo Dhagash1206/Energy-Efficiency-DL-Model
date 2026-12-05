@@ -15,7 +15,7 @@
 
 param(
     [ValidateSet("all", "probe", "micro", "decide", "sweep", "freeze", "main", "headroom", "boundary",
-                 "dvfs", "quant", "analyze", "fair", "cap", "base")]
+                 "dvfs", "quant", "analyze", "fair", "cap", "base", "dv", "team")]
     [string]$Stage = "all",
     # cuda = NVIDIA (NVML energy); xpu = Intel Arc iGPU, cpu = CPU only (EMI package energy).
     [ValidateSet("cuda", "xpu", "cpu")]
@@ -34,7 +34,8 @@ param(
     [int[]]$Clocks = @(1500, 1100, 800),
     [double[]]$PowerLimits = @(60, 45, 30)
 )
-# "all" = probe, micro, decide, sweep, freeze, main, analyze, fair, cap, base (cpu: no main, fair, cap).
+# "all" = probe, micro, decide, sweep, freeze, main, analyze, fair, cap, base, dv (cpu: no main, fair, cap).
+# "team" (NVIDIA laptops) = all + headroom + analyze + results zip + battery boundary, resumable.
 # headroom, boundary (needs battery), dvfs (needs Administrator) and quant run only when asked
 # for by name. fair and cap are exploratory checks (analysis_plan.md section 10, E1 and E2).
 
@@ -81,6 +82,107 @@ function Invoke-Py {
     if ($LASTEXITCODE -ne 0) { throw "python exited with $LASTEXITCODE" }
 }
 
+# 0. Teammate single run (docs/teammate_runbook.md): one command collects everything.
+#    Pre-flight checks first (minutes, so nothing fails after hours), then every stage in
+#    order, each skipped if its output already exists (rerunning the same command resumes),
+#    then a results zip. Finally it waits for the charger to be unplugged (the morning) and
+#    runs the battery boundary study by itself, then rewrites the zip.
+if ($Stage -eq "team") {
+    if ($Device -ne "cuda") { throw "-Stage team is for the NVIDIA laptops" }
+    Start-Transcript -Append -Path "$out\team_transcript.txt" | Out-Null
+    Write-Host "== Pre-flight checks" -ForegroundColor Cyan
+    $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+    if (-not $isAdmin) { throw "Open PowerShell as Administrator (needed for the CPU energy counter), then run again." }
+    if (-not ((& git config user.name) -and (& git config user.email))) {
+        throw 'Set a git name first: git config user.name "Your Name"; git config user.email "you@example.com"'
+    }
+    function Get-Mains {   # $true on the charger, $false on battery, $null without a battery
+        $bat = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $bat) { return $null }
+        $w = Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($w) { return [bool]$w.PowerOnline }
+        return ($bat.BatteryStatus -notin 1, 4, 5)   # 1 discharging, 4 low, 5 critical
+    }
+    function Get-Charge { (Get-CimInstance Win32_Battery | Select-Object -First 1).EstimatedChargeRemaining }
+    $bat = Get-Mains
+    if (($bat -eq $false) -and -not (Test-Path "$out\headroom_run.json")) {
+        throw "Plug in the charger: the main run must be on mains power (the battery part comes at the end)."
+    }
+    Invoke-Py @("-c", @"
+import torch, os
+assert torch.cuda.is_available(), 'CUDA not available: update the NVIDIA driver and rerun setup_cuda_3050.ps1'
+print('GPU:', torch.cuda.get_device_name(0))
+from huggingface_hub import hf_hub_download
+from hardware_aware_selective_feedback.run import MODEL, REVISION
+hf_hub_download(MODEL, 'config.json', revision=REVISION)
+print('Hugging Face access ok:', MODEL)
+"@)
+    # Keep Windows awake for the whole run (released when this window closes).
+    Add-Type -Namespace Team -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
+    [void][Team.Power]::SetThreadExecutionState([uint32]"0x80000001")   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+
+    $self = (Get-Process -Id $PID).Path
+    function Invoke-Stage([string]$Name, [string]$Done) {
+        if ($Done -and (Test-Path "$out\$Done")) { Write-Host "== $Name already done ($Done), skipped" -ForegroundColor DarkGray; return }
+        Write-Host "== [$(Get-Date -Format HH:mm)] stage $Name" -ForegroundColor Cyan
+        $a = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $PSCommandPath, "-Stage", $Name, "-Device", $Device,
+               "-Python", $Python, "-Repeats", "$Repeats", "-Tokens", "$Tokens", "-Tag", $Tag, "-Fp32Device", $Fp32Device)
+        if ($Label) { $a += @("-Label", $Label) }
+        & $self @a
+        if ($LASTEXITCODE -ne 0) { throw "stage $Name failed: fix the cause, then run the same command again (finished stages are skipped)" }
+    }
+    function Save-Package {
+        & nvidia-smi -q | Out-File -Encoding utf8 "$out\nvidia_smi_q.txt"
+        & git log --oneline -8 | Out-File -Encoding utf8 "$out\git_log.txt"
+        $eap = $ErrorActionPreference; $ErrorActionPreference = "Continue"   # git writes progress to stderr
+        & git bundle create "$out\decision.bundle" review_fixes --not origin/review_fixes 2>$null
+        $ErrorActionPreference = $eap
+        $zip = "team_results_$Tag.zip"
+        if (Test-Path $zip) { Remove-Item $zip -Force }
+        Stop-Transcript | Out-Null   # the transcript file is locked while it is being written
+        Compress-Archive -Path $out -DestinationPath $zip
+        Start-Transcript -Append -Path "$out\team_transcript.txt" | Out-Null
+        Write-Host "Results packed: $((Resolve-Path $zip).Path)  <- send this one file" -ForegroundColor Green
+    }
+    Invoke-Stage probe ""
+    Invoke-Stage micro "micro_raw.json"
+    Invoke-Stage decide "decision_commit.txt"
+    Invoke-Stage sweep "p4_sweep.json"
+    Invoke-Stage freeze "phase0.json"
+    Invoke-Stage main "p5_live.json"
+    Invoke-Stage analyze ""
+    Invoke-Stage fair "review_stats_fair.json"
+    Invoke-Stage cap "cap512_analysis.json"
+    Invoke-Stage base "heldout_lean_analysis.json"
+    Invoke-Stage dv "diag_dv.json"
+    Invoke-Stage headroom "headroom_run.json"
+    Invoke-Stage analyze ""
+    Save-Package
+    if (($null -ne $bat) -and -not (Test-Path "$out\boundary.json")) {
+        Write-Host ""
+        Write-Host "MAINS PART FINISHED. In the morning: unplug the charger (battery 80 % or more), leave the" -ForegroundColor Yellow
+        Write-Host "laptop untouched; the battery study (about 1 h) starts by itself 2 minutes after unplugging." -ForegroundColor Yellow
+        Write-Host "If you cannot do the battery part, close this window and send $((Resolve-Path "team_results_$Tag.zip").Path)." -ForegroundColor Yellow
+        $deadline = (Get-Date).AddHours(16)
+        while ((Get-Date) -lt $deadline) {
+            if (((Get-Mains) -eq $false) -and ((Get-Charge) -ge 80)) { break }
+            Start-Sleep -Seconds 60
+        }
+        if (((Get-Mains) -eq $false) -and ((Get-Charge) -ge 80)) {
+            Write-Host "On battery ($(Get-Charge) %): starting in 2 minutes." -ForegroundColor Cyan
+            Start-Sleep -Seconds 120
+            Invoke-Stage boundary "boundary.json"
+            Save-Package
+        } else {
+            Write-Host "Battery part not run (charger never unplugged at 80 % or more). Send the zip as it is." -ForegroundColor Yellow
+        }
+    }
+    Write-Host "ALL DONE. Send team_results_$Tag.zip (one file)." -ForegroundColor Green
+    Stop-Transcript | Out-Null
+    exit 0
+}
+
 # 1. Which counters work? GPU (NVML) is required; CPU package (EMI) is optional.
 #    Also make sure the pinned GSM8K/HumanEval files are in the local cache
 #    (the split loader only reads the cache; run.source_file downloads them).
@@ -88,14 +190,14 @@ $cpuFlag = @()
 if ($Stage -in "all", "probe") {
     Invoke-Py @("-c", "from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('gsm8k','test'); source_file('humaneval'); print('datasets cached')")
 }
-if (($Device -ne "cuda") -and ($Stage -in "all", "probe", "micro", "sweep", "main", "fair", "cap", "base")) {
+if (($Device -ne "cuda") -and ($Stage -in "all", "probe", "micro", "sweep", "main", "fair", "cap", "base", "dv")) {
     # On the iGPU and CPU, package energy (EMI) is the primary meter: it must work.
     & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if (-not ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true')) {
         throw "EMI package energy unavailable: run from an Administrator PowerShell."
     }
 }
-if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant", "fair", "cap", "base")) {
+if (($Device -eq "cuda") -and ($Stage -in "all", "probe", "main", "headroom", "micro", "boundary", "dvfs", "quant", "fair", "cap", "base", "dv")) {
     Invoke-Py @("-m", "hardware_aware_selective_feedback.measurement", "--device", "cuda", "--energy-source", "nvml")
     & $Python -m hardware_aware_selective_feedback.measurement --device cpu --energy-source emi | Tee-Object "$out\cpu_probe.json"
     if ((Get-Content "$out\cpu_probe.json" -Raw) -match '"energy_available": true') {
@@ -395,5 +497,31 @@ if ($Stage -in "all", "base") {
         Invoke-Py @("-m", "hardware_aware_selective_feedback.explore_analysis",
             "$out\heldout_lean.json", "--output", "$out\heldout_lean_analysis.json",
             "--title", "$DeviceLabel held-out, lean ordinary baseline (exploratory)")
+    }
+}
+
+# 8. Reduced-vocabulary draft head (research_plan.md H2; exploratory). The 1B LM head
+#    (128k ids) is ~21 % of a full pass and every draft step pays it. diag_ordinary times
+#    the frozen and decided configurations with the full head and with draft heads of
+#    8k/16k/32k ids (chosen from calibration-prompt tokens only; outputs stay exact because
+#    the full model verifies every token) next to ordinary decoding. About 15 min on a GPU.
+if ($Stage -in "all", "dv") {
+    $frozen = if (Test-Path "$outrozen_primary.json") { "$outrozen_primary.json" } else { "$outrozen_fixed_baseline.json" }
+    if (-not (Test-Path $frozen)) { throw "Run -Stage freeze first (no $frozen)" }
+    $dvConfigs = @((& $Python -m hardware_aware_selective_feedback.admitted frozen $frozen).Trim())
+    if (Test-Path "$out\decision.json") {
+        $dvConfigs += (& $Python -m hardware_aware_selective_feedback.admitted decision "$out\decision.json").Trim()
+    }
+    $dvConfigs = @($dvConfigs | Where-Object { $_ -and ($_ -ne "d0_k0") } | Select-Object -Unique)
+    if (-not $dvConfigs) { $dvConfigs = @("d4_k2", "d4_k3") }   # frozen = ordinary: time the usual candidates
+    Write-Host "Draft-vocabulary configurations: $($dvConfigs -join ' ')" -ForegroundColor Green
+    $dvPrompts = if ($Device -eq "cpu") { "6" } else { "12" }
+    $dvTokens = if ($Device -eq "cpu") { "64" } else { "128" }
+    if (-not (Test-Path "$out\diag_dv.json")) {
+        Invoke-Py (@("-m", "hardware_aware_selective_feedback.diag_ordinary",
+            "--split-config", $SweepSplit, "--prompts", $dvPrompts, "--tokens", $dvTokens,
+            "--device", $Device, "--precision", $Precision, "--energy-source", $Energy,
+            "--draft-vocab", "8192", "16384", "32768",
+            "--output", "$out\diag_dv.json", "--configs") + $dvConfigs)
     }
 }

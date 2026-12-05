@@ -21,9 +21,11 @@
 # on the account behind HF_TOKEN; without it those stages fail and the rest still runs.
 # Everything is exploratory (analysis_plan.md section 6); earlier results are not touched.
 #
-# Same notebook cell as before; scripts/KAGGLE_JOB = improve selects this script, and
-# scripts/KAGGLE_PART = A stops after I1 (Gate A). Run B: KAGGLE_PART = B and scripts/KAGGLE_DV
-# holds run A's chosen size (empty file = full head). Order in run B: I2, I4, I5, I3 (priority).
+# Same notebook cell as before; scripts/KAGGLE_JOB = improve selects this script.
+# scripts/KAGGLE_PART empty or "all": I1 picks the draft vocabulary on
+# calibration prompts, then I2, I4, I5, I3 in priority order, about 7-9 h. results_improve.zip
+# is rewritten after every part, so a session that hits Kaggle's 12 h limit keeps what finished.
+# KAGGLE_PART = A stops after I1; scripts/KAGGLE_DV (if present) skips I1 and uses that size.
 
 set -u
 export PYTHONUNBUFFERED=1
@@ -53,8 +55,8 @@ collect() {
   rm -rf /kaggle/working/results_improve && mkdir -p /kaggle/working/results_improve
   cp -r "$OUT" /kaggle/working/results_improve/
   cp "$LOG" "$STATUS" /kaggle/working/nvidia_smi_q.txt /kaggle/working/results_improve/ 2>/dev/null
-  (cd /kaggle/working && zip -qr results_improve.zip results_improve)
-  echo "==== stage summary"; cat "$STATUS"
+  (cd /kaggle/working && rm -f results_improve.zip && zip -qr results_improve.zip results_improve)
+  echo "==== stage summary ($1)"; cat "$STATUS"
 }
 
 # scripts/KAGGLE_PART = A runs only I1 (decision point "Gate A" in docs/research_plan.md).
@@ -113,7 +115,8 @@ EOF
 )"
 echo "I1 chosen draft vocabulary for $FROZEN: '${DV:-none (full head)}'" | tee -a "$LOG"
 fi
-if [ "$PART" = "A" ]; then collect; exit 0; fi
+collect "after I1"
+if [ "$PART" = "A" ]; then exit 0; fi
 
 # ---- I2 (1B, H3/H4c): 200-prompt held-out set, 2 repeats, lean ordinary baseline -------------
 # I2a: full head; frozen + decided fixed configs and the cost-model controller d4_km6 (k chosen
@@ -136,6 +139,8 @@ if [ -n "$DV" ]; then
   stage i2b_stats $PY.explore_analysis $OUT/heldout_large_dv.json --output $OUT/heldout_large_dv_analysis.json \
     --title "T4 1B, 200 held-out prompts x 2 repeats, reduced draft vocabulary ($DV) (exploratory)"
 fi
+
+collect "after I2"
 
 # ---- I4 (H5/H7): CodeLlama-7B LayerSkip ---------------------------------------------------------
 export LAYERSKIP_MODEL=facebook/layerskip-codellama-7B
@@ -164,6 +169,7 @@ stage i4_stats $PY.explore_analysis $OUT/heldout_codellama7b.json --sp-leading-s
   --output $OUT/heldout_codellama7b_analysis.json \
   --title "CodeLlama-7B LayerSkip on the T4, held-out, lean ordinary baseline (exploratory)"
 rm -rf /tmp/hfhub/models--facebook--layerskip-codellama-7B  # disk room for the 8B
+collect "after I4"
 
 # ---- I5 (H5): Llama3-8B LayerSkip, int8 ---------------------------------------------------------
 export LAYERSKIP_MODEL=facebook/layerskip-llama3-8B
@@ -172,6 +178,8 @@ stage i5_download python -c "from hardware_aware_selective_feedback.run import l
 stage i5_diag $PY.diag_ordinary --split-config $SPLIT --prompts 6 --tokens 128 --quantize int8 \
   --configs d4_k3 d8_k3 d16_k3 --draft-vocab 16384 32768 --output $OUT/diag_llama3_8b_int8.json
 unset LAYERSKIP_MODEL LAYERSKIP_REVISION
+rm -rf /tmp/hfhub/models--facebook--layerskip-llama3-8B
+collect "after I5"
 
 # ---- I3 (1B, H4b): controllers, adaptive selector with calibrated priors (last: lowest priority)
 stage i3_controllers $PY.run --split-config $SPLIT --device cuda --precision fp16 --tokens 256 --task-stops \
@@ -184,4 +192,4 @@ stage i3_stats $PY.review_analysis $OUT/p5_prior_controllers.json --output $OUT/
 stage i3_p6 $PY.controller_study --experiment-file $OUT/p5_prior_controllers.json \
   --output $OUT/p6_prior_controllers.json
 
-collect
+collect "final"
