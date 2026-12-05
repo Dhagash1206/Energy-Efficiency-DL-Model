@@ -103,10 +103,19 @@ stage i1_1b_dv $PY.diag_ordinary --split-config $SPLIT --prompts 12 --tokens 128
   --configs d4_k2 d4_k3 d8_k3 --draft-vocab 8192 16384 32768 --output $OUT/diag_1b_dv.json
 DV="$(python - "$OUT/diag_1b_dv.json" "$FROZEN" <<'EOF'
 import json, sys
-s = json.load(open(sys.argv[1]))["summary"]
-cfg = sys.argv[2]
+d = json.load(open(sys.argv[1]))
+s, cfg = d["summary"], sys.argv[2]
+bad = {}
+for r in d["rows"]:
+    if not r["match_ref"]:
+        bad.setdefault((r["impl"], r["config"]), set()).add(r["prompt_id"])
+# Admit a size if it adds no mismatch beyond the full head's own on the same prompts (the
+# config's FP16 near-ties, admitted by the margin rule). Run A (V7) used all_match_ref here,
+# which rejected every size for d4_k3 on two near-tie prompts the full head shares
+# (analysis_plan.md deviation D5).
 ok = {k: v for k, v in s.items() if k.startswith("spec_dv") and k.endswith(":" + cfg)
-      and v["all_match_ref"] and v["j_per_token"] is not None}
+      and v["j_per_token"] is not None
+      and bad.get((k.split(":")[0], cfg), set()) <= bad.get(("spec", cfg), set())}
 full = s.get("spec:" + cfg, {}).get("j_per_token")
 best = min(ok, key=lambda k: ok[k]["j_per_token"]) if ok else None
 # Keep the reduced head only if it beats the full head on calibration prompts.

@@ -56,7 +56,7 @@ and turns the configuration choice into a calculation instead of a search.*
 | H4a bound | J/token varies 27 % between prompts of one config but 0.8 % between repeats; an unpaired learner needs 445–2777 requests per arm; break-even 27k–167k requests vs 60 available | `results/review/h1/controller_bound.md` |
 | H4c controller | `adaptive_drafts="model"` (configs `dX_kmK`): k per cycle from the request's own per-position acceptance + parameter-count draft cost; exact (tests), adapts 0–6 on real prompts | `engine._model_k`, `tests/test_model_k.py` |
 | H7 prospective predictions | RTX 3050/4050 best d4_k2 (0.751), CodeLlama-7B d4_k3 (0.535), Llama3-8B int8 d4_k3 (0.584), committed before results | `docs/prediction_h7.md` |
-| Run A | queued on Kaggle (V7) | — |
+| Run A (H2, T4) | **pass on energy and acceptance.** 12 calibration prompts, 128 tokens: d4_k3 J/token 1.000 (full head) → 0.873 with an 8k draft head (−12.7 %), d4_k2 1.081 → 0.882 (−18.4 %); 16k/32k slightly worse than 8k. Acceptance unchanged (0.609 → 0.610, 0.685 → 0.686). Exactness: no new mismatch (d4_k3 differs on the same 2 near-tie prompts with every head; d4_k2 exact). Against the lean ordinary loop (1.162 J/token): d4_k3 0.861 → 0.751, d4_k2 0.930 → 0.759. Job's automatic pick printed "none" because of a too-strict rule (deviation D5); 8192 used for run B | Kaggle V7 `improve_log.txt` (zip still to download) |
 | Run B | ready: 200-prompt held-out × 2 repeats (H3, H4c), CodeLlama-7B (H5/H7), Llama3-8B int8, controllers with priors (H4b) | `scripts/kaggle_improve.sh`, `configs/review_heldout_large.json` |
 
 ## 2. What we know (evidence so far)
