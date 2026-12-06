@@ -91,6 +91,19 @@ If you cannot do the battery part, just close the window: the zip from step 9 is
 
 One file from the repo folder: **`team_results_rtx3050.zip`** or **`team_results_rtx4050.zip`**. It contains your results, the decision bundle (proves the decision was committed before the sweep), `nvidia_smi_q.txt`, `git_log.txt` and the run transcript.
 
+## Quick run, about 3-4 h (6 Dec, RTX 3050 starting fresh)
+
+Same as section 4 with `-Quick` added: the prediction test (decide, sweep with 1 repeat, freeze),
+the lean held-out check on 30 prompts (`base`) and the reduced draft vocabulary (`dv`); no held-out
+main, fair, cap, headroom or battery part. Get the latest code first (`git pull` is fine **before**
+the run, when there is no decision commit yet), then:
+
+```powershell
+.\scripts\review_runs.ps1 -Stage team @T -Quick
+```
+
+When it prints ALL DONE, send `team_results_rtx3050.zip`.
+
 ## Shortening a slow run (6 Dec, e.g. the RTX 3050)
 
 The prediction test needs only the sweep and the decision commit; `fair`, `cap` and `headroom` are

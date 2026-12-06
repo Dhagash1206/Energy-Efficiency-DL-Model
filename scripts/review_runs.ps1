@@ -32,7 +32,10 @@ param(
     [string]$Fp32Device = "cpu",
     # DVFS study: graphics clocks (MHz) to lock, or power limits (W) if clock locking is refused.
     [int[]]$Clocks = @(1500, 1100, 800),
-    [double[]]$PowerLimits = @(60, 45, 30)
+    [double[]]$PowerLimits = @(60, 45, 30),
+    # Short team run (about 3-4 h on a laptop GPU, 6 Dec): sweep with 1 repeat, no held-out main,
+    # lean held-out on 30 prompts, no fair/cap/headroom/battery. Keeps the prediction test.
+    [switch]$Quick
 )
 # "all" = probe, micro, decide, sweep, freeze, main, analyze, fair, cap, base, dv (cpu: no main, fair, cap).
 # "team" (NVIDIA laptops) = all + headroom + analyze + results zip + battery boundary, resumable.
@@ -67,6 +70,7 @@ if ($Device -eq "cpu") {
     $DeviceLabel = "Intel Core Ultra CPU"
 }
 if ($Label) { $DeviceLabel = $Label }
+if ($Quick) { $SweepRepeats = 1; $MainSplit = "configs\review_reduced.json" }
 if (($Device -ne "cuda") -and ($Stage -in "dvfs", "quant")) { throw "-Stage $Stage needs an NVIDIA GPU" }
 $Dev = @("--device", $Device, "--precision", $Precision, "--energy-source", $Energy)
 
@@ -145,6 +149,10 @@ print('Hugging Face access ok:', MODEL)
         $a = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $PSCommandPath, "-Stage", $Name, "-Device", $Device,
                "-Python", $Python, "-Repeats", "$Repeats", "-Tokens", "$Tokens", "-Tag", $Tag, "-Fp32Device", $Fp32Device)
         if ($Label) { $a += @("-Label", $Label) }
+        if ($Quick) {
+            if ($Name -in "main", "fair", "cap", "headroom") { Write-Host "== $Name skipped (-Quick)" -ForegroundColor Yellow; return }
+            $a += "-Quick"
+        }
         & $self @a
         if ($LASTEXITCODE -ne 0) { throw "stage $Name failed: fix the cause, then run the same command again (finished stages are skipped)" }
     }
@@ -161,6 +169,7 @@ print('Hugging Face access ok:', MODEL)
         Start-Transcript -Append -Path "$out\team_transcript.txt" | Out-Null
         Write-Host "Results packed: $((Resolve-Path $zip).Path)  <- send this one file" -ForegroundColor Green
     }
+    if ($Quick) { Set-Content -Encoding utf8 "$out\quick_profile.txt" "-Quick team run: sweep 1 repeat, no held-out main, lean held-out on configs\review_reduced.json, no fair/cap/headroom/battery" }
     Invoke-Stage probe ""
     Invoke-Stage micro "micro_raw.json"
     Invoke-Stage decide "decision_commit.txt"
@@ -175,7 +184,7 @@ print('Hugging Face access ok:', MODEL)
     Invoke-Stage headroom "headroom_run.json"
     Invoke-Stage analyze ""
     Save-Package
-    if (($null -ne $bat) -and -not (Test-Path "$out\boundary.json")) {
+    if ((-not $Quick) -and ($null -ne $bat) -and -not (Test-Path "$out\boundary.json")) {
         Write-Host ""
         Write-Host "MAINS PART FINISHED. In the morning: unplug the charger (battery 80 % or more), leave the" -ForegroundColor Yellow
         Write-Host "laptop untouched; the battery study (about 1 h) starts by itself 2 minutes after unplugging." -ForegroundColor Yellow

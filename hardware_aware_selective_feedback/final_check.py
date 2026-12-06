@@ -46,15 +46,15 @@ SOURCES = {
     "cpu": ("final_cpu", "llama3.2-1b", "Intel Core Ultra CPU",
             ["p4_sweep.json", "heldout_lean_analysis.json", "diag_ordinary.json"], ["diag_dv.json"]),
     "rtx3050": ("rtx3050", "llama3.2-1b", "RTX 3050 Laptop",
-                ["decision_commit.txt", "p4_sweep.json", "phase0.json", "p5_live.json",
-                 "heldout_lean_analysis.json"],
-                # fair and cap may be skipped on a slow laptop (skip_<stage>.txt in the zip)
-                ["p5_fair.json", "cap512_analysis.json", "headroom_run.json", "boundary.json", "diag_dv.json"]),
+                ["decision_commit.txt", "p4_sweep.json", "phase0.json", "heldout_lean_analysis.json"],
+                # held-out main, fair and cap may be skipped on a slow laptop (-Quick, skip_<stage>.txt)
+                ["p5_live.json", "p5_fair.json", "cap512_analysis.json", "headroom_run.json", "boundary.json",
+                 "diag_dv.json"]),
     "rtx4050": ("rtx4050", "llama3.2-1b", "RTX 4050 Laptop",
-                ["decision_commit.txt", "p4_sweep.json", "phase0.json", "p5_live.json",
-                 "heldout_lean_analysis.json"],
-                # fair and cap may be skipped on a slow laptop (skip_<stage>.txt in the zip)
-                ["p5_fair.json", "cap512_analysis.json", "headroom_run.json", "boundary.json", "diag_dv.json"]),
+                ["decision_commit.txt", "p4_sweep.json", "phase0.json", "heldout_lean_analysis.json"],
+                # held-out main, fair and cap may be skipped on a slow laptop (-Quick, skip_<stage>.txt)
+                ["p5_live.json", "p5_fair.json", "cap512_analysis.json", "headroom_run.json", "boundary.json",
+                 "diag_dv.json"]),
 }
 # Sweeps for the pooled cost-model and transfer analyses: (label, source, file, arch).
 SWEEPS = [
