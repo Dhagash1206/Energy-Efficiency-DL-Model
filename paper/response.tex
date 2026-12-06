@@ -9,7 +9,7 @@
 
 \begin{center}
 {\Large\textbf{Response to the Review}}\\[0.4em]
-A Break-Even Rule for Energy-Efficient Self-Speculative Decoding\\[0.2em]
+Testing an Energy Break-Even Rule for Self-Speculative Decoding Across Devices\\[0.2em]
 Jay K Vankar, Sambhav Gangrade, Dhagash Pandya, Vinanth P
 \end{center}
 
@@ -57,7 +57,7 @@ We thank the reviewer for the six comments. Three of them traced back to defects
 \item The cost model is now credited to Leviathan et al.; our contribution is its use for energy, with the head included in the draft cost and no fitted parameters, and its evaluation across devices.
 \item Development sweeps are compared both with the engine's ordinary path and with a lean ordinary-decoding loop, which is 6--12\% cheaper on the discrete GPUs; held-out savings are reported against the lean loop.
 \item FP16 output mismatches between speculative and ordinary decoding were replayed in FP32 and are all rounding near-ties where FP32 output agrees; we report both the pre-registered strict admission rule and the later margin rule.
-\item A reduced draft vocabulary, following FR-Spec, saves a further 11--18\% of energy without changing the output.
+\item A reduced draft vocabulary, following FR-Spec, uses 11--18\% less energy per token than the full draft head, without changing the output.
 \item All deviations from the analysis plan are listed (D1--D6), and code, configurations and results are released.
 \end{itemize}
 
