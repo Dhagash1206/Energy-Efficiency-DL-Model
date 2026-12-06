@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\textbf{Response to the Review}}\\[0.4em]
+Choosing Energy-Efficient Self-Speculative Decoding Without On-Device Tuning\\[0.2em]
+Jay K Vankar, Sambhav Gangrade, Dhagash Pandya, Vinanth P
+\end{center}
+
+We thank the reviewer for the six comments. Three of them traced back to defects in our measurement pipeline rather than to presentation, so we fixed the code, repeated every experiment, and extended the study to four processors and three models. The paper has been rewritten around a question the new data can answer: whether the energy-optimal speculative configuration can be chosen without measuring energy on the target device. Below, each comment is followed by what we changed and where it appears in the revised paper.
+
+\section*{Comment 1: The held-out set is too small to support ``dominates''}
+
+\textbf{Response.} We agree. The original held-out set had four prompt clusters, with which an exact permutation test cannot reach $p<0.125$, so the original significance claims could not be supported and have been withdrawn.
+
+\textbf{Changes.} The held-out set now has 60 prompts (30 GSM8K 5-shot, 30 HumanEval) with two repeats on the discrete GPUs, 30 prompts on the Intel laptop, and 200 prompts with two repeats in a larger T4 run. All ratios carry 95\% confidence intervals from a prompt-clustered bootstrap, families of comparisons are Holm-corrected, and equivalence is tested with TOST at $\pm 3\%$. The word ``dominates'' has been removed. (Measurement protocol; Held-out savings; Table~3 and Figure~3.)
+
+\section*{Comment 2: Adaptive versus fixed is a null result and should be reported as one}
+
+\textbf{Response.} We agree that absence of a significant difference is not evidence of no effect.
+
+\textbf{Changes.} We now report, for every adaptive-versus-fixed comparison, the two-sided test, the minimum detectable effect, and the one-sided 95\% upper bound on the adaptive saving. The bound is $-18.5\%$ and $-2.6\%$ on the RTX~4060 (pre-registered and like-for-like runs) and $-4.4\%$ on the T4, so the controller is significantly worse there; on the Arc iGPU the comparison is inconclusive and the data cannot exclude a saving of at most 3.7\%. We also added an oracle bound: a per-prompt oracle could save 4.3--6.4\% over the fixed configuration, but learning that online would take 350--445 requests per arm and pays back only after 27,000--35,000 requests. The text now says that the controllers saw too few requests to learn, not that adaptation cannot help. (Adaptive controllers under full accounting; Table~4.)
+
+\section*{Comment 3: The overhead numbers are inconsistent}
+
+\textbf{Response.} The reviewer is correct. The 0.0011~J probe hurdle came from a key-name error that set the measured probe cost to zero; the figure was the sum of two hard-coded constants.
+
+\textbf{Changes.} The code now reads the paired probe measurements and estimates the decision cost from the cost ledger. All overheads are reported in joules per request in a single table: probe cost 3.0~J (T4), 10.6~J (RTX~4060) and 34.2~J (Arc iGPU); decision and update cost 0.02--0.83~J. The probe-purchase rule rejects probes on all three devices. The error and its correction are stated in the paper. (Probes do not pay; Table~5.)
+
+\section*{Comment 4: One model, one GPU and two tasks limit the conclusions}
+
+\textbf{Response.} We agree and have widened the study as far as the available hardware allowed, and narrowed the claims to what was measured.
+
+\textbf{Changes.} The revised study covers LayerSkip Llama-3.2-1B on four processors (Tesla T4, RTX~4060 Laptop GPU, Intel Arc integrated GPU, Core Ultra CPU) and LayerSkip Llama2-7B and CodeLlama-7B on the T4, with four different energy boundaries. Predictions for the RTX~4060 and for CodeLlama-7B were committed to the repository before those measurements and both selected the measured best configuration (regret 0\%). The paper remains limited to two tasks, batch size one and greedy decoding, and says so in the Scope paragraph. (Development sweeps; Prospective tests; Discussion.)
+
+\section*{Comment 5: Accuracy is 0/2 and every request runs to the token limit}
+
+\textbf{Response.} The truncation was caused by our harness, which did not pass task stop sequences to the decoders, combined with a 32-token cap.
+
+\textbf{Changes.} Every decoder now applies the standard task stop sequences to committed tokens, with a 256-token cap. Under ordinary decoding the median output is 61.5 tokens for GSM8K and 51--57 for HumanEval; 58 of 60 GSM8K requests end on a stop sequence or EOS. We report output length and stop reason, and we report savings both on all requests and on requests that end before the cap, since the cap affects the 1B savings. Accuracy is reported for every setting; it is identical across policies wherever outputs are exact and differs by at most one problem elsewhere. The 1B model is weak on both tasks, and we state this as a limitation. (Measurement protocol; Held-out savings; Discussion.)
+
+\section*{Comment 6: GPU-only energy, single-number sweeps, and no thermal or idle controls}
+
+\textbf{Response.} We agree that the energy boundary and the measurement controls needed to be explicit.
+
+\textbf{Changes.} Each request is repeated until a measurement window of at least one second has elapsed; idle power is measured and subtracted; configuration order is randomised per prompt and repeat; sweeps use three repeats with the standard deviation reported; GPU temperature and clock are logged per request. The energy boundary of each device is stated (NVML board energy on the discrete GPUs, package energy on the Intel laptop), and the host CPU package was metered alongside the GPU on the RTX~4060. A host-power sensitivity analysis adding up to 45~W in proportion to latency changes the T4 saving from 12.5\% to 12.3\% and leaves every controller conclusion unchanged. Wall-plug power was not measured, which we list as a limitation. (Measurement protocol; Discussion.)
+
+\section*{Other changes}
+
+\begin{itemize}[leftmargin=1.2em]
+\item The cost model is now credited to Leviathan et al.; our contribution is its use for energy, with the head included in the draft cost and no fitted parameters, and its evaluation across devices.
+\item Development sweeps are compared both with the engine's ordinary path and with a lean ordinary-decoding loop, which is 6--12\% cheaper on the discrete GPUs; held-out savings are reported against the lean loop.
+\item FP16 output mismatches between speculative and ordinary decoding were replayed in FP32 and are all rounding near-ties where FP32 output agrees; we report both the pre-registered strict admission rule and the later margin rule.
+\item A reduced draft vocabulary, following FR-Spec, saves a further 11--18\% of energy without changing the output.
+\item All deviations from the analysis plan are listed (D1--D6), and code, configurations and results are released.
+\end{itemize}
+
+\end{document}

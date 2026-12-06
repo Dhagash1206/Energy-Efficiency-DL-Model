@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-Self-speculative decoding drafts tokens with the first layers of a model and verifies them with the full model. Whether it saves energy, and with which exit depth and draft length, depends on the processor and the model, and measuring every configuration on every device is costly. We show that the choice can be made without energy measurements on the target device. Applied to energy, with the language-model head counted in the draft cost and the measured tokens per cycle, the standard speculative-decoding cost model has no fitted parameters and reduces to a break-even rule: speculate when a draft step costs a smaller fraction of a full pass than the acceptance rate. For LayerSkip Llama-3.2-1B on a Tesla T4, an RTX~4060 Laptop GPU, an Arc integrated GPU and a Core Ultra CPU, and for Llama2-7B and CodeLlama-7B on the T4, it reproduced the measured energy ratios on every GPU setting (mean absolute error at most 0.036, Spearman at least 0.94) but not on the CPU. Predictions committed before the measurements chose the best configuration on a new GPU and a new model, where a fixed default lost up to 4.2\,\% and a depth heuristic 7.0\,\%. On held-out prompts, against a lean ordinary-decoding baseline, the chosen configuration saved 0--12\,\% of energy per token for the 1B model on requests that ended before the token cap (up to 18\,\% including capped requests), 26\,\% for the 7B models, and nothing on the CPU; an 8k-token draft vocabulary saved a further 11--18\,\%. Under the pre-registered admission rule, none of seven adaptive controllers used less energy than the fixed configuration, and an oracle bound shows that learning the remaining 4--6\,\% would take tens of thousands of requests.
+Self-speculative decoding drafts tokens with the first layers of a model and verifies them with the full model. Whether it saves energy, and with which exit depth and draft length, depends on the processor and the model. We show that this choice can be made without measuring energy on the target device. Restated for energy, with the language-model head counted in the draft cost, the standard speculative-decoding cost model has no fitted parameters and reduces to a break-even rule: speculate when a draft step costs a smaller fraction of a full pass than the acceptance rate. For LayerSkip Llama-3.2-1B on a Tesla T4, an RTX~4060 Laptop GPU, an Arc integrated GPU and a Core Ultra CPU, and for Llama2-7B and CodeLlama-7B on the T4, it reproduced the measured energy ratios on every GPU setting (mean absolute error $\le 0.036$, Spearman $\ge 0.94$) but not on the CPU. Predictions committed before measurement chose the best configuration on a new GPU and a new model, where a fixed default lost up to 4.2\,\% and a depth heuristic 7.0\,\%. On held-out prompts, against a lean ordinary-decoding baseline, the chosen configuration saved 0--12\,\% of energy per token for the 1B model on requests ending before the token cap (up to 18\,\% with capped requests), 26\,\% for the 7B models, and nothing on the CPU; an 8k-token draft vocabulary saved a further 11--18\,\%. No adaptive controller beat the fixed configuration; learning the remaining 4--6\,\% would take tens of thousands of requests.
 \end{abstract}
 
 \section{Introduction}
@@ -56,6 +56,8 @@ This paper asks whether that decision can be made without measuring energy on th
 \paragraph{Energy of speculative decoding.} Dutta et al.~\cite{dutta2026benchmarking} benchmark the energy of speculative decoding strategies, and Fernandez et al.~\cite{fernandez2025energy} study the energy of LLM inference optimisations, including speculative decoding, and show that latency gains and energy gains differ. Both measure separate-drafter methods on datacentre GPUs and do not evaluate adaptive controllers.
 
 \paragraph{Hardware-aware configuration.} SpecSearch~\cite{yildirim2026specsearch} shows that the best speculative configuration depends on the hardware and searches for it with profiling, for speed. Our model targets energy, needs no profiling on the target device, and includes the option of not speculating.
+
+\paragraph{Reduced draft vocabulary.} FR-Spec~\cite{zhao2025frspec} restricts the draft head to the most frequent tokens and keeps the full vocabulary for verification, which leaves the output unchanged; it targets speed with a separate EAGLE-style drafter on large-vocabulary models. We apply the same idea to early-exit self-speculation, measure its energy on four processors, and use the cost model to predict where it helps.
 
 \paragraph{Exactness.} Greedy decoding is not invariant to numerical precision~\cite{du2026greedy}, and rounding in batched verification can change speculative output relative to ordinary decoding; Vega-Fafnir~\cite{khan2026vegafafnir} locates its sources and prices its removal. We do not claim this effect as new; we report how often it occurs on each device and how it changes which configuration an energy study selects.
 
@@ -93,7 +95,7 @@ Speculation saves energy when a draft step costs a smaller fraction of a pass th
 
 \paragraph{Devices and energy boundaries.} (i) NVIDIA Tesla T4 (16~GB, Linux, PyTorch 2.11 with CUDA~13.0, Transformers 4.50), GPU board energy from the NVML cumulative counter. (ii) NVIDIA GeForce RTX~4060 Laptop GPU (Windows~11, driver 616.56, 75~W power limit, PyTorch 2.11 with CUDA~12.8, Transformers 5.21), NVML board energy. (iii) Intel Arc integrated GPU of a Core Ultra~7 155H (Windows~11, PyTorch 2.6 XPU), package energy from the Windows Energy Meter Interface (EMI), which covers CPU cores, iGPU and uncore. (iv) The same Core Ultra~7 155H as a CPU device (PyTorch 2.6, FP32), EMI package energy. The four boundaries differ, so we compare ratios to ordinary decoding on the same device, never joules across devices.
 
-\paragraph{Tasks and splits.} GSM8K (5-shot) and HumanEval. Development prompts (8 per task) are disjoint from held-out prompts (30 per task); a larger held-out set of 100 per task was used on the T4. Every decoder applies the same task stop sequences to committed tokens only, with a 256-token cap (128 on the CPU, for run time). Speculative and ordinary outputs are compared token by token for every request.
+\paragraph{Tasks and splits.} GSM8K (5-shot) and HumanEval. Development prompts (8 per task) are disjoint from held-out prompts (30 per task); a larger held-out set of 100 per task was used on the T4. Every decoder applies the same task stop sequences to committed tokens only, with a 256-token cap (128 on the CPU, for run time). Speculative and ordinary outputs are compared token by token for every request. Under ordinary decoding in the controller runs, the median output length was 61.5 tokens for GSM8K on the T4 and the RTX~4060 (65 on the Arc iGPU) and 51--57 tokens for HumanEval (91 on the iGPU); 58 of 60 GSM8K requests on each discrete GPU and all 15 on the iGPU ended on a stop sequence or EOS, while 10--12 of 60 HumanEval requests on the discrete GPUs and 4 of 15 on the iGPU reached the cap.
 
 \paragraph{Energy.} Each request is measured over a window of at least 1~s (short requests are repeated inside the window). Idle power is measured before each run ($5 \times 2$~s) and subtracted to give dynamic energy, our primary metric; raw energy is also reported. Prompts are separated by a 5~s cooldown, and configuration order is randomised per prompt and repeat. GPU temperature is logged per request; on the T4 all policies ran at 75--79\,\textdegree{}C with means within 0.5\,\textdegree{}C of each other.
 
@@ -256,7 +258,30 @@ Table~\ref{tab:controllers} gives both runs. In the pre-registered run, no contr
 
 These results do not show that adaptation cannot help. Thompson sampling saved 7.4\,\% (T4) and 4.6\,\% (RTX~4060) over fixed on requests below the cap in the like-for-like run. The more accurate reading is that each controller saw about 120 requests, far fewer than it needs to learn anything at this noise level, as the bound below shows.
 
-\paragraph{Probes do not pay.} Observer exits that inspect intermediate layers cost 3.0~J (T4), 10.6~J (RTX~4060) and 34.2~J (Arc iGPU) per request, measured as the median paired difference against the same policy without probes on the same prompt. Controller decision and update time, converted with the mean board or package power, adds an estimated 0.02--0.83~J per request. With every quantity in joules per request, the expected benefit of buying probes is negative on all three devices (net $-146$, $-189$ and $-267$~J over the evaluation horizon), so the probe-purchase rule rejects them. The first version of this study reported a probe hurdle of 0.0011~J; that figure came from a key-name error that set the measured probe cost to zero.
+\paragraph{Upper bound on the adaptive saving.} A non-significant difference is not evidence of no effect, so we report how large a saving the data still allow. The one-sided 95\,\% upper bound on the saving of the feedback selector over the fixed configuration is $-18.5\,\%$ on the RTX~4060 in the pre-registered run and $-2.6\,\%$ in the like-for-like run, $-4.4\,\%$ on the T4 under the margin rule, and $+3.7\,\%$ on the Arc iGPU, where the comparison is inconclusive (30 prompts). On the two discrete GPUs the controller is therefore significantly worse than the fixed configuration; on the iGPU the data cannot exclude a saving of at most 3.7\,\%.
+
+\paragraph{Probes do not pay.} Table~\ref{tab:overhead} collects every overhead in joules per request. Observer exits that inspect intermediate layers cost 3.0~J (T4), 10.6~J (RTX~4060) and 34.2~J (Arc iGPU) per request, measured as the median paired difference against the same policy without probes on the same prompt. Controller decision and update time, converted with the mean board or package power, adds an estimated 0.02--0.83~J per request. With every quantity in the same unit, the expected benefit of buying probes is negative on all three devices, so the probe-purchase rule rejects them. The first version of this study reported a probe hurdle of 0.0011~J; that figure came from a key-name error that set the measured probe cost to zero.
+
+\begin{table}[t]
+\centering
+\caption{Controller overheads in joules per request (pre-registered run). The hurdle is the probe cost plus the decision cost; the net gain is the expected benefit of probing minus the hurdle over the evaluation horizon.}
+\label{tab:overhead}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+ & T4 & RTX 4060 & Arc iGPU \\
+\midrule
+Fixed configuration (J/token) & 1.32 & 1.03 & 2.62 \\
+Probe cost (selected observer) & 3.02 & 10.61 & 34.19 \\
+Decision and update cost & 0.83 & 0.30 & 0.02 \\
+Probe hurdle & 3.85 & 10.91 & 34.21 \\
+Feedback selector minus fixed & $+14.2$ & $+17.8$ & $+23.2$ \\
+Net expected gain of probing & $-146$ & $-189$ & $-267$ \\
+\midrule
+Decision & reject & reject & reject \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \paragraph{How much could any controller gain?} Running every configuration on 18--19 held-out prompts with two repeats gives an oracle bound. A controller that picks the best configuration per prompt, chosen on one repeat and scored on the other, could save 4.3\,\% (95\,\% CI 0.9--7.4) over the fixed configuration on the RTX~4060 and 6.4\,\% over the best fixed configuration on the T4 (11.0\,\% over the frozen one, which was \cfg{4}{3} rather than the hindsight-best \cfg{4}{2}). A per-dataset choice could save 1.9--2.6\,\%. To find these gains online, a learner must tell arms apart through noise: energy per token of one configuration varies by 24--27\,\% between prompts. Detecting a 5\,\% difference with an unpaired learner needs 350--445 requests per arm and 4{,}550--5{,}785 exploration requests, and the exploration pays for itself only after 27{,}000--35{,}000 requests, two orders of magnitude more than a typical evaluation.
 
@@ -272,7 +297,7 @@ The admission rule therefore matters for an energy study. Under the strict rule 
 \subsection{Reduced draft vocabulary}
 \label{sec:dv}
 
-For the 1B model the head accounts for half of the draft cost at $d=4$ ($0.213$ of $c(4)=0.409$). We therefore drafted with only the 8k, 16k or 32k most frequent token ids and kept the full head for verification, so the committed output is unchanged by construction. On the T4, the 8k draft head reduced energy per token by 12.7\,\% (\cfg{4}{3}) and 18.4\,\% (\cfg{4}{2}) relative to the full draft head, with acceptance unchanged (0.685 versus 0.686 for \cfg{4}{2}) and no new mismatch. The reduction was 11\,\% on the RTX~4060 (0.706 to 0.626 of ordinary) and 13\,\% on the Arc iGPU (0.743 to 0.645). On the CPU the full head did not save energy (1.017) but the 16k head did (0.868); the 8k and 16k results there differ less than the 9.9\,\% clock difference between those runs, so we do not rank them. For Llama3-8B, whose head is 6.4\,\% of a pass, the 16k head gave 8\,\%, less than for the 1B model, as the cost model predicts. The cost model ranks the head sizes correctly (Spearman 0.90) but overestimates the gain (predicted 17--27\,\%, measured 8--18\,\%), because 8k, 16k and 32k heads cost almost the same in practice.
+For the 1B model the head accounts for half of the draft cost at $d=4$ ($0.213$ of $c(4)=0.409$). Following FR-Spec~\cite{zhao2025frspec}, we drafted with only the 8k, 16k or 32k most frequent token ids and kept the full head for verification, so the committed output is unchanged by construction. On the T4, the 8k draft head reduced energy per token by 12.7\,\% (\cfg{4}{3}) and 18.4\,\% (\cfg{4}{2}) relative to the full draft head, with acceptance unchanged (0.685 versus 0.686 for \cfg{4}{2}) and no new mismatch. The reduction was 11\,\% on the RTX~4060 (0.706 to 0.626 of ordinary) and 13\,\% on the Arc iGPU (0.743 to 0.645). On the CPU the full head did not save energy (1.017) but the 16k head did (0.868); the 8k and 16k results there differ less than the 9.9\,\% clock difference between those runs, so we do not rank them. For Llama3-8B, whose head is 6.4\,\% of a pass, the 16k head gave 8\,\%, less than for the 1B model, as the cost model predicts. The cost model ranks the head sizes correctly (Spearman 0.90) but overestimates the gain (predicted 17--27\,\%, measured 8--18\,\%), because 8k, 16k and 32k heads cost almost the same in practice.
 
 \subsection{A short on-device calibration is not enough}
 \label{sec:calib}
@@ -286,7 +311,7 @@ Before this study we expected the decision to come from a short calibration on t
 
 \paragraph{Scope.} One model family (LayerSkip), two tasks, batch size one, greedy decoding, and four devices, each measured in a single campaign. The CPU and iGPU share one laptop. The RTX~3050 laptop planned for the study did not complete its run in time.
 
-\paragraph{Energy boundaries.} NVML reports board energy only; EMI reports package energy, which includes the CPU cores that drive the iGPU. Neither includes DRAM outside the package, the display or the power supply, and we did not measure wall power. The host-power sensitivity analysis bounds the effect for the T4. A battery-side measurement that was planned for the laptops was not completed.
+\paragraph{Energy boundaries.} NVML reports board energy only; EMI reports package energy, which includes the CPU cores that drive the iGPU. Neither includes DRAM outside the package, the display or the power supply, and we did not measure wall power. The host CPU package was metered alongside the GPU only on the RTX~4060 laptop; on the T4 server it was not available, and the T4 figures are board energy only, with host energy bounded by the sensitivity analysis. The host-power sensitivity analysis bounds the effect for the T4. A battery-side measurement that was planned for the laptops was not completed.
 
 \paragraph{Token cap and baselines.} The 1B saving depends strongly on the requests that reach the cap (Section~\ref{sec:heldout}); we report both views. Development sweeps and controller comparisons use the engine's ordinary path, which is 6--12\,\% more expensive than the lean loop on the discrete GPUs, so sweep ratios overstate savings against an optimised ordinary decoder by roughly that amount; the held-out results use the lean loop.
 
@@ -294,7 +319,7 @@ Before this study we expected the decision to come from a short calibration on t
 
 \paragraph{Sample size and accuracy.} 30--200 held-out prompts per setting give intervals of $\pm 3$--$8\,\%$ on the ratio. Accuracy is low for the 1B model and the HumanEval score of CodeLlama-7B (6/30) is far below its published level, which points to a prompt-format issue in our harness; it affects every policy equally.
 
-\paragraph{Deviations from the analysis plan.} (D1) The first T4 7B run was discarded for the clock reason above. (D2) The RTX laptop prediction was written for an RTX 3050/4050 and tested on an RTX~4060. (D3) The margin admission rule is not part of the original plan; it was added after the first T4 sweep showed FP16 near-tie mismatches, and both rules are reported. (D4) For the RTX~4060 run, the 512-token stage stopped because its configuration-selection step found no mismatch-free configuration; it was rerun as a measurement only, which does not affect the reported ratios. (D5) The automatic choice of draft-vocabulary size in the first T4 run used a rule that was too strict; we fixed the 8k head for later runs. (D6) The CPU used a 128-token cap and a reduced grid to fit the time available.
+\paragraph{Deviations from the analysis plan.} (D1) The first T4 7B run was discarded for the clock reason above. (D2) The RTX laptop prediction was written for an RTX 3050/4050 and tested on an RTX~4060. (D3) The margin admission rule is not part of the original plan; it was added after the first T4 sweep showed FP16 near-tie mismatches, and both rules are reported. (D4) For the RTX~4060 run, the 512-token stage stopped because its configuration-selection step found no mismatch-free configuration; it was rerun as a measurement only, which does not affect the reported ratios, and the released code now runs every held-out sweep in that mode. (D5) The automatic choice of draft-vocabulary size in the first T4 run used a rule that was too strict; we fixed the 8k head for later runs. (D6) The CPU used a 128-token cap and a reduced grid to fit the time available.
 
 \section{Conclusion}
 
@@ -370,6 +395,11 @@ J.~Fernandez, C.~Na, V.~Tiwari, Y.~Bisk, S.~Luccioni, and E.~Strubell.
 S.~Yildirim, A.~Zeyrek, and D.~Chen.
 \newblock SpecSearch: Towards hardware-aware efficient speculative decoding.
 \newblock arXiv:2611.22296, 2026.
+
+\bibitem{zhao2025frspec}
+W.~Zhao, T.~Pan, X.~Han, Y.~Zhang, A.~Sun, Y.~Huang, K.~Zhang, W.~Zhao, Y.~Li, J.~Wang, Z.~Liu, and M.~Sun.
+\newblock FR-Spec: Accelerating large-vocabulary language models via frequency-ranked speculative sampling.
+\newblock arXiv:2502.14856, 2025.
 
 \bibitem{du2026greedy}
 G.~Du, A.~N. Khan, R.~Zhou, X.~Liu, D.~Chakrabarti, F.~Suya, and X.~Li.

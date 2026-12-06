@@ -415,7 +415,11 @@ def main():
     )
     args = parser.parse_args()
 
-    run_manifest.assert_unique_output_path(args.output_frozen)
+    # Held-out runs are measurement only: nothing is selected or frozen from them, and
+    # mismatches are recorded per request instead of disqualifying configurations.
+    select = args.split != "test"
+    if select:
+        run_manifest.assert_unique_output_path(args.output_frozen)
     run_manifest.assert_unique_output_path(args.output_report)
 
     cfg_data = json.loads(args.split_config.read_text(encoding="utf-8"))
@@ -475,11 +479,12 @@ def main():
             ordinary_impl=args.ordinary_impl,
             draft_vocab=head,
             model_k=model_k,
+            select=select,
         )
         meter_description = meter.describe()
 
-    # Save frozen baseline state
-    save_frozen_baseline(manifest, args.output_frozen)
+    if manifest is not None:
+        save_frozen_baseline(manifest, args.output_frozen)
 
     # Save full sweep publication report
     report = {
@@ -492,14 +497,15 @@ def main():
     }
     args.output_report.parent.mkdir(parents=True, exist_ok=True)
     args.output_report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    md = markdown_p4_report(manifest, sweep_records)
-    args.output_report.with_suffix(".md").write_text(md, encoding="utf-8")
+    if manifest is not None:
+        md = markdown_p4_report(manifest, sweep_records)
+        args.output_report.with_suffix(".md").write_text(md, encoding="utf-8")
     print(
         json.dumps(
             {
-                "frozen_output": str(args.output_frozen),
+                "frozen_output": str(args.output_frozen) if manifest is not None else None,
                 "report_output": str(args.output_report),
-                "winner": manifest["chosen_fixed_action"],
+                "winner": manifest["chosen_fixed_action"] if manifest is not None else None,
             }
         )
     )
