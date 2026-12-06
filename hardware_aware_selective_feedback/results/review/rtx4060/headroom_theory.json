@@ -1,0 +1,211 @@
+{
+  "coefficients": {
+    "draft_layer_passes": 0.9258144597866094,
+    "verify_passes": 1.0743969659745534,
+    "draft_positions": 0.17906576895757853,
+    "prompt_tokens": 0.010189959826405122,
+    "intercept": 3.891604303873234
+  },
+  "alpha_sd_by_depth": {
+    "4": 0.1748369049358307,
+    "8": 0.1553103481178466,
+    "12": 0.05480669557649032
+  },
+  "predicted": {
+    "headroom": 0.061639327714037906,
+    "best_fixed": "d4_k1",
+    "best_fixed_j_per_token": 0.9077345899231927,
+    "oracle_j_per_token": 0.8517824400575492,
+    "prompts": 14,
+    "ci95": [
+      0.02577182181376636,
+      0.09336752596447584
+    ]
+  },
+  "variance_curve": [
+    {
+      "scale": 0.0,
+      "headroom": 0.0,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 0.8960637141299836,
+      "oracle_j_per_token": 0.8960637141299836,
+      "prompts": 14
+    },
+    {
+      "scale": 0.5,
+      "headroom": 0.012664749222065952,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 0.8988245989624106,
+      "oracle_j_per_token": 0.8874412108219277,
+      "prompts": 14
+    },
+    {
+      "scale": 1.0,
+      "headroom": 0.061639327714037906,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 0.9077345899231927,
+      "oracle_j_per_token": 0.8517824400575492,
+      "prompts": 14
+    },
+    {
+      "scale": 1.5,
+      "headroom": 0.1029289052804625,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 0.9275821974780489,
+      "oracle_j_per_token": 0.8321071773339875,
+      "prompts": 14
+    },
+    {
+      "scale": 2.0,
+      "headroom": 0.14762741368058918,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 0.9485455584653412,
+      "oracle_j_per_token": 0.8085142309108928,
+      "prompts": 14
+    },
+    {
+      "scale": 3.0,
+      "headroom": 0.1737429356335678,
+      "best_fixed": "d4_k1",
+      "best_fixed_j_per_token": 0.9568722413773046,
+      "oracle_j_per_token": 0.7906224491341398,
+      "prompts": 14
+    }
+  ],
+  "cost_map": [
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.001864003613238241
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.01850414774285425
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.012664749222065952
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.011881899585447497
+    },
+    {
+      "variance_scale": 0.5,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.027269010854278908
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.07124418669793187
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.061639327714037906
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.0448685227338077
+    },
+    {
+      "variance_scale": 1.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.07900406460569454
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.14528848198756816
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.14762741368058918
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.11070985196747218
+    },
+    {
+      "variance_scale": 2.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 0.25,
+      "headroom": 0.13640034376200016
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 0.5,
+      "headroom": 0.19350653799398232
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 1.0,
+      "headroom": 0.1737429356335678
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 2.0,
+      "headroom": 0.13780421043662172
+    },
+    {
+      "variance_scale": 3.0,
+      "draft_cost_scale": 4.0,
+      "headroom": 0.0
+    }
+  ],
+  "measured": {
+    "strategy": "per_prompt_crossfit",
+    "headroom": 0.04317636574693218,
+    "ci95": [
+      0.008665460233097333,
+      0.07420663980290187
+    ]
+  },
+  "input": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p4_sweep.json"
+}

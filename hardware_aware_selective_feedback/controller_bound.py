@@ -87,7 +87,7 @@ def main() -> None:
     args.output.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
 
     lines = ["# H4a: the most an online controller can gain, and what learning it costs", "",
-             f"T4 1B headroom run: {len(j_tok)} configurations; best fixed in hindsight `{best}`, "
+             f"Headroom run `{args.headroom_run.parent.name}`: {len(j_tok)} configurations; best fixed in hindsight `{best}`, "
              f"frozen `{frozen}`.", "", "| Ceiling | vs frozen | vs best fixed |", "|---|---:|---:|"]
     for k, v in ceilings.items():
         lines.append(f"| {k} | {v['vs_frozen']:.1%} | {v['vs_best_fixed']:.1%} |")

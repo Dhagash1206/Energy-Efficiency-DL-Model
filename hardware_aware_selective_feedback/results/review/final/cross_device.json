@@ -1,0 +1,504 @@
+{
+  "rule": "margin",
+  "devices": [
+    {
+      "device": "Tesla T4",
+      "folder": "D:\\SEM5\\Energy-Efficiency-DL-Model\\hardware_aware_selective_feedback\\results\\review\\t4",
+      "admissible": [
+        "d0_k0",
+        "d12_k1",
+        "d12_k2",
+        "d12_k3",
+        "d12_k4",
+        "d4_k1",
+        "d4_k2",
+        "d4_k3",
+        "d4_k4",
+        "d8_k1",
+        "d8_k2",
+        "d8_k3",
+        "d8_k4"
+      ],
+      "j_per_token": {
+        "d0_k0": 1.4521187781063265,
+        "d4_k1": 1.1382494178525226,
+        "d4_k2": 1.0555912654777304,
+        "d4_k3": 1.0508923421481269,
+        "d4_k4": 1.0814060194500337,
+        "d8_k1": 1.2348383060266361,
+        "d8_k2": 1.2069773633866692,
+        "d8_k3": 1.2197564973172368,
+        "d8_k4": 1.2526066909392866,
+        "d12_k1": 1.34307617370892,
+        "d12_k2": 1.3006309076682316,
+        "d12_k3": 1.3298236224049773,
+        "d12_k4": 1.3382379527813715
+      },
+      "latency_s_per_token": {
+        "d0_k0": 0.021210000123949548,
+        "d4_k1": 0.016659846519359114,
+        "d4_k2": 0.015563560270668398,
+        "d4_k3": 0.015546893211311514,
+        "d4_k4": 0.01592729945528723,
+        "d8_k1": 0.018076176397523312,
+        "d8_k2": 0.017863494113749302,
+        "d8_k3": 0.017951434419461294,
+        "d8_k4": 0.018482121588200656,
+        "d12_k1": 0.01962404971785152,
+        "d12_k2": 0.019129678011407292,
+        "d12_k3": 0.01947530896259851,
+        "d12_k4": 0.019679689555627475
+      },
+      "optimum": "d4_k3",
+      "optimum_bootstrap_share": 0.546,
+      "optimum_stable": false,
+      "ratio_to_ordinary": {
+        "ratio": 0.7236958560088111,
+        "ci95": [
+          0.6568895295284933,
+          0.8384199189767858
+        ]
+      },
+      "coefficients": {
+        "draft_layer_passes": 1.1395266484997724,
+        "verify_passes": 1.4640726157701822,
+        "draft_positions": 0.2328105111098887,
+        "prompt_tokens": -0.008418636849859662,
+        "intercept": 1.561372818526782
+      },
+      "cost_ratios": {
+        "draft_over_verify": 0.7783265913353069,
+        "position_over_verify": 0.15901568583564937
+      },
+      "alpha_by_depth": {
+        "4": 0.7882991441039825,
+        "8": 0.8653643017684898,
+        "12": 0.9404793609470132
+      },
+      "mean_tokens": 94.1734693877551,
+      "mean_prompt_tokens": 101.6734693877551,
+      "fastest_vs_greenest": {
+        "greenest": "d4_k3",
+        "fastest": "d4_k3",
+        "energy_penalty_of_fastest": 0.0,
+        "latency_penalty_of_greenest": 0.0
+      },
+      "calibrate_then_decide": {
+        "decision": "d4_k2",
+        "reason": "predicted saving 0.257, 95% CI [np.float64(0.17231964395967347), np.float64(0.30646890099932167)]",
+        "regret": 0.004471365087691526,
+        "within_2pct": true,
+        "calibration_energy_j": 3699.924066666667,
+        "sweep_energy_j": 48419.082629761906,
+        "calibration_share_of_sweep": 0.07641458420346905,
+        "break_even_tokens": 9516894.706785602
+      }
+    },
+    {
+      "device": "RTX 4060 Laptop",
+      "folder": "D:\\SEM5\\Energy-Efficiency-DL-Model\\hardware_aware_selective_feedback\\results\\review\\rtx4060",
+      "admissible": [
+        "d0_k0",
+        "d12_k1",
+        "d12_k2",
+        "d12_k3",
+        "d12_k4",
+        "d4_k1",
+        "d4_k2",
+        "d4_k3",
+        "d4_k4",
+        "d8_k1",
+        "d8_k2",
+        "d8_k3",
+        "d8_k4"
+      ],
+      "j_per_token": {
+        "d0_k0": 1.166852294875342,
+        "d4_k1": 0.8754596352485474,
+        "d4_k2": 0.8407543043643108,
+        "d4_k3": 0.8627802967563837,
+        "d4_k4": 0.8796810479375696,
+        "d8_k1": 0.9549330233535205,
+        "d8_k2": 0.977783300029717,
+        "d8_k3": 0.9821671598163689,
+        "d8_k4": 1.0229861815610688,
+        "d12_k1": 1.0517173096826422,
+        "d12_k2": 1.0850813535614374,
+        "d12_k3": 1.111617182616537,
+        "d12_k4": 1.0916191629007963
+      },
+      "latency_s_per_token": {
+        "d0_k0": 0.02378387164468872,
+        "d4_k1": 0.016377775507860803,
+        "d4_k2": 0.017803787928831086,
+        "d4_k3": 0.01611138862850773,
+        "d4_k4": 0.018061287264951528,
+        "d8_k1": 0.02073739297795467,
+        "d8_k2": 0.02064358698355736,
+        "d8_k3": 0.01959910042232249,
+        "d8_k4": 0.019656169014106037,
+        "d12_k1": 0.02148708791473713,
+        "d12_k2": 0.020521866186077285,
+        "d12_k3": 0.021918696537602558,
+        "d12_k4": 0.023005948494371545
+      },
+      "optimum": "d4_k2",
+      "optimum_bootstrap_share": 0.875,
+      "optimum_stable": true,
+      "ratio_to_ordinary": {
+        "ratio": 0.7205319028439078,
+        "ci95": [
+          0.6652956903009083,
+          0.8031159370290346
+        ]
+      },
+      "coefficients": {
+        "draft_layer_passes": 0.9258144597866103,
+        "verify_passes": 1.0743969659745538,
+        "draft_positions": 0.1790657689575782,
+        "prompt_tokens": 0.010189959826405026,
+        "intercept": 3.891604303873238
+      },
+      "cost_ratios": {
+        "draft_over_verify": 0.8617061375883831,
+        "position_over_verify": 0.16666630177529673
+      },
+      "alpha_by_depth": {
+        "4": 0.7835785458719515,
+        "8": 0.8633005763268294,
+        "12": 0.9393690093550718
+      },
+      "mean_tokens": 91.52631578947368,
+      "mean_prompt_tokens": 101.36315789473684,
+      "fastest_vs_greenest": {
+        "greenest": "d4_k2",
+        "fastest": "d4_k3",
+        "energy_penalty_of_fastest": 0.026197894292942836,
+        "latency_penalty_of_greenest": 0.10504366441318425
+      },
+      "calibrate_then_decide": {
+        "decision": "d0_k0",
+        "reason": "abstain: 95% CI of the saving [np.float64(-0.0272965674925032), np.float64(0.2975499923127938)] includes 0",
+        "regret": 0.3878635991731163,
+        "within_2pct": false,
+        "calibration_energy_j": 2997.610633333332,
+        "sweep_energy_j": 59679.97094047619,
+        "calibration_share_of_sweep": 0.05022808466718422,
+        "break_even_tokens": 173820.02329519237
+      }
+    },
+    {
+      "device": "Intel Arc iGPU",
+      "folder": "D:\\SEM5\\Energy-Efficiency-DL-Model\\hardware_aware_selective_feedback\\results\\review\\final_xpu",
+      "admissible": [
+        "d0_k0",
+        "d12_k1",
+        "d12_k2",
+        "d12_k3",
+        "d12_k4",
+        "d4_k1",
+        "d4_k2",
+        "d4_k3",
+        "d4_k4",
+        "d8_k2",
+        "d8_k3",
+        "d8_k4"
+      ],
+      "j_per_token": {
+        "d0_k0": 3.0049671301429566,
+        "d4_k1": 2.4517077224510313,
+        "d4_k2": 2.2481632364412736,
+        "d4_k3": 2.260378377897326,
+        "d4_k4": 2.563125162424501,
+        "d8_k1": 2.6404191174422094,
+        "d8_k2": 2.647951341899637,
+        "d8_k3": 2.750918054639004,
+        "d8_k4": 2.685983504915029,
+        "d12_k1": 2.930744505213094,
+        "d12_k2": 2.935755986133796,
+        "d12_k3": 3.0031446135545767,
+        "d12_k4": 3.0291368860873042
+      },
+      "latency_s_per_token": {
+        "d0_k0": 0.18208931460869465,
+        "d4_k1": 0.14841460486152117,
+        "d4_k2": 0.13626026748230322,
+        "d4_k3": 0.13704574732619265,
+        "d4_k4": 0.1552976420165151,
+        "d8_k1": 0.1601203029360519,
+        "d8_k2": 0.16055278352476027,
+        "d8_k3": 0.16672217631394748,
+        "d8_k4": 0.16282500286126977,
+        "d12_k1": 0.17749695330243104,
+        "d12_k2": 0.17770763590410193,
+        "d12_k3": 0.18214403238702392,
+        "d12_k4": 0.18374616942028482
+      },
+      "optimum": "d4_k2",
+      "optimum_bootstrap_share": 0.615,
+      "optimum_stable": true,
+      "ratio_to_ordinary": {
+        "ratio": 0.7481490276182557,
+        "ci95": [
+          0.7151493614745181,
+          0.8147200797077958
+        ]
+      },
+      "coefficients": {
+        "draft_layer_passes": 2.7297665143554664,
+        "verify_passes": 3.01714201356855,
+        "draft_positions": 0.5882133788229909,
+        "prompt_tokens": -0.05075280440683616,
+        "intercept": 5.185360567082516
+      },
+      "cost_ratios": {
+        "draft_over_verify": 0.9047524120771538,
+        "position_over_verify": 0.19495714029293454
+      },
+      "alpha_by_depth": {
+        "4": 0.8122792341746522,
+        "8": 0.9015757403287542,
+        "12": 0.9447571350100912
+      },
+      "mean_tokens": 103.87261146496816,
+      "mean_prompt_tokens": 102.51592356687898,
+      "fastest_vs_greenest": {
+        "greenest": "d4_k2",
+        "fastest": "d4_k2",
+        "energy_penalty_of_fastest": 0.0,
+        "latency_penalty_of_greenest": 0.0
+      },
+      "calibrate_then_decide": {
+        "decision": "d0_k0",
+        "reason": "ordinary decoding is predicted cheapest among admissible configs",
+        "regret": 0.3366320921160799,
+        "within_2pct": false,
+        "calibration_energy_j": 6844.272284995199,
+        "sweep_energy_j": 117560.39511201839,
+        "calibration_share_of_sweep": 0.05821920110487531,
+        "break_even_tokens": 146294.33562436886
+      }
+    },
+    {
+      "device": "Intel Core Ultra CPU",
+      "folder": "D:\\SEM5\\Energy-Efficiency-DL-Model\\hardware_aware_selective_feedback\\results\\review\\final_cpu",
+      "admissible": [
+        "d0_k0",
+        "d12_k3",
+        "d4_k1",
+        "d4_k2",
+        "d4_k3",
+        "d8_k1",
+        "d8_k2"
+      ],
+      "j_per_token": {
+        "d0_k0": 3.868822759403226,
+        "d4_k1": 4.144412888443548,
+        "d4_k2": 3.8821728225774192,
+        "d4_k3": 3.8516404368241934,
+        "d8_k1": 4.1818778750032255,
+        "d8_k2": 4.1216770241951615,
+        "d12_k3": 4.259751344085484
+      },
+      "latency_s_per_token": {
+        "d0_k0": 0.2389477529569738,
+        "d4_k1": 0.2565521755376164,
+        "d4_k2": 0.238144584005372,
+        "d4_k3": 0.23715141223121503,
+        "d8_k1": 0.25657535766125267,
+        "d8_k2": 0.25270726075265676,
+        "d12_k3": 0.26238167244626176
+      },
+      "optimum": "d4_k3",
+      "optimum_bootstrap_share": 0.413,
+      "optimum_stable": false,
+      "ratio_to_ordinary": {
+        "ratio": 0.9955587723585242,
+        "ci95": [
+          0.9084186734490218,
+          1.0957355333854792
+        ]
+      },
+      "coefficients": {
+        "draft_layer_passes": 2.2592620188649226,
+        "verify_passes": 3.644153398265807,
+        "draft_positions": 1.4626419251188834,
+        "prompt_tokens": 0.2908524381622466,
+        "intercept": 3.022665510803455
+      },
+      "cost_ratios": {
+        "draft_over_verify": 0.619968967261386,
+        "position_over_verify": 0.40136672781528093
+      },
+      "alpha_by_depth": {
+        "4": 0.7253174149473094,
+        "8": 0.8144052213327534,
+        "12": 0.8864556544801606
+      },
+      "mean_tokens": 62.0,
+      "mean_prompt_tokens": 86.33333333333333,
+      "fastest_vs_greenest": {
+        "greenest": "d4_k3",
+        "fastest": "d4_k3",
+        "energy_penalty_of_fastest": 0.0,
+        "latency_penalty_of_greenest": 0.0
+      },
+      "calibrate_then_decide": {
+        "decision": "d0_k0",
+        "reason": "abstain: 95% CI of the saving [np.float64(-0.020015279782804374), np.float64(0.08814676869170757)] includes 0",
+        "regret": 0.004461040136238603,
+        "within_2pct": true,
+        "calibration_energy_j": 8765.184916000799,
+        "sweep_energy_j": 21062.904231996,
+        "calibration_share_of_sweep": 0.41614322599852493,
+        "break_even_tokens": 715719.2666724877
+      }
+    }
+  ],
+  "cross_regret": {
+    "Tesla T4": {
+      "Tesla T4": 0.0,
+      "RTX 4060 Laptop": 0.026197894292942836,
+      "Intel Arc iGPU": 0.005433387246109644,
+      "Intel Core Ultra CPU": 0.0
+    },
+    "RTX 4060 Laptop": {
+      "Tesla T4": 0.004471365087691526,
+      "RTX 4060 Laptop": 0.0,
+      "Intel Arc iGPU": 0.0,
+      "Intel Core Ultra CPU": 0.007927112162733563
+    },
+    "Intel Arc iGPU": {
+      "Tesla T4": 0.004471365087691526,
+      "RTX 4060 Laptop": 0.0,
+      "Intel Arc iGPU": 0.0,
+      "Intel Core Ultra CPU": 0.007927112162733563
+    },
+    "Intel Core Ultra CPU": {
+      "Tesla T4": 0.0,
+      "RTX 4060 Laptop": 0.026197894292942836,
+      "Intel Arc iGPU": 0.005433387246109644,
+      "Intel Core Ultra CPU": 0.0
+    }
+  },
+  "transfer": {
+    "Tesla T4": {
+      "predicted_optimum": "d4_k2",
+      "measured_optimum": "d4_k3",
+      "regret": 0.004471365087691526
+    },
+    "RTX 4060 Laptop": {
+      "predicted_optimum": "d4_k2",
+      "measured_optimum": "d4_k2",
+      "regret": 0.0
+    },
+    "Intel Arc iGPU": {
+      "predicted_optimum": "d4_k2",
+      "measured_optimum": "d4_k2",
+      "regret": 0.0
+    },
+    "Intel Core Ultra CPU": {
+      "predicted_optimum": "d4_k2",
+      "measured_optimum": "d4_k3",
+      "regret": 0.007927112162733563
+    }
+  },
+  "carbon": {
+    "Tesla T4": {
+      "saved_wh_per_million_tokens": 111.45178776616656,
+      "saved_g_co2_per_million_tokens": {
+        "low-carbon grid (100)": 11.145178776616655,
+        "EU average (250)": 27.86294694154164,
+        "world average (480)": 53.49685812775995,
+        "coal-heavy grid (700)": 78.0162514363166
+      }
+    },
+    "RTX 4060 Laptop": {
+      "saved_wh_per_million_tokens": 90.5827751419531,
+      "saved_g_co2_per_million_tokens": {
+        "low-carbon grid (100)": 9.05827751419531,
+        "EU average (250)": 22.645693785488277,
+        "world average (480)": 43.479732068137494,
+        "coal-heavy grid (700)": 63.407942599367175
+      }
+    },
+    "Intel Arc iGPU": {
+      "saved_wh_per_million_tokens": 210.22330380602307,
+      "saved_g_co2_per_million_tokens": {
+        "low-carbon grid (100)": 21.022330380602305,
+        "EU average (250)": 52.55582595150577,
+        "world average (480)": 100.90718582689107,
+        "coal-heavy grid (700)": 147.15631266421613
+      }
+    },
+    "Intel Core Ultra CPU": {
+      "saved_wh_per_million_tokens": 4.772867383064558,
+      "saved_g_co2_per_million_tokens": {
+        "low-carbon grid (100)": 0.47728673830645574,
+        "EU average (250)": 1.1932168457661394,
+        "world average (480)": 2.290976343870988,
+        "coal-heavy grid (700)": 3.3410071681451905
+      }
+    }
+  },
+  "hypotheses": {
+    "H1_optimum_differs": {
+      "confirmed": false,
+      "optima": {
+        "Tesla T4": "d4_k3",
+        "RTX 4060 Laptop": "d4_k2",
+        "Intel Arc iGPU": "d4_k2",
+        "Intel Core Ultra CPU": "d4_k3"
+      },
+      "stable_devices": [
+        "RTX 4060 Laptop",
+        "Intel Arc iGPU"
+      ]
+    },
+    "H2_saves_somewhere": {
+      "confirmed": true,
+      "devices": [
+        "Tesla T4",
+        "RTX 4060 Laptop",
+        "Intel Arc iGPU"
+      ],
+      "note": "unadjusted bootstrap CI; Holm-adjusted test in review_analysis"
+    },
+    "H3_calibrate_then_decide": {
+      "confirmed": false,
+      "within_2pct": 2,
+      "devices": 4
+    },
+    "H7_transfer": {
+      "confirmed": true,
+      "by_device": {
+        "Tesla T4": {
+          "predicted_optimum": "d4_k2",
+          "measured_optimum": "d4_k3",
+          "regret": 0.004471365087691526
+        },
+        "RTX 4060 Laptop": {
+          "predicted_optimum": "d4_k2",
+          "measured_optimum": "d4_k2",
+          "regret": 0.0
+        },
+        "Intel Arc iGPU": {
+          "predicted_optimum": "d4_k2",
+          "measured_optimum": "d4_k2",
+          "regret": 0.0
+        },
+        "Intel Core Ultra CPU": {
+          "predicted_optimum": "d4_k2",
+          "measured_optimum": "d4_k3",
+          "regret": 0.007927112162733563
+        }
+      }
+    }
+  },
+  "grid_g_per_kwh": {
+    "low-carbon grid (100)": 100.0,
+    "EU average (250)": 250.0,
+    "world average (480)": 480.0,
+    "coal-heavy grid (700)": 700.0
+  }
+}

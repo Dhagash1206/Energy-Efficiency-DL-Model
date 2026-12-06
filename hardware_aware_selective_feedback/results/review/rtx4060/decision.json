@@ -1,0 +1,72 @@
+{
+  "decision": "d0_k0",
+  "reason": "abstain: 95% CI of the saving [np.float64(-0.0272965674925032), np.float64(0.2975499923127938)] includes 0",
+  "candidate": "d4_k3",
+  "candidate_predicted_saving": 0.26609523584726136,
+  "saving_ci95": [
+    -0.0272965674925032,
+    0.2975499923127938
+  ],
+  "bootstraps_used": 500,
+  "excluded_inadmissible": [
+    "d4_k2",
+    "d4_k4",
+    "d4_k1",
+    "d8_k2",
+    "d8_k1",
+    "d8_k3",
+    "d12_k2",
+    "d12_k1",
+    "d12_k3",
+    "d8_k4",
+    "d12_k4"
+  ],
+  "calibration_prompts": [
+    "HumanEval/3",
+    "HumanEval/36",
+    "HumanEval/50",
+    "gsm8k-train-4730",
+    "gsm8k-train-6069",
+    "gsm8k-train-6323"
+  ],
+  "calibration_energy_j": 2997.610633333332,
+  "calibration_time_s": 62.79408923833884,
+  "prediction": {
+    "coefficients": {
+      "draft_layer_passes": 1.008648979560882,
+      "verify_passes": 1.1196652711935262,
+      "draft_positions": 0.1150820971422503,
+      "prompt_tokens": 0.001320292052285319,
+      "intercept": 2.77248560614822
+    },
+    "alpha_by_depth": {
+      "4": 0.7499396841031944,
+      "8": 0.8095186984900813,
+      "12": 0.9318809497201022
+    },
+    "predicted_j_per_token": {
+      "d4_k1": 0.884474735758528,
+      "d4_k2": 0.8366314033098688,
+      "d4_k3": 0.84725494965747,
+      "d4_k4": 0.8833993219828835,
+      "d8_k1": 0.9958515553652186,
+      "d8_k2": 0.9916316113450245,
+      "d8_k3": 1.0289576171515664,
+      "d8_k4": 1.08515488785706,
+      "d12_k1": 1.0655058009459062,
+      "d12_k2": 1.0571090857776733,
+      "d12_k3": 1.0693693999327154,
+      "d12_k4": 1.0903069289618779,
+      "d0_k0": 1.1544480851484717
+    },
+    "predicted_best": "d4_k2",
+    "calibration_energy_j": 2997.610633333332,
+    "calibration_time_s": 62.79408923833884,
+    "calibration_requests": 31
+  },
+  "device": "RTX 4060 Laptop",
+  "micro_report": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\micro_raw.json",
+  "micro_report_sha256": "1a7f3f675d3a94d3e2a23f2722c9c595cd838c6b10ae8c1f8f1e12760698af47",
+  "decided_at_utc": "2026-12-06T06:51:00+00:00",
+  "rule": "analysis_plan.md section 5"
+}

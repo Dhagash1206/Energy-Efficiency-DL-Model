@@ -29,7 +29,7 @@ from hardware_aware_selective_feedback import decide, phase0
 
 ROOT = Path(__file__).resolve().parent / "results" / "review"
 DEVICES = [("Tesla T4", "t4"), ("Intel Arc iGPU", "final_xpu"), ("Intel Core Ultra CPU", "final_cpu"),
-           ("RTX 3050 Laptop", "rtx3050"), ("RTX 4050 Laptop", "rtx4050")]
+           ("RTX 3050 Laptop", "rtx3050"), ("RTX 4060 Laptop", "rtx4060")]
 HORIZONS = (10, 100, 1000, 10000)
 
 

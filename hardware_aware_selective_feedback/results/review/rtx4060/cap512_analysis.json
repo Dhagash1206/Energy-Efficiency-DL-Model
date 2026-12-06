@@ -1,0 +1,167 @@
+{
+  "token_cap": 512,
+  "energy_key": "dynamic_energy_j",
+  "comparisons": [
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 60,
+      "ratio": 0.7548227110386793,
+      "saving": 0.24517728896132074,
+      "ci95": [
+        0.7053002868783965,
+        0.8337929262567094
+      ],
+      "ci90": [
+        0.7124499782358357,
+        0.8186508438811367
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 51,
+      "ratio": 0.8922909813035874,
+      "saving": 0.10770901869641258,
+      "ci95": [
+        0.8541521900551228,
+        0.9340449027634462
+      ],
+      "ci90": [
+        0.8603744767406998,
+        0.927108549685476
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 30,
+      "ratio": 0.7872189065189228,
+      "saving": 0.2127810934810772,
+      "ci95": [
+        0.7154369241744417,
+        0.9086217983377216
+      ],
+      "ci90": [
+        0.7246941946130009,
+        0.8869671530091562
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "gsm8k",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 27,
+      "ratio": 0.908321663147906,
+      "saving": 0.09167833685209403,
+      "ci95": [
+        0.8553655602345337,
+        0.961254329443429
+      ],
+      "ci90": [
+        0.8638470417221406,
+        0.9534622749133986
+      ],
+      "p_bootstrap": 0.0025,
+      "verdict": "candidate better",
+      "dataset": "gsm8k",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 30,
+      "ratio": 0.7137546006594466,
+      "saving": 0.2862453993405534,
+      "ci95": [
+        0.6645188996617617,
+        0.8268937852153307
+      ],
+      "ci90": [
+        0.6712068505356743,
+        0.7935552636006433
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 24,
+      "ratio": 0.8663436070060015,
+      "saving": 0.13365639299399845,
+      "ci95": [
+        0.8220300448325183,
+        0.9309961888077904
+      ],
+      "ci90": [
+        0.8276968339125254,
+        0.9182757731237131
+      ],
+      "p_bootstrap": 0.001,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "no_cap"
+    }
+  ],
+  "by_policy": {
+    "d0_k0": {
+      "requests": 60,
+      "capped": 9,
+      "greedy_mismatches": 3,
+      "j_per_token": 0.778291485630402,
+      "capped_by_dataset": {
+        "gsm8k": 3,
+        "humaneval": 6
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 105.26666666666667,
+        "humaneval": 142.53333333333333
+      },
+      "gsm8k_accuracy": 0.06666666666666667,
+      "gsm8k_scored": 30
+    },
+    "d4_k2": {
+      "requests": 60,
+      "capped": 8,
+      "greedy_mismatches": 2,
+      "j_per_token": 0.5874720891618613,
+      "capped_by_dataset": {
+        "gsm8k": 3,
+        "humaneval": 5
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 105.96666666666667,
+        "humaneval": 125.83333333333333
+      },
+      "gsm8k_accuracy": 0.06666666666666667,
+      "gsm8k_scored": 30
+    }
+  },
+  "sp_leading_space_restored": false
+}

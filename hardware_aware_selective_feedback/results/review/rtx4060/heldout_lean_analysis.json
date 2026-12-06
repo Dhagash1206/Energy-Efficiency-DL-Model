@@ -1,0 +1,167 @@
+{
+  "token_cap": 256,
+  "energy_key": "dynamic_energy_j",
+  "comparisons": [
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 60,
+      "ratio": 0.846247170858568,
+      "saving": 0.15375282914143196,
+      "ci95": [
+        0.7958487133042613,
+        0.9134126047934974
+      ],
+      "ci90": [
+        0.8032635508400808,
+        0.9006730936254753
+      ],
+      "p_bootstrap": 0.0,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 51,
+      "ratio": 0.9357753314805657,
+      "saving": 0.06422466851943431,
+      "ci95": [
+        0.8868614395746401,
+        0.9829957902997501
+      ],
+      "ci90": [
+        0.8958248211432901,
+        0.9762919296852202
+      ],
+      "p_bootstrap": 0.005,
+      "verdict": "candidate better",
+      "dataset": "all",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 30,
+      "ratio": 0.8625066860652845,
+      "saving": 0.13749331393471553,
+      "ci95": [
+        0.7994704215462386,
+        0.9451370300674778
+      ],
+      "ci90": [
+        0.8082657836709525,
+        0.9311124630838282
+      ],
+      "p_bootstrap": 0.0015,
+      "verdict": "candidate better",
+      "dataset": "gsm8k",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 27,
+      "ratio": 0.9309346466628952,
+      "saving": 0.06906535333710484,
+      "ci95": [
+        0.865745486281092,
+        0.996360247004157
+      ],
+      "ci90": [
+        0.8759677420054623,
+        0.98726954764206
+      ],
+      "p_bootstrap": 0.0385,
+      "verdict": "candidate better",
+      "dataset": "gsm8k",
+      "view": "no_cap"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": false,
+      "prompts": 30,
+      "ratio": 0.820935218431867,
+      "saving": 0.179064781568133,
+      "ci95": [
+        0.7529478854764075,
+        0.9300638176512036
+      ],
+      "ci90": [
+        0.7631191585688077,
+        0.9070614767499239
+      ],
+      "p_bootstrap": 0.0035,
+      "verdict": "candidate better",
+      "dataset": "humaneval",
+      "view": "all_runs"
+    },
+    {
+      "candidate": "d4_k2",
+      "baseline": "d0_k0",
+      "energy": "dynamic_energy_j",
+      "exclude_capped": true,
+      "prompts": 24,
+      "ratio": 0.9448279902726473,
+      "saving": 0.0551720097273527,
+      "ci95": [
+        0.8755068395934565,
+        1.0207870988751426
+      ],
+      "ci90": [
+        0.8863160616734358,
+        1.0087269994063515
+      ],
+      "p_bootstrap": 0.1585,
+      "verdict": "inconclusive",
+      "dataset": "humaneval",
+      "view": "no_cap"
+    }
+  ],
+  "by_policy": {
+    "d0_k0": {
+      "requests": 60,
+      "capped": 9,
+      "greedy_mismatches": 0,
+      "j_per_token": 0.675146515689627,
+      "capped_by_dataset": {
+        "gsm8k": 3,
+        "humaneval": 6
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 81.06666666666666,
+        "humaneval": 91.33333333333333
+      },
+      "gsm8k_accuracy": 0.06666666666666667,
+      "gsm8k_scored": 30
+    },
+    "d4_k2": {
+      "requests": 60,
+      "capped": 8,
+      "greedy_mismatches": 2,
+      "j_per_token": 0.5713408288173667,
+      "capped_by_dataset": {
+        "gsm8k": 3,
+        "humaneval": 5
+      },
+      "mean_tokens_by_dataset": {
+        "gsm8k": 80.36666666666666,
+        "humaneval": 83.16666666666667
+      },
+      "gsm8k_accuracy": 0.06666666666666667,
+      "gsm8k_scored": 30
+    }
+  },
+  "sp_leading_space_restored": false
+}

@@ -1,0 +1,1799 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206121829
+Username: LAPTOP-DAE09UR4\Lenovo
+RunAs User: LAPTOP-DAE09UR4\Lenovo
+Configuration Name: 
+Machine: LAPTOP-DAE09UR4 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAdABvAHAAJwAKACQAbABvAGcAIAA9ACAAJwBDADoAXABVAHMAZQByAHMAXABMAGUAbgBvAHYAbwBcAEQAZQBzAGsAdABvAHAAXABFAG4AZQByAGcAeQAtAEUAZgBmAGkAYwBpAGUAbgBjAHkALQBEAEwALQBNAG8AZABlAGwAXAAuAHQAbQBwAFwAcgB0AHgANAAwADYAMAAtAGwAYQB1AG4AYwBoAC4AbABvAGcAJwAKAHQAcgB5ACAAewAKACAAIAAgACAAUwBlAHQALQBMAG8AYwBhAHQAaQBvAG4AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAQwA6AFwAVQBzAGUAcgBzAFwATABlAG4AbwB2AG8AXABEAGUAcwBrAHQAbwBwAFwARQBuAGUAcgBnAHkALQBFAGYAZgBpAGMAaQBlAG4AYwB5AC0ARABMAC0ATQBvAGQAZQBsAFwALgB0AG0AcABcAHIAZQB2AGkAZQB3AF8AZgBpAHgAZQBzACcACgAgACAAIAAgACcAUwB0AGEAcgB0AGkAbgBnACAAUgBUAFgAIAA0ADAANgAwACAAdABlAGEAbQAgAGIAZQBuAGMAaABtAGEAcgBrACcAIAB8ACAATwB1AHQALQBGAGkAbABlACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAGwAbwBnACAALQBFAG4AYwBvAGQAaQBuAGcAIAB1AHQAZgA4AAoAIAAgACAAIAAmACAALgBcAHMAYwByAGkAcAB0AHMAXAByAGUAdgBpAGUAdwBfAHIAdQBuAHMALgBwAHMAMQAgAC0AUwB0AGEAZwBlACAAdABlAGEAbQAgAC0ARABlAHYAaQBjAGUAIABjAHUAZABhACAALQBUAGEAZwAgAHIAdAB4ADQAMAA2ADAAIAAtAEwAYQBiAGUAbAAgACcAUgBUAFgAIAA0ADAANgAwACAATABhAHAAdABvAHAAJwAgAC0AUAB5AHQAaABvAG4AIAAnAC4AXAAuAHYAZQBuAHYAXABTAGMAcgBpAHAAdABzAFwAcAB5AHQAaABvAG4ALgBlAHgAZQAnACAAKgA+AD4AIAAkAGwAbwBnAAoAfQAgAGMAYQB0AGMAaAAgAHsACgAgACAAIAAgACQAXwAgAHwAIABPAHUAdAAtAFMAdAByAGkAbgBnACAAfAAgAE8AdQB0AC0ARgBpAGwAZQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABsAG8AZwAgAC0AQQBwAHAAZQBuAGQAIAAtAEUAbgBjAG8AZABpAG4AZwAgAHUAdABmADgACgAgACAAIAAgAGUAeABpAHQAIAAxAAoAfQA=
+Process ID: 25364
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Pre-flight checks
+>> python -c import torch, os
+assert torch.cuda.is_available(), 'CUDA not available: update the NVIDIA driver and rerun setup_cuda_3050.ps1'
+print('GPU:', torch.cuda.get_device_name(0))
+from huggingface_hub import hf_hub_download
+from hardware_aware_selective_feedback.run import MODEL, REVISION
+hf_hub_download(MODEL, 'config.json', revision=REVISION)
+print('Hugging Face access ok:', MODEL)
+PS>TerminatingError(python.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: W1206 12:18:36.178000 19308 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs."
+>> TerminatingError(python.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: W1206 12:18:36.178000 19308 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs."
+>> TerminatingError(python.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: W1206 12:18:36.178000 19308 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs."
+**********************
+Windows PowerShell transcript end
+End time: 20261206121836
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206121852
+Username: LAPTOP-DAE09UR4\Lenovo
+RunAs User: LAPTOP-DAE09UR4\Lenovo
+Configuration Name: 
+Machine: LAPTOP-DAE09UR4 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAdABvAHAAJwAKACQAbABvAGcAIAA9ACAAJwBDADoAXABVAHMAZQByAHMAXABMAGUAbgBvAHYAbwBcAEQAZQBzAGsAdABvAHAAXABFAG4AZQByAGcAeQAtAEUAZgBmAGkAYwBpAGUAbgBjAHkALQBEAEwALQBNAG8AZABlAGwAXAAuAHQAbQBwAFwAcgB0AHgANAAwADYAMAAtAGwAYQB1AG4AYwBoAC4AbABvAGcAJwAKAHQAcgB5ACAAewAKACAAIAAgACAAUwBlAHQALQBMAG8AYwBhAHQAaQBvAG4AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAQwA6AFwAVQBzAGUAcgBzAFwATABlAG4AbwB2AG8AXABEAGUAcwBrAHQAbwBwAFwARQBuAGUAcgBnAHkALQBFAGYAZgBpAGMAaQBlAG4AYwB5AC0ARABMAC0ATQBvAGQAZQBsAFwALgB0AG0AcABcAHIAZQB2AGkAZQB3AF8AZgBpAHgAZQBzACcACgAgACAAIAAgACcAUwB0AGEAcgB0AGkAbgBnACAAUgBUAFgAIAA0ADAANgAwACAAdABlAGEAbQAgAGIAZQBuAGMAaABtAGEAcgBrACcAIAB8ACAATwB1AHQALQBGAGkAbABlACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAGwAbwBnACAALQBFAG4AYwBvAGQAaQBuAGcAIAB1AG4AaQBjAG8AZABlAAoAIAAgACAAIAAmACAALgBcAHMAYwByAGkAcAB0AHMAXAByAGUAdgBpAGUAdwBfAHIAdQBuAHMALgBwAHMAMQAgAC0AUwB0AGEAZwBlACAAdABlAGEAbQAgAC0ARABlAHYAaQBjAGUAIABjAHUAZABhACAALQBUAGEAZwAgAHIAdAB4ADQAMAA2ADAAIAAtAEwAYQBiAGUAbAAgACcAUgBUAFgAIAA0ADAANgAwACAATABhAHAAdABvAHAAJwAgAC0AUAB5AHQAaABvAG4AIAAnAC4AXAAuAHYAZQBuAHYAXABTAGMAcgBpAHAAdABzAFwAcAB5AHQAaABvAG4ALgBlAHgAZQAnAAoAfQAgAGMAYQB0AGMAaAAgAHsACgAgACAAIAAgACQAXwAgAHwAIABPAHUAdAAtAFMAdAByAGkAbgBnACAAfAAgAE8AdQB0AC0ARgBpAGwAZQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABsAG8AZwAgAC0AQQBwAHAAZQBuAGQAIAAtAEUAbgBjAG8AZABpAG4AZwAgAHUAbgBpAGMAbwBkAGUACgAgACAAIAAgAGUAeABpAHQAIAAxAAoAfQA=
+Process ID: 27308
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Pre-flight checks
+>> python -c import torch, os
+assert torch.cuda.is_available(), 'CUDA not available: update the NVIDIA driver and rerun setup_cuda_3050.ps1'
+print('GPU:', torch.cuda.get_device_name(0))
+from huggingface_hub import hf_hub_download
+from hardware_aware_selective_feedback.run import MODEL, REVISION
+hf_hub_download(MODEL, 'config.json', revision=REVISION)
+print('Hugging Face access ok:', MODEL)
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+W1206 12:18:58.431000 4932 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+are currently not supported in Windows or MacOs.
+Hugging Face access ok: facebook/layerskip-llama3.2-1B
+== [12:18] stage probe
+>> python -c from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('g
+sm8k','test'); source_file('humaneval'); print('datasets cached')
+W1206 12:19:05.963000 3528 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+are currently not supported in Windows or MacOs.
+datasets cached
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+== [12:19] stage micro
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+>> python -m hardware_aware_selective_feedback.micro_calibrate --split-config configs\review_heldout.json --prompts 6 --
+tokens 256 --task-stops --min-measure-seconds 1.0 --output hardware_aware_selective_feedback\results\review\rtx4060\micr
+o.json --device cuda --precision fp16 --energy-source nvml --cpu-energy-source emi
+W1206 12:19:24.185000 30728 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 54.97it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\micro.json", "predicted_best": "d4_k2"}
+== [12:20] stage decide
+>> python -m hardware_aware_selective_feedback.decide --micro hardware_aware_selective_feedback\results\review\rtx4060\m
+icro_raw.json --device-label RTX 4060 Laptop --output hardware_aware_selective_feedback\results\review\rtx4060\decision.
+json
+{"device": "RTX 4060 Laptop", "decision": "d0_k0", "reason": "abstain: 95% CI of the saving [np.float64(-0.0272965674925
+032), np.float64(0.2975499923127938)] includes 0"}
+[review_fixes 723cbe6] Pre-registered decision for RTX 4060 Laptop (rtx4060)
+ 3 files changed, 1532 insertions(+)
+ create mode 100644 hardware_aware_selective_feedback/results/review/rtx4060/decision.json
+ create mode 100644 hardware_aware_selective_feedback/results/review/rtx4060/micro.json
+ create mode 100644 hardware_aware_selective_feedback/results/review/rtx4060/micro_raw.json
+Decision committed as 723cbe67a07da1d10409164fdb3c7c2c1ca977a1
+== [12:21] stage sweep
+>> python -m hardware_aware_selective_feedback.baseline_selection --split-config configs\review_heldout.json --tokens 25
+6 --repeats 3 --task-stops --min-measure-seconds 1.0 --output-frozen hardware_aware_selective_feedback\results\review\rt
+x4060\frozen_fixed_baseline.json --output-report hardware_aware_selective_feedback\results\review\rtx4060\p4_sweep.json
+--device cuda --precision fp16 --energy-source nvml
+W1206 12:21:09.202000 17676 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 60.76it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+{"frozen_output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\frozen_fixed_baseline.json", "report_out
+put": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p4_sweep.json", "winner": {"depth": 4, "draft_length
+": 3, "name": "fixed_d4_k3", "metric_value": 0.8627802967563837}}
+== [12:45] stage freeze
+>> python -m hardware_aware_selective_feedback.exactness_margins --sweep hardware_aware_selective_feedback\results\revie
+w\rtx4060\p4_sweep.json --device cuda --fp32-device cpu --output hardware_aware_selective_feedback\results\review\rtx406
+0\margins.json
+W1206 12:45:48.614000 30752 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 53.40it/s]
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:04<00:00, 35.61it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+{"config": "d0_k0", "depth": 0, "draft_length": 0, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d0_k0", "depth": 0, "draft_length": 0, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repeat
+s": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative",
+"divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": fal
+se}
+{"config": "d12_k1", "depth": 12, "draft_length": 1, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats"
+: 3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "d
+ivergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d12_k1", "depth": 12, "draft_length": 1, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repe
+ats": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "f
+p16_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative"
+, "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": f
+alse}
+{"config": "d12_k2", "depth": 12, "draft_length": 2, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats"
+: 3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "d
+ivergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d12_k2", "depth": 12, "draft_length": 2, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repe
+ats": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "f
+p16_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative"
+, "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": f
+alse}
+{"config": "d12_k3", "depth": 12, "draft_length": 3, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats"
+: 3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "d
+ivergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d12_k3", "depth": 12, "draft_length": 3, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repe
+ats": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "f
+p16_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative"
+, "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": f
+alse}
+{"config": "d12_k4", "depth": 12, "draft_length": 4, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats"
+: 3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "d
+ivergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d12_k4", "depth": 12, "draft_length": 4, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repe
+ats": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "f
+p16_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative"
+, "divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": f
+alse}
+{"config": "d4_k1", "depth": 4, "draft_length": 1, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d4_k2", "depth": 4, "draft_length": 2, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d8_k1", "depth": 8, "draft_length": 1, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d8_k1", "depth": 8, "draft_length": 1, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repeat
+s": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative",
+"divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": fal
+se}
+{"config": "d8_k2", "depth": 8, "draft_length": 2, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d8_k2", "depth": 8, "draft_length": 2, "model_k": false, "prompt_id": "gsm8k-train-6980", "mismatched_repeat
+s": 3, "repeats": 3, "reproduced": true, "divergence_index": 18, "reference_token": 527, "speculative_token": 1541, "fp1
+6_top2_margin": 0.0, "fp32_top2_margin": 0.0069255828857421875, "fp32_argmax": 1541, "fp32_agrees_with": "speculative",
+"divergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": fal
+se}
+{"config": "d8_k3", "depth": 8, "draft_length": 3, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"config": "d8_k4", "depth": 8, "draft_length": 4, "model_k": false, "prompt_id": "HumanEval/50", "mismatched_repeats":
+3, "repeats": 3, "reproduced": true, "divergence_index": 22, "reference_token": 45751, "speculative_token": 2608, "fp16_
+top2_margin": 0.0, "fp32_top2_margin": 0.001316070556640625, "fp32_argmax": 45751, "fp32_agrees_with": "reference", "div
+ergence_kind": "token", "explained_by_near_tie": true, "exact_in_fp32": true, "fp32_greedy_equals_sweep_greedy": true}
+{"pairs": 18, "reproduced": 18, "explained_by_near_tie": 18, "exact_in_fp32": 18}
+>> python -m hardware_aware_selective_feedback.phase0 --sweep hardware_aware_selective_feedback\results\review\rtx4060\p
+4_sweep.json --margins hardware_aware_selective_feedback\results\review\rtx4060\margins.json --rule margin --write-froze
+n hardware_aware_selective_feedback\results\review\rtx4060\frozen_primary.json --title Phase 0: RTX 4060 Laptop sweep --
+output hardware_aware_selective_feedback\results\review\rtx4060\phase0.json --micro hardware_aware_selective_feedback\re
+sults\review\rtx4060\micro_raw.json
+# Phase 0: RTX 4060 Laptop sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k2 | 0.8408 | 0.721 (0.665-0.803) | 0.0178 | 3 | HumanEval/50 |
+| d4_k3 | 0.8628 | 0.739 (0.673-0.850) | 0.0161 | 0 | - |
+| d4_k1 | 0.8755 | 0.750 (0.713-0.806) | 0.0164 | 3 | HumanEval/50 |
+| d4_k4 | 0.8797 | 0.754 (0.671-0.905) | 0.0181 | 0 | - |
+| d8_k1 | 0.9549 | 0.818 (0.790-0.856) | 0.0207 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k2 | 0.9778 | 0.838 (0.800-0.897) | 0.0206 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k3 | 0.9822 | 0.842 (0.796-0.919) | 0.0196 | 3 | HumanEval/50 |
+| d8_k4 | 1.0230 | 0.877 (0.810-0.998) | 0.0197 | 3 | HumanEval/50 |
+| d12_k1 | 1.0517 | 0.901 (0.883-0.922) | 0.0215 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.0851 | 0.930 (0.901-0.971) | 0.0205 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k4 | 1.0916 | 0.936 (0.885-1.002) | 0.0230 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k3 | 1.1116 | 0.953 (0.903-1.015) | 0.0219 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d0_k0 | 1.1669 | 1.000 (1.000-1.000) | 0.0238 | 6 | HumanEval/50, gsm8k-train-6980 |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d0_k0 | HumanEval/50 | 3/3 | yes |
+| d0_k0 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k1 | HumanEval/50 | 3/3 | yes |
+| d12_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k2 | HumanEval/50 | 3/3 | yes |
+| d12_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k3 | HumanEval/50 | 3/3 | yes |
+| d12_k3 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k4 | HumanEval/50 | 3/3 | yes |
+| d12_k4 | gsm8k-train-6980 | 3/3 | yes |
+| d4_k1 | HumanEval/50 | 3/3 | yes |
+| d4_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k3 | HumanEval/50 | 3/3 | yes |
+| d8_k4 | HumanEval/50 | 3/3 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.57) | d4_k3 (unstable: top share 0.57 < 0.60; tie reported) |
+| margin | d4_k2 | d4_k2 (0.88) | d4_k2 |
+| unfiltered | d4_k2 | d4_k2 (0.88) | d4_k2 |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 31 requests (2997.6 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k3 | False | d0_k0 | 35.2 % |
+| margin | d4_k2 | True | d4_k2 | 0.0 % |
+| unfiltered | d4_k2 | True | d4_k2 | 0.0 % |
+== [13:06] stage main
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+>> python -m hardware_aware_selective_feedback.run --split-config configs\review_heldout.json --tokens 256 --repeats 2 -
+-task-stops --task-quality --min-measure-seconds 1.0 --idle-seconds 2 --idle-samples 5 --cooldown-seconds 5 --observer-p
+airs 8 --include-del --controller-study --published-baselines --frozen-baseline hardware_aware_selective_feedback\result
+s\review\rtx4060\frozen_primary.json --output hardware_aware_selective_feedback\results\review\rtx4060\p5_live.json --de
+vice cuda --precision fp16 --energy-source nvml --cpu-energy-source emi
+W1206 13:06:55.711000 28332 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 71.14it/s]
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+Greedy mismatch: excluding depth=4, length=1 from adaptive selection
+Greedy mismatch: excluding depth=8, length=1 from adaptive selection
+Greedy mismatch: excluding depth=12, length=1 from adaptive selection
+Greedy mismatch: excluding depth=8, length=3 from adaptive selection
+Completed test prompt 1/60
+Completed test prompt 2/60
+Completed test prompt 3/60
+Completed test prompt 4/60
+Completed test prompt 5/60
+Completed test prompt 6/60
+Completed test prompt 7/60
+Completed test prompt 8/60
+Greedy mismatch: excluding depth=4, length=3 from adaptive selection
+Greedy mismatch: excluding depth=4, length=4 from adaptive selection
+Greedy mismatch: excluding depth=4, length=2 from adaptive selection
+Greedy mismatch: excluding depth=12, length=3 from adaptive selection
+Completed test prompt 9/60
+Completed test prompt 10/60
+Completed test prompt 11/60
+Completed test prompt 12/60
+Completed test prompt 13/60
+Completed test prompt 14/60
+Completed test prompt 15/60
+Completed test prompt 16/60
+Completed test prompt 17/60
+Completed test prompt 18/60
+Completed test prompt 19/60
+Completed test prompt 20/60
+Completed test prompt 21/60
+Completed test prompt 22/60
+Completed test prompt 23/60
+Completed test prompt 24/60
+Completed test prompt 25/60
+Completed test prompt 26/60
+Completed test prompt 27/60
+Completed test prompt 28/60
+Completed test prompt 29/60
+Completed test prompt 30/60
+Completed test prompt 31/60
+Completed test prompt 32/60
+Completed test prompt 33/60
+Completed test prompt 34/60
+Completed test prompt 35/60
+Completed test prompt 36/60
+Completed test prompt 37/60
+Completed test prompt 38/60
+Completed test prompt 39/60
+Completed test prompt 40/60
+Completed test prompt 41/60
+Completed test prompt 42/60
+Completed test prompt 43/60
+Completed test prompt 44/60
+Completed test prompt 45/60
+Completed test prompt 46/60
+Completed test prompt 47/60
+Completed test prompt 48/60
+Completed test prompt 49/60
+Completed test prompt 50/60
+Completed test prompt 51/60
+Completed test prompt 52/60
+Completed test prompt 53/60
+Completed test prompt 54/60
+Completed test prompt 55/60
+Completed test prompt 56/60
+Completed test prompt 57/60
+Completed test prompt 58/60
+Completed test prompt 59/60
+Completed test prompt 60/60
+{"result": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p5_live.json", "runs": 1659, "objective": "ener
+gy", "greedy_matches": 1579}
+== [14:07] stage analyze
+>> python -m hardware_aware_selective_feedback.phase0 --sweep hardware_aware_selective_feedback\results\review\rtx4060\p
+4_sweep.json --title Phase 0: RTX 4060 Laptop sweep --output hardware_aware_selective_feedback\results\review\rtx4060\ph
+ase0.json --micro hardware_aware_selective_feedback\results\review\rtx4060\micro_raw.json --margins hardware_aware_selec
+tive_feedback\results\review\rtx4060\margins.json
+# Phase 0: RTX 4060 Laptop sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k2 | 0.8408 | 0.721 (0.665-0.803) | 0.0178 | 3 | HumanEval/50 |
+| d4_k3 | 0.8628 | 0.739 (0.673-0.850) | 0.0161 | 0 | - |
+| d4_k1 | 0.8755 | 0.750 (0.713-0.806) | 0.0164 | 3 | HumanEval/50 |
+| d4_k4 | 0.8797 | 0.754 (0.671-0.905) | 0.0181 | 0 | - |
+| d8_k1 | 0.9549 | 0.818 (0.790-0.856) | 0.0207 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k2 | 0.9778 | 0.838 (0.800-0.897) | 0.0206 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k3 | 0.9822 | 0.842 (0.796-0.919) | 0.0196 | 3 | HumanEval/50 |
+| d8_k4 | 1.0230 | 0.877 (0.810-0.998) | 0.0197 | 3 | HumanEval/50 |
+| d12_k1 | 1.0517 | 0.901 (0.883-0.922) | 0.0215 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.0851 | 0.930 (0.901-0.971) | 0.0205 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k4 | 1.0916 | 0.936 (0.885-1.002) | 0.0230 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k3 | 1.1116 | 0.953 (0.903-1.015) | 0.0219 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d0_k0 | 1.1669 | 1.000 (1.000-1.000) | 0.0238 | 6 | HumanEval/50, gsm8k-train-6980 |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d0_k0 | HumanEval/50 | 3/3 | yes |
+| d0_k0 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k1 | HumanEval/50 | 3/3 | yes |
+| d12_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k2 | HumanEval/50 | 3/3 | yes |
+| d12_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k3 | HumanEval/50 | 3/3 | yes |
+| d12_k3 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k4 | HumanEval/50 | 3/3 | yes |
+| d12_k4 | gsm8k-train-6980 | 3/3 | yes |
+| d4_k1 | HumanEval/50 | 3/3 | yes |
+| d4_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k3 | HumanEval/50 | 3/3 | yes |
+| d8_k4 | HumanEval/50 | 3/3 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.57) | d4_k3 (unstable: top share 0.57 < 0.60; tie reported) |
+| margin | d4_k2 | d4_k2 (0.88) | d4_k2 |
+| unfiltered | d4_k2 | d4_k2 (0.88) | d4_k2 |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 31 requests (2997.6 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k3 | False | d0_k0 | 35.2 % |
+| margin | d4_k2 | True | d4_k2 | 0.0 % |
+| unfiltered | d4_k2 | True | d4_k2 | 0.0 % |
+
+>> python -m hardware_aware_selective_feedback.controller_study --experiment-file hardware_aware_selective_feedback\resu
+lts\review\rtx4060\p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\p6_controller.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p6_controller.json", "adaptive_beats_fixed": fa
+lse}
+>> python -m hardware_aware_selective_feedback.paired_analysis --report hardware_aware_selective_feedback\results\review
+\rtx4060\p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\p7_paired.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p7_paired.json", "comparisons_evaluated": 3}
+>> python -m hardware_aware_selective_feedback.review_analysis hardware_aware_selective_feedback\results\review\rtx4060\
+p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\review_stats.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\review_stats.json"}
+>> python -m hardware_aware_selective_feedback.headroom hardware_aware_selective_feedback\results\review\rtx4060\p4_swee
+p.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_dev.json"}
+>> python -m hardware_aware_selective_feedback.energy_model hardware_aware_selective_feedback\results\review\rtx4060\p4_
+sweep.json --eval-report hardware_aware_selective_feedback\results\review\rtx4060\p5_live.json --output hardware_aware_s
+elective_feedback\results\review\rtx4060\energy_model.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\energy_model.json"}
+>> python -m hardware_aware_selective_feedback.headroom_theory hardware_aware_selective_feedback\results\review\rtx4060\
+p4_sweep.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_theory.json --measured hardware
+_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_theory.json"}
+>> python -m hardware_aware_selective_feedback.micro_calibrate --score hardware_aware_selective_feedback\results\review\
+rtx4060\micro_raw.json --against hardware_aware_selective_feedback\results\review\rtx4060\p4_sweep.json --output hardwar
+e_aware_selective_feedback\results\review\rtx4060\micro_vs_sweep.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\micro_vs_sweep.json", "predicted_best": "d4_k2"
+}
+>> python -m hardware_aware_selective_feedback.journal_figures hardware_aware_selective_feedback\results\review\rtx4060
+{"figures": ["fig_sweep_pareto", "fig_energy_model", "fig_break_even", "fig_headroom", "fig_headroom_theory", "fig_host_
+sensitivity"], "folder": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\figures"}
+Done. Read the .md files in hardware_aware_selective_feedback\results\review\rtx4060
+== [14:08] stage fair
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+Margin-admitted configurations: d12_k1,d12_k2,d12_k3,d12_k4,d4_k1,d4_k2,d4_k3,d4_k4,d8_k1,d8_k2,d8_k3,d8_k4
+>> python -m hardware_aware_selective_feedback.run --split-config configs\review_heldout.json --tokens 256 --repeats 2 -
+-task-stops --task-quality --min-measure-seconds 1.0 --idle-seconds 2 --idle-samples 5 --cooldown-seconds 5 --observer-p
+airs 8 --include-del --controller-study --published-baselines --frozen-baseline hardware_aware_selective_feedback\result
+s\review\rtx4060\frozen_primary.json --admitted-configs d12_k1,d12_k2,d12_k3,d12_k4,d4_k1,d4_k2,d4_k3,d4_k4,d8_k1,d8_k2,
+d8_k3,d8_k4 --output hardware_aware_selective_feedback\results\review\rtx4060\p5_fair.json --device cuda --precision fp1
+6 --energy-source nvml --cpu-energy-source emi
+W1206 14:08:26.268000 25480 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 62.08it/s]
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+Completed test prompt 1/60
+Completed test prompt 2/60
+Completed test prompt 3/60
+Completed test prompt 4/60
+Completed test prompt 5/60
+Completed test prompt 6/60
+Completed test prompt 7/60
+Completed test prompt 8/60
+Completed test prompt 9/60
+Completed test prompt 10/60
+Completed test prompt 11/60
+Completed test prompt 12/60
+Completed test prompt 13/60
+Completed test prompt 14/60
+Completed test prompt 15/60
+Completed test prompt 16/60
+Completed test prompt 17/60
+Completed test prompt 18/60
+Completed test prompt 19/60
+Completed test prompt 20/60
+Completed test prompt 21/60
+Completed test prompt 22/60
+Completed test prompt 23/60
+Completed test prompt 24/60
+Completed test prompt 25/60
+Completed test prompt 26/60
+Completed test prompt 27/60
+Completed test prompt 28/60
+Completed test prompt 29/60
+Completed test prompt 30/60
+Completed test prompt 31/60
+Completed test prompt 32/60
+Completed test prompt 33/60
+Completed test prompt 34/60
+Completed test prompt 35/60
+Completed test prompt 36/60
+Completed test prompt 37/60
+Completed test prompt 38/60
+Completed test prompt 39/60
+Completed test prompt 40/60
+Completed test prompt 41/60
+Completed test prompt 42/60
+Completed test prompt 43/60
+Completed test prompt 44/60
+Completed test prompt 45/60
+Completed test prompt 46/60
+Completed test prompt 47/60
+Completed test prompt 48/60
+Completed test prompt 49/60
+Completed test prompt 50/60
+Completed test prompt 51/60
+Completed test prompt 52/60
+Completed test prompt 53/60
+Completed test prompt 54/60
+Completed test prompt 55/60
+Completed test prompt 56/60
+Completed test prompt 57/60
+Completed test prompt 58/60
+Completed test prompt 59/60
+Completed test prompt 60/60
+{"result": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p5_fair.json", "runs": 1659, "objective": "ener
+gy", "greedy_matches": 1564}
+>> python -m hardware_aware_selective_feedback.review_analysis hardware_aware_selective_feedback\results\review\rtx4060\
+p5_fair.json --output hardware_aware_selective_feedback\results\review\rtx4060\review_stats_fair.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\review_stats_fair.json"}
+>> python -m hardware_aware_selective_feedback.controller_study --experiment-file hardware_aware_selective_feedback\resu
+lts\review\rtx4060\p5_fair.json --output hardware_aware_selective_feedback\results\review\rtx4060\p6_fair.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p6_fair.json", "adaptive_beats_fixed": false}
+== [15:07] stage cap
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+512-token cap configurations: d0_k0 d4_k2
+>> python -m hardware_aware_selective_feedback.baseline_selection --split-config configs\review_heldout.json --split tes
+t --max-prompt-tokens 2048 --tokens 512 --repeats 1 --task-stops --min-measure-seconds 1.0 --idle-seconds 2 --idle-sampl
+es 5 --output-frozen hardware_aware_selective_feedback\results\review\rtx4060\cap512_unused_frozen.json --output-report
+hardware_aware_selective_feedback\results\review\rtx4060\cap512_heldout.json --configs d0_k0 d4_k2 --device cuda --preci
+sion fp16 --energy-source nvml --cpu-energy-source emi
+W1206 15:07:45.067000 22888 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 58.90it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\baseline_
+selection.py", line 509, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\baseline_
+selection.py", line 460, in main
+    manifest, sweep_records = run_development_baseline_sweep(
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<15 lines>...
+        model_k=model_k,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\baseline_
+selection.py", line 314, in run_development_baseline_sweep
+    manifest = select_best_fixed_baseline(sweep_records, objective=objective)
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\baseline_
+selection.py", line 92, in select_best_fixed_baseline
+    raise ValueError("No valid candidate satisfied exact-output match on development data")
+ValueError: No valid candidate satisfied exact-output match on development data
+python exited with 1
+At C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\scripts\review_runs.ps1:82 char:32
++ ... if ($LASTEXITCODE -ne 0) { throw "python exited with $LASTEXITCODE" }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (python exited with 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : python exited with 1
+PS>TerminatingError(): "stage cap failed: fix the cause, then run the same command again (finished stages are skipped)"
+>> TerminatingError(): "stage cap failed: fix the cause, then run the same command again (finished stages are skipped)"
+**********************
+Windows PowerShell transcript end
+End time: 20261206151534
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206153337
+Username: LAPTOP-DAE09UR4\Lenovo
+RunAs User: LAPTOP-DAE09UR4\Lenovo
+Configuration Name: 
+Machine: LAPTOP-DAE09UR4 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAdABvAHAAJwAKACQAbABvAGcAIAA9ACAAJwBDADoAXABVAHMAZQByAHMAXABMAGUAbgBvAHYAbwBcAEQAZQBzAGsAdABvAHAAXABFAG4AZQByAGcAeQAtAEUAZgBmAGkAYwBpAGUAbgBjAHkALQBEAEwALQBNAG8AZABlAGwAXAAuAHQAbQBwAFwAcgB0AHgANAAwADYAMAAtAGwAYQB1AG4AYwBoAC4AbABvAGcAJwAKAHQAcgB5ACAAewAKACAAIAAgACAAUwBlAHQALQBMAG8AYwBhAHQAaQBvAG4AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAQwA6AFwAVQBzAGUAcgBzAFwATABlAG4AbwB2AG8AXABEAGUAcwBrAHQAbwBwAFwARQBuAGUAcgBnAHkALQBFAGYAZgBpAGMAaQBlAG4AYwB5AC0ARABMAC0ATQBvAGQAZQBsAFwALgB0AG0AcABcAHIAZQB2AGkAZQB3AF8AZgBpAHgAZQBzACcACgAgACAAIAAgACcAUgBlAHMAdQBtAGkAbgBnACAAUgBUAFgAIAA0ADAANgAwACAAdABlAGEAbQAgAGIAZQBuAGMAaABtAGEAcgBrACAAYQBmAHQAZQByACAAaABlAGwAZAAtAG8AdQB0ACAAcgBlAHAAbwByAHQAaQBuAGcAIABmAGkAeAAnACAAfAAgAE8AdQB0AC0ARgBpAGwAZQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABsAG8AZwAgAC0AQQBwAHAAZQBuAGQAIAAtAEUAbgBjAG8AZABpAG4AZwAgAHUAbgBpAGMAbwBkAGUACgAgACAAIAAgACYAIAAuAFwAcwBjAHIAaQBwAHQAcwBcAHIAZQB2AGkAZQB3AF8AcgB1AG4AcwAuAHAAcwAxACAALQBTAHQAYQBnAGUAIAB0AGUAYQBtACAALQBEAGUAdgBpAGMAZQAgAGMAdQBkAGEAIAAtAFQAYQBnACAAcgB0AHgANAAwADYAMAAgAC0ATABhAGIAZQBsACAAJwBSAFQAWAAgADQAMAA2ADAAIABMAGEAcAB0AG8AcAAnACAALQBQAHkAdABoAG8AbgAgACcALgBcAC4AdgBlAG4AdgBcAFMAYwByAGkAcAB0AHMAXABwAHkAdABoAG8AbgAuAGUAeABlACcACgB9ACAAYwBhAHQAYwBoACAAewAKACAAIAAgACAAJABfACAAfAAgAE8AdQB0AC0AUwB0AHIAaQBuAGcAIAB8ACAATwB1AHQALQBGAGkAbABlACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAGwAbwBnACAALQBBAHAAcABlAG4AZAAgAC0ARQBuAGMAbwBkAGkAbgBnACAAdQBuAGkAYwBvAGQAZQAKACAAIAAgACAAZQB4AGkAdAAgADEACgB9AA==
+Process ID: 17268
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Pre-flight checks
+>> python -c import torch, os
+assert torch.cuda.is_available(), 'CUDA not available: update the NVIDIA driver and rerun setup_cuda_3050.ps1'
+print('GPU:', torch.cuda.get_device_name(0))
+from huggingface_hub import hf_hub_download
+from hardware_aware_selective_feedback.run import MODEL, REVISION
+hf_hub_download(MODEL, 'config.json', revision=REVISION)
+print('Hugging Face access ok:', MODEL)
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+W1206 15:33:46.394000 33404 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+ are currently not supported in Windows or MacOs.
+Hugging Face access ok: facebook/layerskip-llama3.2-1B
+== [15:33] stage probe
+>> python -c from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('g
+sm8k','test'); source_file('humaneval'); print('datasets cached')
+W1206 15:33:54.131000 31376 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+ are currently not supported in Windows or MacOs.
+datasets cached
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+== micro already done (micro_raw.json), skipped
+== decide already done (decision_commit.txt), skipped
+== sweep already done (p4_sweep.json), skipped
+== freeze already done (phase0.json), skipped
+== main already done (p5_live.json), skipped
+== [15:34] stage analyze
+>> python -m hardware_aware_selective_feedback.phase0 --sweep hardware_aware_selective_feedback\results\review\rtx4060\p
+4_sweep.json --title Phase 0: RTX 4060 Laptop sweep --output hardware_aware_selective_feedback\results\review\rtx4060\ph
+ase0.json --micro hardware_aware_selective_feedback\results\review\rtx4060\micro_raw.json --margins hardware_aware_selec
+tive_feedback\results\review\rtx4060\margins.json
+# Phase 0: RTX 4060 Laptop sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k2 | 0.8408 | 0.721 (0.665-0.803) | 0.0178 | 3 | HumanEval/50 |
+| d4_k3 | 0.8628 | 0.739 (0.673-0.850) | 0.0161 | 0 | - |
+| d4_k1 | 0.8755 | 0.750 (0.713-0.806) | 0.0164 | 3 | HumanEval/50 |
+| d4_k4 | 0.8797 | 0.754 (0.671-0.905) | 0.0181 | 0 | - |
+| d8_k1 | 0.9549 | 0.818 (0.790-0.856) | 0.0207 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k2 | 0.9778 | 0.838 (0.800-0.897) | 0.0206 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k3 | 0.9822 | 0.842 (0.796-0.919) | 0.0196 | 3 | HumanEval/50 |
+| d8_k4 | 1.0230 | 0.877 (0.810-0.998) | 0.0197 | 3 | HumanEval/50 |
+| d12_k1 | 1.0517 | 0.901 (0.883-0.922) | 0.0215 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.0851 | 0.930 (0.901-0.971) | 0.0205 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k4 | 1.0916 | 0.936 (0.885-1.002) | 0.0230 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k3 | 1.1116 | 0.953 (0.903-1.015) | 0.0219 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d0_k0 | 1.1669 | 1.000 (1.000-1.000) | 0.0238 | 6 | HumanEval/50, gsm8k-train-6980 |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d0_k0 | HumanEval/50 | 3/3 | yes |
+| d0_k0 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k1 | HumanEval/50 | 3/3 | yes |
+| d12_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k2 | HumanEval/50 | 3/3 | yes |
+| d12_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k3 | HumanEval/50 | 3/3 | yes |
+| d12_k3 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k4 | HumanEval/50 | 3/3 | yes |
+| d12_k4 | gsm8k-train-6980 | 3/3 | yes |
+| d4_k1 | HumanEval/50 | 3/3 | yes |
+| d4_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k3 | HumanEval/50 | 3/3 | yes |
+| d8_k4 | HumanEval/50 | 3/3 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.57) | d4_k3 (unstable: top share 0.57 < 0.60; tie reported) |
+| margin | d4_k2 | d4_k2 (0.88) | d4_k2 |
+| unfiltered | d4_k2 | d4_k2 (0.88) | d4_k2 |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 31 requests (2997.6 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k3 | False | d0_k0 | 35.2 % |
+| margin | d4_k2 | True | d4_k2 | 0.0 % |
+| unfiltered | d4_k2 | True | d4_k2 | 0.0 % |
+
+>> python -m hardware_aware_selective_feedback.controller_study --experiment-file hardware_aware_selective_feedback\resu
+lts\review\rtx4060\p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\p6_controller.json
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\controlle
+r_study.py", line 310, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\controlle
+r_study.py", line 283, in main
+    run_manifest.assert_unique_output_path(args.output)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\hardware_aware_selective_feedback\run_manif
+est.py", line 234, in assert_unique_output_path
+    raise FileExistsError(
+        f"Output file already exists at '{out}'. Historical reports must never be overwritten."
+    )
+FileExistsError: Output file already exists at 'C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\har
+dware_aware_selective_feedback\results\review\rtx4060\p6_controller.json'. Historical reports must never be overwritten.
+
+python exited with 1
+At C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\scripts\review_runs.ps1:82 char:32
++ ... if ($LASTEXITCODE -ne 0) { throw "python exited with $LASTEXITCODE" }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (python exited with 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : python exited with 1
+PS>TerminatingError(): "stage analyze failed: fix the cause, then run the same command again (finished stages are skipped)"
+>> TerminatingError(): "stage analyze failed: fix the cause, then run the same command again (finished stages are skipped)"
+**********************
+Windows PowerShell transcript end
+End time: 20261206153401
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206153438
+Username: LAPTOP-DAE09UR4\Lenovo
+RunAs User: LAPTOP-DAE09UR4\Lenovo
+Configuration Name: 
+Machine: LAPTOP-DAE09UR4 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAdABvAHAAJwAKACQAbABvAGcAIAA9ACAAJwBDADoAXABVAHMAZQByAHMAXABMAGUAbgBvAHYAbwBcAEQAZQBzAGsAdABvAHAAXABFAG4AZQByAGcAeQAtAEUAZgBmAGkAYwBpAGUAbgBjAHkALQBEAEwALQBNAG8AZABlAGwAXAAuAHQAbQBwAFwAcgB0AHgANAAwADYAMAAtAGwAYQB1AG4AYwBoAC4AbABvAGcAJwAKAHQAcgB5ACAAewAKACAAIAAgACAAUwBlAHQALQBMAG8AYwBhAHQAaQBvAG4AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAQwA6AFwAVQBzAGUAcgBzAFwATABlAG4AbwB2AG8AXABEAGUAcwBrAHQAbwBwAFwARQBuAGUAcgBnAHkALQBFAGYAZgBpAGMAaQBlAG4AYwB5AC0ARABMAC0ATQBvAGQAZQBsAFwALgB0AG0AcABcAHIAZQB2AGkAZQB3AF8AZgBpAHgAZQBzACcACgAgACAAIAAgACcAUgBlAHMAdQBtAGkAbgBnACAAUgBUAFgAIAA0ADAANgAwACAAdABlAGEAbQAgAGIAZQBuAGMAaABtAGEAcgBrACAAdwBpAHQAaAAgAGUAeABpAHMAdABpAG4AZwAgAGEAbgBhAGwAeQBzAGkAcwAgAHIAZQBwAG8AcgB0AHMAJwAgAHwAIABPAHUAdAAtAEYAaQBsAGUAIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACQAbABvAGcAIAAtAEEAcABwAGUAbgBkACAALQBFAG4AYwBvAGQAaQBuAGcAIAB1AG4AaQBjAG8AZABlAAoAIAAgACAAIAAmACAALgBcAHMAYwByAGkAcAB0AHMAXAByAGUAdgBpAGUAdwBfAHIAdQBuAHMALgBwAHMAMQAgAC0AUwB0AGEAZwBlACAAdABlAGEAbQAgAC0ARABlAHYAaQBjAGUAIABjAHUAZABhACAALQBUAGEAZwAgAHIAdAB4ADQAMAA2ADAAIAAtAEwAYQBiAGUAbAAgACcAUgBUAFgAIAA0ADAANgAwACAATABhAHAAdABvAHAAJwAgAC0AUAB5AHQAaABvAG4AIAAnAC4AXAAuAHYAZQBuAHYAXABTAGMAcgBpAHAAdABzAFwAcAB5AHQAaABvAG4ALgBlAHgAZQAnAAoAfQAgAGMAYQB0AGMAaAAgAHsACgAgACAAIAAgACQAXwAgAHwAIABPAHUAdAAtAFMAdAByAGkAbgBnACAAfAAgAE8AdQB0AC0ARgBpAGwAZQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABsAG8AZwAgAC0AQQBwAHAAZQBuAGQAIAAtAEUAbgBjAG8AZABpAG4AZwAgAHUAbgBpAGMAbwBkAGUACgAgACAAIAAgAGUAeABpAHQAIAAxAAoAfQA=
+Process ID: 27780
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Pre-flight checks
+>> python -c import torch, os
+assert torch.cuda.is_available(), 'CUDA not available: update the NVIDIA driver and rerun setup_cuda_3050.ps1'
+print('GPU:', torch.cuda.get_device_name(0))
+from huggingface_hub import hf_hub_download
+from hardware_aware_selective_feedback.run import MODEL, REVISION
+hf_hub_download(MODEL, 'config.json', revision=REVISION)
+print('Hugging Face access ok:', MODEL)
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+W1206 15:34:44.892000 30140 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+ are currently not supported in Windows or MacOs.
+Hugging Face access ok: facebook/layerskip-llama3.2-1B
+== [15:34] stage probe
+>> python -c from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('g
+sm8k','test'); source_file('humaneval'); print('datasets cached')
+W1206 15:34:52.246000 33884 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+ are currently not supported in Windows or MacOs.
+datasets cached
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+== micro already done (micro_raw.json), skipped
+== decide already done (decision_commit.txt), skipped
+== sweep already done (p4_sweep.json), skipped
+== freeze already done (phase0.json), skipped
+== main already done (p5_live.json), skipped
+== [15:34] stage analyze
+>> python -m hardware_aware_selective_feedback.phase0 --sweep hardware_aware_selective_feedback\results\review\rtx4060\p
+4_sweep.json --title Phase 0: RTX 4060 Laptop sweep --output hardware_aware_selective_feedback\results\review\rtx4060\ph
+ase0.json --micro hardware_aware_selective_feedback\results\review\rtx4060\micro_raw.json --margins hardware_aware_selec
+tive_feedback\results\review\rtx4060\margins.json
+# Phase 0: RTX 4060 Laptop sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k2 | 0.8408 | 0.721 (0.665-0.803) | 0.0178 | 3 | HumanEval/50 |
+| d4_k3 | 0.8628 | 0.739 (0.673-0.850) | 0.0161 | 0 | - |
+| d4_k1 | 0.8755 | 0.750 (0.713-0.806) | 0.0164 | 3 | HumanEval/50 |
+| d4_k4 | 0.8797 | 0.754 (0.671-0.905) | 0.0181 | 0 | - |
+| d8_k1 | 0.9549 | 0.818 (0.790-0.856) | 0.0207 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k2 | 0.9778 | 0.838 (0.800-0.897) | 0.0206 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k3 | 0.9822 | 0.842 (0.796-0.919) | 0.0196 | 3 | HumanEval/50 |
+| d8_k4 | 1.0230 | 0.877 (0.810-0.998) | 0.0197 | 3 | HumanEval/50 |
+| d12_k1 | 1.0517 | 0.901 (0.883-0.922) | 0.0215 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.0851 | 0.930 (0.901-0.971) | 0.0205 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k4 | 1.0916 | 0.936 (0.885-1.002) | 0.0230 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k3 | 1.1116 | 0.953 (0.903-1.015) | 0.0219 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d0_k0 | 1.1669 | 1.000 (1.000-1.000) | 0.0238 | 6 | HumanEval/50, gsm8k-train-6980 |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d0_k0 | HumanEval/50 | 3/3 | yes |
+| d0_k0 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k1 | HumanEval/50 | 3/3 | yes |
+| d12_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k2 | HumanEval/50 | 3/3 | yes |
+| d12_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k3 | HumanEval/50 | 3/3 | yes |
+| d12_k3 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k4 | HumanEval/50 | 3/3 | yes |
+| d12_k4 | gsm8k-train-6980 | 3/3 | yes |
+| d4_k1 | HumanEval/50 | 3/3 | yes |
+| d4_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k3 | HumanEval/50 | 3/3 | yes |
+| d8_k4 | HumanEval/50 | 3/3 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.57) | d4_k3 (unstable: top share 0.57 < 0.60; tie reported) |
+| margin | d4_k2 | d4_k2 (0.88) | d4_k2 |
+| unfiltered | d4_k2 | d4_k2 (0.88) | d4_k2 |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 31 requests (2997.6 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k3 | False | d0_k0 | 35.2 % |
+| margin | d4_k2 | True | d4_k2 | 0.0 % |
+| unfiltered | d4_k2 | True | d4_k2 | 0.0 % |
+
+>> python -m hardware_aware_selective_feedback.review_analysis hardware_aware_selective_feedback\results\review\rtx4060\
+p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\review_stats.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\review_stats.json"}
+>> python -m hardware_aware_selective_feedback.headroom hardware_aware_selective_feedback\results\review\rtx4060\p4_swee
+p.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_dev.json"}
+>> python -m hardware_aware_selective_feedback.energy_model hardware_aware_selective_feedback\results\review\rtx4060\p4_
+sweep.json --eval-report hardware_aware_selective_feedback\results\review\rtx4060\p5_live.json --output hardware_aware_s
+elective_feedback\results\review\rtx4060\energy_model.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\energy_model.json"}
+>> python -m hardware_aware_selective_feedback.headroom_theory hardware_aware_selective_feedback\results\review\rtx4060\
+p4_sweep.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_theory.json --measured hardware
+_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_theory.json"}
+>> python -m hardware_aware_selective_feedback.micro_calibrate --score hardware_aware_selective_feedback\results\review\
+rtx4060\micro_raw.json --against hardware_aware_selective_feedback\results\review\rtx4060\p4_sweep.json --output hardwar
+e_aware_selective_feedback\results\review\rtx4060\micro_vs_sweep.json
+usage: micro_calibrate.py [-h] --output OUTPUT [--layers LAYERS] [--score SCORE] [--against AGAINST]
+                          [--split-config SPLIT_CONFIG] [--prompts PROMPTS] [--device DEVICE] [--precision PRECISION]
+                          [--quantize {int4,int8}] [--tokens TOKENS] [--task-stops]
+                          [--min-measure-seconds MIN_MEASURE_SECONDS] [--energy-source ENERGY_SOURCE]
+                          [--cpu-energy-source {none,emi,rapl}]
+micro_calibrate.py: error: Choose an unused --output path
+python exited with 2
+At C:\Users\Lenovo\Desktop\Energy-Efficiency-DL-Model\.tmp\review_fixes\scripts\review_runs.ps1:82 char:32
++ ... if ($LASTEXITCODE -ne 0) { throw "python exited with $LASTEXITCODE" }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (python exited with 2:String) [], RuntimeException
+    + FullyQualifiedErrorId : python exited with 2
+PS>TerminatingError(): "stage analyze failed: fix the cause, then run the same command again (finished stages are skipped)"
+>> TerminatingError(): "stage analyze failed: fix the cause, then run the same command again (finished stages are skipped)"
+**********************
+Windows PowerShell transcript end
+End time: 20261206153511
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206153532
+Username: LAPTOP-DAE09UR4\Lenovo
+RunAs User: LAPTOP-DAE09UR4\Lenovo
+Configuration Name: 
+Machine: LAPTOP-DAE09UR4 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAdABvAHAAJwAKACQAbABvAGcAIAA9ACAAJwBDADoAXABVAHMAZQByAHMAXABMAGUAbgBvAHYAbwBcAEQAZQBzAGsAdABvAHAAXABFAG4AZQByAGcAeQAtAEUAZgBmAGkAYwBpAGUAbgBjAHkALQBEAEwALQBNAG8AZABlAGwAXAAuAHQAbQBwAFwAcgB0AHgANAAwADYAMAAtAGwAYQB1AG4AYwBoAC4AbABvAGcAJwAKAHQAcgB5ACAAewAKACAAIAAgACAAUwBlAHQALQBMAG8AYwBhAHQAaQBvAG4AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAQwA6AFwAVQBzAGUAcgBzAFwATABlAG4AbwB2AG8AXABEAGUAcwBrAHQAbwBwAFwARQBuAGUAcgBnAHkALQBFAGYAZgBpAGMAaQBlAG4AYwB5AC0ARABMAC0ATQBvAGQAZQBsAFwALgB0AG0AcABcAHIAZQB2AGkAZQB3AF8AZgBpAHgAZQBzACcACgAgACAAIAAgACcAUgBlAHMAdQBtAGkAbgBnACAAUgBUAFgAIAA0ADAANgAwACAAdABlAGEAbQAgAGIAZQBuAGMAaABtAGEAcgBrACAAdwBpAHQAaAAgAGUAeABpAHMAdABpAG4AZwAgAGEAbgBhAGwAeQBzAGkAcwAgAHIAZQBwAG8AcgB0AHMAJwAgAHwAIABPAHUAdAAtAEYAaQBsAGUAIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACQAbABvAGcAIAAtAEEAcABwAGUAbgBkACAALQBFAG4AYwBvAGQAaQBuAGcAIAB1AG4AaQBjAG8AZABlAAoAIAAgACAAIAAmACAALgBcAHMAYwByAGkAcAB0AHMAXAByAGUAdgBpAGUAdwBfAHIAdQBuAHMALgBwAHMAMQAgAC0AUwB0AGEAZwBlACAAdABlAGEAbQAgAC0ARABlAHYAaQBjAGUAIABjAHUAZABhACAALQBUAGEAZwAgAHIAdAB4ADQAMAA2ADAAIAAtAEwAYQBiAGUAbAAgACcAUgBUAFgAIAA0ADAANgAwACAATABhAHAAdABvAHAAJwAgAC0AUAB5AHQAaABvAG4AIAAnAC4AXAAuAHYAZQBuAHYAXABTAGMAcgBpAHAAdABzAFwAcAB5AHQAaABvAG4ALgBlAHgAZQAnAAoAfQAgAGMAYQB0AGMAaAAgAHsACgAgACAAIAAgACQAXwAgAHwAIABPAHUAdAAtAFMAdAByAGkAbgBnACAAfAAgAE8AdQB0AC0ARgBpAGwAZQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABsAG8AZwAgAC0AQQBwAHAAZQBuAGQAIAAtAEUAbgBjAG8AZABpAG4AZwAgAHUAbgBpAGMAbwBkAGUACgAgACAAIAAgAGUAeABpAHQAIAAxAAoAfQA=
+Process ID: 22700
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Pre-flight checks
+>> python -c import torch, os
+assert torch.cuda.is_available(), 'CUDA not available: update the NVIDIA driver and rerun setup_cuda_3050.ps1'
+print('GPU:', torch.cuda.get_device_name(0))
+from huggingface_hub import hf_hub_download
+from hardware_aware_selective_feedback.run import MODEL, REVISION
+hf_hub_download(MODEL, 'config.json', revision=REVISION)
+print('Hugging Face access ok:', MODEL)
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+W1206 15:35:38.245000 29540 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+ are currently not supported in Windows or MacOs.
+Hugging Face access ok: facebook/layerskip-llama3.2-1B
+== [15:35] stage probe
+>> python -c from hardware_aware_selective_feedback.run import source_file; source_file('gsm8k','train'); source_file('g
+sm8k','test'); source_file('humaneval'); print('datasets cached')
+W1206 15:35:45.484000 17772 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects
+ are currently not supported in Windows or MacOs.
+datasets cached
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+== micro already done (micro_raw.json), skipped
+== decide already done (decision_commit.txt), skipped
+== sweep already done (p4_sweep.json), skipped
+== freeze already done (phase0.json), skipped
+== main already done (p5_live.json), skipped
+== [15:35] stage analyze
+>> python -m hardware_aware_selective_feedback.phase0 --sweep hardware_aware_selective_feedback\results\review\rtx4060\p
+4_sweep.json --title Phase 0: RTX 4060 Laptop sweep --output hardware_aware_selective_feedback\results\review\rtx4060\ph
+ase0.json --micro hardware_aware_selective_feedback\results\review\rtx4060\micro_raw.json --margins hardware_aware_selec
+tive_feedback\results\review\rtx4060\margins.json
+# Phase 0: RTX 4060 Laptop sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k2 | 0.8408 | 0.721 (0.665-0.803) | 0.0178 | 3 | HumanEval/50 |
+| d4_k3 | 0.8628 | 0.739 (0.673-0.850) | 0.0161 | 0 | - |
+| d4_k1 | 0.8755 | 0.750 (0.713-0.806) | 0.0164 | 3 | HumanEval/50 |
+| d4_k4 | 0.8797 | 0.754 (0.671-0.905) | 0.0181 | 0 | - |
+| d8_k1 | 0.9549 | 0.818 (0.790-0.856) | 0.0207 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k2 | 0.9778 | 0.838 (0.800-0.897) | 0.0206 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k3 | 0.9822 | 0.842 (0.796-0.919) | 0.0196 | 3 | HumanEval/50 |
+| d8_k4 | 1.0230 | 0.877 (0.810-0.998) | 0.0197 | 3 | HumanEval/50 |
+| d12_k1 | 1.0517 | 0.901 (0.883-0.922) | 0.0215 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.0851 | 0.930 (0.901-0.971) | 0.0205 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k4 | 1.0916 | 0.936 (0.885-1.002) | 0.0230 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k3 | 1.1116 | 0.953 (0.903-1.015) | 0.0219 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d0_k0 | 1.1669 | 1.000 (1.000-1.000) | 0.0238 | 6 | HumanEval/50, gsm8k-train-6980 |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d0_k0 | HumanEval/50 | 3/3 | yes |
+| d0_k0 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k1 | HumanEval/50 | 3/3 | yes |
+| d12_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k2 | HumanEval/50 | 3/3 | yes |
+| d12_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k3 | HumanEval/50 | 3/3 | yes |
+| d12_k3 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k4 | HumanEval/50 | 3/3 | yes |
+| d12_k4 | gsm8k-train-6980 | 3/3 | yes |
+| d4_k1 | HumanEval/50 | 3/3 | yes |
+| d4_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k3 | HumanEval/50 | 3/3 | yes |
+| d8_k4 | HumanEval/50 | 3/3 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.57) | d4_k3 (unstable: top share 0.57 < 0.60; tie reported) |
+| margin | d4_k2 | d4_k2 (0.88) | d4_k2 |
+| unfiltered | d4_k2 | d4_k2 (0.88) | d4_k2 |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 31 requests (2997.6 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k3 | False | d0_k0 | 35.2 % |
+| margin | d4_k2 | True | d4_k2 | 0.0 % |
+| unfiltered | d4_k2 | True | d4_k2 | 0.0 % |
+
+>> python -m hardware_aware_selective_feedback.review_analysis hardware_aware_selective_feedback\results\review\rtx4060\
+p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\review_stats.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\review_stats.json"}
+>> python -m hardware_aware_selective_feedback.headroom hardware_aware_selective_feedback\results\review\rtx4060\p4_swee
+p.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_dev.json"}
+>> python -m hardware_aware_selective_feedback.energy_model hardware_aware_selective_feedback\results\review\rtx4060\p4_
+sweep.json --eval-report hardware_aware_selective_feedback\results\review\rtx4060\p5_live.json --output hardware_aware_s
+elective_feedback\results\review\rtx4060\energy_model.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\energy_model.json"}
+>> python -m hardware_aware_selective_feedback.headroom_theory hardware_aware_selective_feedback\results\review\rtx4060\
+p4_sweep.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_theory.json --measured hardware
+_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_theory.json"}
+>> python -m hardware_aware_selective_feedback.journal_figures hardware_aware_selective_feedback\results\review\rtx4060
+{"figures": ["fig_sweep_pareto", "fig_energy_model", "fig_break_even", "fig_headroom", "fig_headroom_theory", "fig_host_
+sensitivity"], "folder": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\figures"}
+Done. Read the .md files in hardware_aware_selective_feedback\results\review\rtx4060
+== fair already done (review_stats_fair.json), skipped
+== [15:36] stage cap
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+512-token cap configurations: d0_k0 d4_k2
+>> python -m hardware_aware_selective_feedback.baseline_selection --split-config configs\review_heldout.json --split tes
+t --max-prompt-tokens 2048 --tokens 512 --repeats 1 --task-stops --min-measure-seconds 1.0 --idle-seconds 2 --idle-sampl
+es 5 --output-frozen hardware_aware_selective_feedback\results\review\rtx4060\cap512_unused_frozen.json --output-report
+hardware_aware_selective_feedback\results\review\rtx4060\cap512_heldout.json --configs d0_k0 d4_k2 --device cuda --preci
+sion fp16 --energy-source nvml --cpu-energy-source emi
+W1206 15:36:18.299000 30448 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:02<00:00, 60.06it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+{"frozen_output": null, "report_output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\cap512_heldout.js
+on", "winner": null}
+>> python -m hardware_aware_selective_feedback.explore_analysis hardware_aware_selective_feedback\results\review\rtx4060
+\cap512_heldout.json --output hardware_aware_selective_feedback\results\review\rtx4060\cap512_analysis.json --title RTX
+4060 Laptop held-out, 512-token cap (exploratory)
+# RTX 4060 Laptop held-out, 512-token cap (exploratory)
+
+Exploratory. Token cap 512; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary deco
+ding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k2 | all | all_runs | 0.755 | 0.705–0.834 | candidate better |
+| d4_k2 | all | no_cap | 0.892 | 0.854–0.934 | candidate better |
+| d4_k2 | gsm8k | all_runs | 0.787 | 0.715–0.909 | candidate better |
+| d4_k2 | gsm8k | no_cap | 0.908 | 0.855–0.961 | candidate better |
+| d4_k2 | humaneval | all_runs | 0.714 | 0.665–0.827 | candidate better |
+| d4_k2 | humaneval | no_cap | 0.866 | 0.822–0.931 | candidate better |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 60 | 9 | 3 | 0.7783 | 0.067 (30) | n/a | gsm8k 105, humaneval 143 |
+| d4_k2 | 60 | 8 | 2 | 0.5875 | 0.067 (30) | n/a | gsm8k 106, humaneval 126 |
+== [15:44] stage base
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+Lean-baseline configurations: d0_k0 d4_k2
+>> python -m hardware_aware_selective_feedback.diag_ordinary --split-config configs\review_heldout.json --prompts 6 --to
+kens 128 --device cuda --precision fp16 --energy-source nvml --output hardware_aware_selective_feedback\results\review\r
+tx4060\diag_ordinary.json --configs d4_k2
+W1206 15:44:21.108000 1292 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redi
+rects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:01<00:00, 77.86it/s]
+{"prompt_id": "gsm8k-train-6069", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.79417421873586, "j_per_token": 1.148453125, "ms_per_layer_pass": 1.3098692421250937, "reserved_gb": 2.353515625}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.192607031186526, "j_per_token": 1.1316796875, "ms_per_layer_pass": 1.2089831200747418, "reserved_gb": 2.353515625}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 21.48174921876489, "j_per_token": 1.2346875, "ms_per_layer_pass": 1.3531810531505442, "reserved_gb": 2.353515625}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+4.895849218646617, "j_per_token": 0.8560390625, "ms_per_layer_pass": 1.4576977828645008, "reserved_gb": 2.353515625}
+{"prompt_id": "gsm8k-train-4730", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.904330468738408, "j_per_token": 1.1786796875, "ms_per_layer_pass": 1.3168082185032068, "reserved_gb": 2.35546875}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.12061484381411, "j_per_token": 1.1031796875, "ms_per_layer_pass": 1.2044481791378967, "reserved_gb": 2.35546875}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 20.65634140626571, "j_per_token": 1.1232421875, "ms_per_layer_pass": 1.30118686023721, "reserved_gb": 2.35546875}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+5.691593750034372, "j_per_token": 0.900640625, "ms_per_layer_pass": 1.4470634005795386, "reserved_gb": 2.35546875}
+{"prompt_id": "gsm8k-train-6323", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.87872656250056, "j_per_token": 1.1861640625, "ms_per_layer_pass": 1.3151953740157833, "reserved_gb": 2.373046875}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.51394374998472, "j_per_token": 1.109578125, "ms_per_layer_pass": 1.2292248031486437, "reserved_gb": 2.373046875}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_t
+oken": 20.660174999989067, "j_per_token": 1.1446328125, "ms_per_layer_pass": 1.3014283464560041, "reserved_gb": 2.373046
+875}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+4.15917421877566, "j_per_token": 0.88778125, "ms_per_layer_pass": 1.485552704920725, "reserved_gb": 2.373046875}
+{"prompt_id": "gsm8k-train-793", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+20.89003203127504, "j_per_token": 1.1591875, "ms_per_layer_pass": 1.3159075295291365, "reserved_gb": 2.373046875}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 19.798715625029217, "j_per_token": 1.092203125, "ms_per_layer_pass": 1.2471631889782184, "reserved_gb": 2.373046875}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_tok
+en": 21.68117968756178, "j_per_token": 1.2020546875, "ms_per_layer_pass": 1.3657436023660965, "reserved_gb": 2.373046875
+}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": false, "ms_per_token": 1
+4.109834375062746, "j_per_token": 0.7959375, "ms_per_layer_pass": 1.4518157556334659, "reserved_gb": 2.373046875}
+{"prompt_id": "gsm8k-train-6980", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_token"
+: 20.787060156180814, "j_per_token": 1.163546875, "ms_per_layer_pass": 1.3094211122003663, "reserved_gb": 2.412109375}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.54019140634955, "j_per_token": 1.081453125, "ms_per_layer_pass": 1.2308781988251685, "reserved_gb": 2.412109375}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 20.410404687481787, "j_per_token": 1.1418515625, "ms_per_layer_pass": 1.2856947834634196, "reserved_gb": 2.4121093
+75}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+5.453985156227645, "j_per_token": 0.9010859375, "ms_per_layer_pass": 1.4806213323331876, "reserved_gb": 2.412109375}
+{"prompt_id": "gsm8k-train-816", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+20.829234375014494, "j_per_token": 1.1846953125, "ms_per_layer_pass": 1.3120777559064247, "reserved_gb": 2.412109375}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 19.700160156162383, "j_per_token": 1.0836171875, "ms_per_layer_pass": 1.2409549704669218, "reserved_gb": 2.412109375}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_to
+ken": 20.426220312515397, "j_per_token": 1.176609375, "ms_per_layer_pass": 1.2866910433080565, "reserved_gb": 2.41210937
+5}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 17
+.077947656275683, "j_per_token": 0.946921875, "ms_per_layer_pass": 1.4690707661312414, "reserved_gb": 2.412109375}
+# Ordinary-decoding baseline check (81deb0f88734409cca506bcefcfb5c6bd2667565, 16 layers)
+
+| Implementation | Requests | ms/token | J/token | ms per layer pass | vs engine ordinary | Acceptance | Exact |
+|---|---:|---:|---:|---:|---:|---:|---|
+| engine:d0_k0 | 6 | 20.8 | 1.170 | 1.31 | 1.000 | n/a | False |
+| hf_generate:d0_k0 | 6 | 20.9 | 1.171 | 1.32 | 1.002 | n/a | False |
+| hf_loop:d0_k0 | 6 | 19.5 | 1.100 | 1.23 | 0.934 | n/a | True |
+| spec:d4_k2 | 6 | 15.2 | 0.881 | 1.47 | 0.731 | 0.648 | False |
+>> python -m hardware_aware_selective_feedback.baseline_selection --split-config configs\review_heldout.json --split tes
+t --max-prompt-tokens 2048 --tokens 256 --repeats 1 --task-stops --min-measure-seconds 1.0 --idle-seconds 2 --idle-sampl
+es 5 --ordinary-impl hf --output-frozen hardware_aware_selective_feedback\results\review\rtx4060\heldout_lean_unused_fro
+zen.json --output-report hardware_aware_selective_feedback\results\review\rtx4060\heldout_lean.json --configs d0_k0 d4_k
+2 --device cuda --precision fp16 --energy-source nvml --cpu-energy-source emi
+W1206 15:45:47.995000 20928 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:01<00:00, 79.74it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+{"frozen_output": null, "report_output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\heldout_lean.json
+", "winner": null}
+>> python -m hardware_aware_selective_feedback.explore_analysis hardware_aware_selective_feedback\results\review\rtx4060
+\heldout_lean.json --output hardware_aware_selective_feedback\results\review\rtx4060\heldout_lean_analysis.json --title
+RTX 4060 Laptop held-out, lean ordinary baseline (exploratory)
+# RTX 4060 Laptop held-out, lean ordinary baseline (exploratory)
+
+Exploratory. Token cap 256; energy = `dynamic_energy_j`. Ratio = J/token of the configuration / J/token of ordinary deco
+ding (below 1 = saves energy); 95 % CI from a prompt bootstrap.
+
+| Config | Dataset | View | Ratio | 95 % CI | Verdict |
+|---|---|---|---:|---|---|
+| d4_k2 | all | all_runs | 0.846 | 0.796–0.913 | candidate better |
+| d4_k2 | all | no_cap | 0.936 | 0.887–0.983 | candidate better |
+| d4_k2 | gsm8k | all_runs | 0.863 | 0.799–0.945 | candidate better |
+| d4_k2 | gsm8k | no_cap | 0.931 | 0.866–0.996 | candidate better |
+| d4_k2 | humaneval | all_runs | 0.821 | 0.753–0.930 | candidate better |
+| d4_k2 | humaneval | no_cap | 0.945 | 0.876–1.021 | inconclusive |
+
+| Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---|
+| d0_k0 | 60 | 9 | 0 | 0.6751 | 0.067 (30) | n/a | gsm8k 81, humaneval 91 |
+| d4_k2 | 60 | 8 | 2 | 0.5713 | 0.067 (30) | n/a | gsm8k 80, humaneval 83 |
+== [15:51] stage dv
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+Draft-vocabulary configurations: d4_k2
+>> python -m hardware_aware_selective_feedback.diag_ordinary --split-config configs\review_heldout.json --prompts 12 --t
+okens 128 --device cuda --precision fp16 --energy-source nvml --draft-vocab 8192 16384 32768 --output hardware_aware_sel
+ective_feedback\results\review\rtx4060\diag_dv.json --configs d4_k2
+W1206 15:51:46.149000 32840 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:01<00:00, 85.02it/s]
+{"draft_vocab_seen_tokens": 498, "draft_vocab_sizes": {"8192": 8192, "16384": 16384, "32768": 32768}}
+{"prompt_id": "gsm8k-train-6069", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 21.778796874968975, "j_per_token": 1.1882890625, "ms_per_layer_pass": 1.3718927165334787, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 20.763589062426036, "j_per_token": 1.1057265625, "ms_per_layer_pass": 1.307942618105577, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6069", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 21.444496875005825, "j_per_token": 1.1690859375, "ms_per_layer_pass": 1.3508344488192645, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+4.885495312455532, "j_per_token": 0.893109375, "ms_per_layer_pass": 1.456684556570572, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 13.721995312494073, "j_per_token": 0.7713203125, "ms_per_layer_pass": 1.3428252293572183, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 13.320159374984542, "j_per_token": 0.711765625, "ms_per_layer_pass": 1.3035018348608725, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6069", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 13.676010937501815, "j_per_token": 0.723234375, "ms_per_layer_pass": 1.3383252293579757, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.996507812469645, "j_per_token": 1.1428046875, "ms_per_layer_pass": 1.3226146653524187, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.61129765629721, "j_per_token": 1.05134375, "ms_per_layer_pass": 1.2353573326801393, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 20.910209374960687, "j_per_token": 1.192203125, "ms_per_layer_pass": 1.3171785433046101, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+5.822593750044689, "j_per_token": 0.8953984375, "ms_per_layer_pass": 1.4591440922231413, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 14.188943750014005, "j_per_token": 0.7477109375, "ms_per_layer_pass": 1.3084904899148362, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 14.257698437404542, "j_per_token": 0.790671875, "ms_per_layer_pass": 1.3148309798182862, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-4730", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 14.60699453127745, "j_per_token": 0.805140625, "ms_per_layer_pass": 1.347042723345471, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.9564218749847, "j_per_token": 1.1369609375, "ms_per_layer_pass": 1.32008956692817, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.907258593775623, "j_per_token": 1.035984375, "ms_per_layer_pass": 1.2540005413401967, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_t
+oken": 20.743735937571728, "j_per_token": 1.17846875, "ms_per_layer_pass": 1.3066920275635734, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+4.057092968755569, "j_per_token": 0.75090625, "ms_per_layer_pass": 1.4748425409841908, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 12.351637500046309, "j_per_token": 0.700640625, "ms_per_layer_pass": 1.3001723684259272, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 12.337792187508967, "j_per_token": 0.71425, "ms_per_layer_pass": 1.298714967106207, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6323", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 12.84913750009764, "j_per_token": 0.7491328125, "ms_per_layer_pass": 1.352540789483962, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+20.991046093740806, "j_per_token": 1.1156171875, "ms_per_layer_pass": 1.322270620078161, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 19.793793749954602, "j_per_token": 1.14759375, "ms_per_layer_pass": 1.2468531496034396, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_tok
+en": 20.68839374999243, "j_per_token": 1.1145078125, "ms_per_layer_pass": 1.303205905511334, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": false, "ms_per_token": 1
+4.421335937527147, "j_per_token": 0.8272890625, "ms_per_layer_pass": 1.4838673633468447, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": false, "ms_per_to
+ken": 12.540142187503989, "j_per_token": 0.747078125, "ms_per_layer_pass": 1.2903040192930149, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": false, "ms_per_t
+oken": 12.689203124978121, "j_per_token": 0.699875, "ms_per_layer_pass": 1.3056414790974273, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-793", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": false, "ms_per_t
+oken": 13.236000000006243, "j_per_token": 0.784859375, "ms_per_layer_pass": 1.3619035369781343, "reserved_gb": 2.59375}
+{"prompt_id": "gsm8k-train-6980", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_token"
+: 21.069296093742196, "j_per_token": 1.1445625, "ms_per_layer_pass": 1.3271997539365163, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.593801562450608, "j_per_token": 1.0880390625, "ms_per_layer_pass": 1.2342552165323217, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 20.78169453125156, "j_per_token": 1.1265859375, "ms_per_layer_pass": 1.3090831200788384, "reserved_gb": 2.63476562
+5}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+5.563617968837207, "j_per_token": 0.87396875, "ms_per_layer_pass": 1.4911250748586546, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 13.57368359379052, "j_per_token": 0.72925, "ms_per_layer_pass": 1.3004726796446007, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 13.755011718785681, "j_per_token": 0.7685546875, "ms_per_layer_pass": 1.317845434135155, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "gsm8k-train-6980", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 14.086887500070588, "j_per_token": 0.7880703125, "ms_per_layer_pass": 1.3496419161744275, "reserved_gb": 2.634765
+625}
+{"prompt_id": "gsm8k-train-816", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+20.957249218781726, "j_per_token": 1.1026796875, "ms_per_layer_pass": 1.3201416830728647, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 19.685753906173886, "j_per_token": 1.0613203125, "ms_per_layer_pass": 1.2400474901526857, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-816", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": false, "ms_per_to
+ken": 20.718293749951044, "j_per_token": 1.1469609375, "ms_per_layer_pass": 1.3050893700756563, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "gsm8k-train-816", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 17
+.171767187505793, "j_per_token": 0.934265625, "ms_per_layer_pass": 1.4771412634413585, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_tok
+en": 15.011756250032704, "j_per_token": 0.8070234375, "ms_per_layer_pass": 1.291333870970555, "reserved_gb": 2.634765625
+}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 15.571845312479127, "j_per_token": 0.86740625, "ms_per_layer_pass": 1.3395135752670217, "reserved_gb": 2.634765625
+}
+{"prompt_id": "gsm8k-train-816", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 15.518028906171821, "j_per_token": 0.8434453125, "ms_per_layer_pass": 1.3348842069825222, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "gsm8k-train-3349", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.760909374985204, "j_per_token": 1.109890625, "ms_per_layer_pass": 1.3077738188967056, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-3349", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.66367500006072, "j_per_token": 1.0673203125, "ms_per_layer_pass": 1.2386566929172107, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-3349", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 20.969698437511397, "j_per_token": 1.1366328125, "ms_per_layer_pass": 1.3209258858274895, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+2.600185156202315, "j_per_token": 0.689828125, "ms_per_layer_pass": 1.460891032603167, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 11.48792187507297, "j_per_token": 0.6363515625, "ms_per_layer_pass": 1.331932971022953, "reserved_gb": 2.634765625
+}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 11.485386718732116, "j_per_token": 0.626125, "ms_per_layer_pass": 1.331639039852999, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-3349", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 11.490951562450391, "j_per_token": 0.666953125, "ms_per_layer_pass": 1.332284239124683, "reserved_gb": 2.63476562
+5}
+{"prompt_id": "gsm8k-train-5876", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token":
+ 20.792385937511426, "j_per_token": 1.0840078125, "ms_per_layer_pass": 1.3097565944889087, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-5876", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 19.667642968670407, "j_per_token": 1.1402734375, "ms_per_layer_pass": 1.2389066436957736, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-5876", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 20.781749218826917, "j_per_token": 1.0949609375, "ms_per_layer_pass": 1.309086564965475, "reserved_gb": 2.63476562
+5}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 1
+7.229066406343918, "j_per_token": 1.02140625, "ms_per_layer_pass": 1.4860650269622786, "reserved_gb": 2.634765625}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_to
+ken": 14.889610937530051, "j_per_token": 0.7664921875, "ms_per_layer_pass": 1.2842791105147213, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 15.38750156248625, "j_per_token": 0.8172109375, "ms_per_layer_pass": 1.3272238544462533, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "gsm8k-train-5876", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_t
+oken": 15.416598437468565, "j_per_token": 0.7555390625, "ms_per_layer_pass": 1.329733557948771, "reserved_gb": 2.6347656
+25}
+{"prompt_id": "HumanEval/3", "impl": "engine", "config": "d0_k0", "tokens": 113, "match_ref": true, "ms_per_token": 20.7
+87822123847704, "j_per_token": 1.100274336283186, "ms_per_layer_pass": 1.3108392299078073, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/3", "impl": "hf_loop", "config": "d0_k0", "tokens": 113, "match_ref": true, "ms_per_token": 19.
+7009725664357, "j_per_token": 1.0852212389380531, "ms_per_layer_pass": 1.2423046317004653, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/3", "impl": "hf_generate", "config": "d0_k0", "tokens": 113, "match_ref": false, "ms_per_token"
+: 20.75115398236497, "j_per_token": 1.0598141592920354, "ms_per_layer_pass": 1.3085270089326124, "reserved_gb": 2.634765
+625}
+{"prompt_id": "HumanEval/3", "impl": "spec", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token": 14.155
+640707900377, "j_per_token": 0.7709911504424779, "ms_per_layer_pass": 1.4866053903278276, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token":
+ 12.591333628299365, "j_per_token": 0.686, "ms_per_layer_pass": 1.322324070629952, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token"
+: 12.64433451323972, "j_per_token": 0.7691327433628319, "ms_per_layer_pass": 1.3278901486952492, "reserved_gb": 2.634765
+625}
+{"prompt_id": "HumanEval/3", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 113, "match_ref": true, "ms_per_token"
+: 13.4911557522487, "j_per_token": 0.752283185840708, "ms_per_layer_pass": 1.416822118962921, "reserved_gb": 2.634765625
+}
+{"prompt_id": "HumanEval/36", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 21.
+229182812589897, "j_per_token": 1.114703125, "ms_per_layer_pass": 1.3372713582733793, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/36", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19
+.79589375002888, "j_per_token": 1.0846953125, "ms_per_layer_pass": 1.2469854330726855, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/36", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 20.877847656265658, "j_per_token": 1.06603125, "ms_per_layer_pass": 1.315140009843506, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/36", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 13.49
+0665624999565, "j_per_token": 0.74996875, "ms_per_layer_pass": 1.4784291095889934, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token"
+: 11.962933593736125, "j_per_token": 0.6620078125, "ms_per_layer_pass": 1.3110064212313561, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token
+": 11.986772656200628, "j_per_token": 0.639703125, "ms_per_layer_pass": 1.313618921227466, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/36", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token
+": 12.367943749950427, "j_per_token": 0.5966328125, "ms_per_layer_pass": 1.3553910958849784, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/50", "impl": "engine", "config": "d0_k0", "tokens": 77, "match_ref": false, "ms_per_token": 21.
+30059610376461, "j_per_token": 1.141103896103896, "ms_per_layer_pass": 1.348804194070621, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/50", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19
+.71993281244977, "j_per_token": 1.0384765625, "ms_per_layer_pass": 1.2422004921228202, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/50", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 21.106088281271695, "j_per_token": 1.138890625, "ms_per_layer_pass": 1.3295173720486106, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/50", "impl": "spec", "config": "d4_k2", "tokens": 77, "match_ref": false, "ms_per_token": 13.80
+222727273978, "j_per_token": 0.796, "ms_per_layer_pass": 1.4760715277791152, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 77, "match_ref": false, "ms_per_token"
+: 12.351149350594481, "j_per_token": 0.6872532467532467, "ms_per_layer_pass": 1.3208868055496876, "reserved_gb": 2.63476
+5625}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 77, "match_ref": false, "ms_per_token
+": 12.567105844228335, "j_per_token": 0.6534090909090909, "ms_per_layer_pass": 1.3439821527855302, "reserved_gb": 2.6347
+65625}
+{"prompt_id": "HumanEval/50", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 77, "match_ref": false, "ms_per_token
+": 12.547559740230465, "j_per_token": 0.689961038961039, "ms_per_layer_pass": 1.3418918055524247, "reserved_gb": 2.63476
+5625}
+{"prompt_id": "HumanEval/24", "impl": "engine", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 21.
+017571875063368, "j_per_token": 1.0959453125, "ms_per_layer_pass": 1.3239415354370625, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/24", "impl": "hf_loop", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token": 19
+.46020624995981, "j_per_token": 0.9809921875, "ms_per_layer_pass": 1.225839763776996, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/24", "impl": "hf_generate", "config": "d0_k0", "tokens": 128, "match_ref": true, "ms_per_token"
+: 21.06463046868612, "j_per_token": 1.03528125, "ms_per_layer_pass": 1.3269058562951885, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/24", "impl": "spec", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token": 14.48
+9056249999521, "j_per_token": 0.725421875, "ms_per_layer_pass": 1.467246202531597, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv8192", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token"
+: 13.031871093744485, "j_per_token": 0.7047890625, "ms_per_layer_pass": 1.3196831487336187, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv16384", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token
+": 12.922728906232805, "j_per_token": 0.7369375, "ms_per_layer_pass": 1.3086307753147144, "reserved_gb": 2.634765625}
+{"prompt_id": "HumanEval/24", "impl": "spec_dv32768", "config": "d4_k2", "tokens": 128, "match_ref": true, "ms_per_token
+": 13.358971874936287, "j_per_token": 0.7456796875, "ms_per_layer_pass": 1.3528072784745608, "reserved_gb": 2.634765625}
+# Ordinary-decoding baseline check (81deb0f88734409cca506bcefcfb5c6bd2667565, 16 layers)
+
+| Implementation | Requests | ms/token | J/token | ms per layer pass | vs engine ordinary | Acceptance | Exact |
+|---|---:|---:|---:|---:|---:|---:|---|
+| engine:d0_k0 | 12 | 21.0 | 1.123 | 1.33 | 1.000 | n/a | False |
+| hf_generate:d0_k0 | 12 | 20.9 | 1.122 | 1.32 | 0.993 | n/a | False |
+| hf_loop:d0_k0 | 12 | 19.8 | 1.074 | 1.25 | 0.940 | n/a | True |
+| spec:d4_k2 | 12 | 14.8 | 0.829 | 1.47 | 0.706 | 0.685 | False |
+| spec_dv16384:d4_k2 | 12 | 13.3 | 0.735 | 1.32 | 0.631 | 0.686 | False |
+| spec_dv32768:d4_k2 | 12 | 13.6 | 0.743 | 1.35 | 0.646 | 0.686 | False |
+| spec_dv8192:d4_k2 | 12 | 13.2 | 0.722 | 1.31 | 0.626 | 0.686 | False |
+== [15:55] stage headroom
+>> python -m hardware_aware_selective_feedback.measurement --device cuda --energy-source nvml
+{
+  "device": "cuda",
+  "energy_available": true,
+  "energy_boundary": "nvidia_gpu",
+  "energy_source": "NVML cumulative GPU energy counter (mJ)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [],
+  "idle_calibration": null,
+  "secondary": null
+}
+{
+  "device": "cpu",
+  "energy_available": true,
+  "energy_boundary": "cpu_packages",
+  "energy_source": "Windows EMI CPU package cumulative energy (pWh)",
+  "energy_reason": null,
+  "rapl_zones": [],
+  "emi_channels": [
+    "RAPL_Package0_PKG"
+  ],
+  "idle_calibration": null,
+  "secondary": null
+}
+CPU package counter (EMI) available: CPU energy will be recorded.
+>> python -m hardware_aware_selective_feedback.run --split-config configs\review_headroom.json --tokens 256 --repeats 2
+--task-stops --task-quality --min-measure-seconds 1.0 --headroom-arms --frozen-baseline hardware_aware_selective_feedbac
+k\results\review\rtx4060\frozen_primary.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_
+run.json --device cuda --precision fp16 --energy-source nvml --cpu-energy-source emi
+W1206 15:55:59.742000 15804 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Red
+irects are currently not supported in Windows or MacOs.
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 146/146 [00:01<00:00, 95.33it/s]
+Model loaded; objective=energy; energy boundary=nvidia_gpu
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization
+ post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuati
+on). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_t
+hough_it_will_corrupt_output=True to force cleanup anyway.
+Greedy mismatch: excluding depth=4, length=1 from adaptive selection
+Greedy mismatch: excluding depth=8, length=1 from adaptive selection
+Completed test prompt 1/20
+Completed test prompt 2/20
+Completed test prompt 3/20
+Completed test prompt 4/20
+Completed test prompt 5/20
+Completed test prompt 6/20
+Completed test prompt 7/20
+Completed test prompt 8/20
+Greedy mismatch: excluding depth=12, length=3 from adaptive selection
+Greedy mismatch: excluding depth=4, length=2 from adaptive selection
+Greedy mismatch: excluding depth=8, length=3 from adaptive selection
+Greedy mismatch: excluding depth=8, length=2 from adaptive selection
+Greedy mismatch: excluding depth=12, length=1 from adaptive selection
+Greedy mismatch: excluding depth=4, length=4 from adaptive selection
+Greedy mismatch: excluding depth=4, length=3 from adaptive selection
+Greedy mismatch: excluding depth=12, length=4 from adaptive selection
+Greedy mismatch: excluding depth=8, length=4 from adaptive selection
+Greedy mismatch: excluding depth=12, length=2 from adaptive selection
+Completed test prompt 9/20
+Completed test prompt 10/20
+Completed test prompt 11/20
+Completed test prompt 12/20
+Completed test prompt 13/20
+Completed test prompt 14/20
+Completed test prompt 15/20
+Completed test prompt 16/20
+Completed test prompt 17/20
+Completed test prompt 18/20
+Completed test prompt 19/20
+Completed test prompt 20/20
+{"result": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_run.json", "runs": 849, "objective": "
+energy", "greedy_matches": 802}
+== [16:24] stage analyze
+>> python -m hardware_aware_selective_feedback.phase0 --sweep hardware_aware_selective_feedback\results\review\rtx4060\p
+4_sweep.json --title Phase 0: RTX 4060 Laptop sweep --output hardware_aware_selective_feedback\results\review\rtx4060\ph
+ase0.json --micro hardware_aware_selective_feedback\results\review\rtx4060\micro_raw.json --margins hardware_aware_selec
+tive_feedback\results\review\rtx4060\margins.json
+# Phase 0: RTX 4060 Laptop sweep
+
+Prompts: 16; bootstraps: 1000.
+
+## J/token of every configuration (all, including filtered)
+
+| Config | J/token | vs ordinary (95% CI) | Latency s/token | Mismatches | Mismatch prompts |
+|---|---|---|---|---|---|
+| d4_k2 | 0.8408 | 0.721 (0.665-0.803) | 0.0178 | 3 | HumanEval/50 |
+| d4_k3 | 0.8628 | 0.739 (0.673-0.850) | 0.0161 | 0 | - |
+| d4_k1 | 0.8755 | 0.750 (0.713-0.806) | 0.0164 | 3 | HumanEval/50 |
+| d4_k4 | 0.8797 | 0.754 (0.671-0.905) | 0.0181 | 0 | - |
+| d8_k1 | 0.9549 | 0.818 (0.790-0.856) | 0.0207 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k2 | 0.9778 | 0.838 (0.800-0.897) | 0.0206 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d8_k3 | 0.9822 | 0.842 (0.796-0.919) | 0.0196 | 3 | HumanEval/50 |
+| d8_k4 | 1.0230 | 0.877 (0.810-0.998) | 0.0197 | 3 | HumanEval/50 |
+| d12_k1 | 1.0517 | 0.901 (0.883-0.922) | 0.0215 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k2 | 1.0851 | 0.930 (0.901-0.971) | 0.0205 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k4 | 1.0916 | 0.936 (0.885-1.002) | 0.0230 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d12_k3 | 1.1116 | 0.953 (0.903-1.015) | 0.0219 | 6 | HumanEval/50, gsm8k-train-6980 |
+| d0_k0 | 1.1669 | 1.000 (1.000-1.000) | 0.0238 | 6 | HumanEval/50, gsm8k-train-6980 |
+
+## Mismatches by configuration and prompt
+
+| Config | Prompt | Mismatched repeats | Explained by margin |
+|---|---|---|---|
+| d0_k0 | HumanEval/50 | 3/3 | yes |
+| d0_k0 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k1 | HumanEval/50 | 3/3 | yes |
+| d12_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k2 | HumanEval/50 | 3/3 | yes |
+| d12_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k3 | HumanEval/50 | 3/3 | yes |
+| d12_k3 | gsm8k-train-6980 | 3/3 | yes |
+| d12_k4 | HumanEval/50 | 3/3 | yes |
+| d12_k4 | gsm8k-train-6980 | 3/3 | yes |
+| d4_k1 | HumanEval/50 | 3/3 | yes |
+| d4_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | HumanEval/50 | 3/3 | yes |
+| d8_k1 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k2 | HumanEval/50 | 3/3 | yes |
+| d8_k2 | gsm8k-train-6980 | 3/3 | yes |
+| d8_k3 | HumanEval/50 | 3/3 | yes |
+| d8_k4 | HumanEval/50 | 3/3 | yes |
+
+## Selection by admission rule
+
+| Rule | Full-sample winner | Bootstrap top (share) | Decision |
+|---|---|---|---|
+| strict | d4_k3 | d4_k3 (0.57) | d4_k3 (unstable: top share 0.57 < 0.60; tie reported) |
+| margin | d4_k2 | d4_k2 (0.88) | d4_k2 |
+| unfiltered | d4_k2 | d4_k2 (0.88) | d4_k2 |
+
+## Micro calibration vs sweep (same rule)
+
+Micro predicted **d4_k2** from 31 requests (2997.6 J).
+
+| Rule | Sweep winner | Prediction admissible | Used | Relative regret |
+|---|---|---|---|---|
+| strict | d4_k3 | False | d0_k0 | 35.2 % |
+| margin | d4_k2 | True | d4_k2 | 0.0 % |
+| unfiltered | d4_k2 | True | d4_k2 | 0.0 % |
+
+>> python -m hardware_aware_selective_feedback.review_analysis hardware_aware_selective_feedback\results\review\rtx4060\
+p5_live.json --output hardware_aware_selective_feedback\results\review\rtx4060\review_stats.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\review_stats.json"}
+>> python -m hardware_aware_selective_feedback.headroom hardware_aware_selective_feedback\results\review\rtx4060\p4_swee
+p.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_dev.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_dev.json"}
+>> python -m hardware_aware_selective_feedback.energy_model hardware_aware_selective_feedback\results\review\rtx4060\p4_
+sweep.json --eval-report hardware_aware_selective_feedback\results\review\rtx4060\p5_live.json --output hardware_aware_s
+elective_feedback\results\review\rtx4060\energy_model.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\energy_model.json"}
+>> python -m hardware_aware_selective_feedback.headroom hardware_aware_selective_feedback\results\review\rtx4060\headroo
+m_run.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_heldout.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_heldout.json"}
+>> python -m hardware_aware_selective_feedback.headroom_theory hardware_aware_selective_feedback\results\review\rtx4060\
+p4_sweep.json --output hardware_aware_selective_feedback\results\review\rtx4060\headroom_theory.json --measured hardware
+_aware_selective_feedback\results\review\rtx4060\headroom_heldout.json
+{"output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\headroom_theory.json"}
+>> python -m hardware_aware_selective_feedback.journal_figures hardware_aware_selective_feedback\results\review\rtx4060
+{"figures": ["fig_sweep_pareto", "fig_energy_model", "fig_break_even", "fig_headroom", "fig_headroom_theory", "fig_host_
+sensitivity"], "folder": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\figures"}
+Done. Read the .md files in hardware_aware_selective_feedback\results\review\rtx4060
+
+**********************
+Windows PowerShell transcript end
+End time: 20261206162440
+**********************

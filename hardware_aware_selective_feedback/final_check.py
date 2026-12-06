@@ -4,7 +4,7 @@
     python -m hardware_aware_selective_feedback.final_check --run      # + pooled analyses into results/review/final/
 
 Status lists every input the paper needs, per source (Kaggle T4 runs, laptop iGPU/CPU,
-teammates' RTX 3050/4050), as required or optional. The gate "ready for the paper" opens when
+teammates. RTX 3050/4060), as required or optional. The gate "ready for the paper" opens when
 every required file exists; missing optional files become stated limitations.
 
 --run (CPU only, seconds) then pools everything that exists:
@@ -50,7 +50,7 @@ SOURCES = {
                 # held-out main, fair and cap may be skipped on a slow laptop (-Quick, skip_<stage>.txt)
                 ["p5_live.json", "p5_fair.json", "cap512_analysis.json", "headroom_run.json", "boundary.json",
                  "diag_dv.json"]),
-    "rtx4050": ("rtx4050", "llama3.2-1b", "RTX 4050 Laptop",
+    "rtx4060": ("rtx4060", "llama3.2-1b", "RTX 4060 Laptop",
                 ["decision_commit.txt", "p4_sweep.json", "phase0.json", "heldout_lean_analysis.json"],
                 # held-out main, fair and cap may be skipped on a slow laptop (-Quick, skip_<stage>.txt)
                 ["p5_live.json", "p5_fair.json", "cap512_analysis.json", "headroom_run.json", "boundary.json",
@@ -62,14 +62,14 @@ SWEEPS = [
     ("Arc iGPU 1B", "xpu", "p4_sweep.json", "llama3.2-1b"),
     ("CPU 1B", "cpu", "p4_sweep.json", "llama3.2-1b"),
     ("RTX 3050 1B", "rtx3050", "p4_sweep.json", "llama3.2-1b"),
-    ("RTX 4050 1B", "rtx4050", "p4_sweep.json", "llama3.2-1b"),
+    ("RTX 4060 1B", "rtx4060", "p4_sweep.json", "llama3.2-1b"),
     ("T4 Llama2-7B", "t4_7b", "p4_sweep_7b.json", "llama2-7b"),
     ("T4 CodeLlama-7B", "t4_improve", "p4_sweep_codellama7b.json", "codellama-7b"),
 ]
 # Prospective predictions (h1/prediction_h7.json key) -> measured sweeps they are scored on.
 PREDICTIONS = {
     "rtx_1b_from_t4_igpu_acceptance": [("rtx3050", "p4_sweep.json", "llama3.2-1b"),
-                                       ("rtx4050", "p4_sweep.json", "llama3.2-1b")],
+                                       ("rtx4060", "p4_sweep.json", "llama3.2-1b")],
     "codellama7b_from_llama2_7b_acceptance": [("t4_improve", "p4_sweep_codellama7b.json", "codellama-7b")],
 }
 
@@ -122,7 +122,7 @@ def pooled() -> dict:
         if run.exists() and held.exists():
             done[f"controller_bound_{src}"] = run_module("controller_bound", [
                 "--headroom-run", run, "--headroom", held, "--output", OUT / f"controller_bound_{src}.json"])
-    devices = [f"{SOURCES[s][2]}={REVIEW / SOURCES[s][0]}" for s in ("t4", "rtx3050", "rtx4050", "xpu", "cpu")
+    devices = [f"{SOURCES[s][2]}={REVIEW / SOURCES[s][0]}" for s in ("t4", "rtx3050", "rtx4060", "xpu", "cpu")
                if path(s, "p4_sweep.json").exists()]
     args = []
     for d in devices:

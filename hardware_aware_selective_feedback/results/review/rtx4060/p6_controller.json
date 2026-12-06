@@ -1,0 +1,159 @@
+{
+  "controller_metrics": {
+    "fixed": {
+      "runs": 120,
+      "energy_j_per_token": 1.0348832755923112,
+      "latency_s_per_token": 0.017697369705517812,
+      "greedy_mismatches": 8
+    },
+    "frozen_context": {
+      "runs": 120,
+      "energy_j_per_token": 1.2241523280482358,
+      "latency_s_per_token": 0.020997281797110894,
+      "greedy_mismatches": 6
+    },
+    "bandit": {
+      "runs": 120,
+      "energy_j_per_token": 1.2658438210177148,
+      "latency_s_per_token": 0.022142614884254414,
+      "greedy_mismatches": 4
+    },
+    "adaptive": {
+      "runs": 120,
+      "energy_j_per_token": 1.2739390906203685,
+      "latency_s_per_token": 0.02240345055668518,
+      "greedy_mismatches": 4
+    },
+    "ordinary": {
+      "runs": 120,
+      "energy_j_per_token": 1.2642485884677819,
+      "latency_s_per_token": 0.022186551063233657,
+      "greedy_mismatches": 4
+    },
+    "never_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.2138030091558731,
+      "latency_s_per_token": 0.020961706549608796,
+      "greedy_mismatches": 6
+    },
+    "selected_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.3655306684531785,
+      "latency_s_per_token": 0.022998132342380795,
+      "greedy_mismatches": 6
+    },
+    "always_observe": {
+      "runs": 120,
+      "energy_j_per_token": 1.4156247580765222,
+      "latency_s_per_token": 0.02388371571200574,
+      "greedy_mismatches": 6
+    }
+  },
+  "adaptive_beats_fixed": false,
+  "probe_economics": {
+    "probe_cost_j": 10.605500000000003,
+    "probe_costs": {
+      "selected_observe": {
+        "median_j_per_request": 10.605500000000003,
+        "pairs": 120
+      },
+      "always_observe": {
+        "median_j_per_request": 11.238999999999997,
+        "pairs": 120
+      }
+    },
+    "decision_cost": {
+      "median_j_per_request": 0.30169118432668074,
+      "median_overhead_s": 0.005180499989364762,
+      "mean_board_power_w": 58.23592026754823,
+      "method": "ledger overhead seconds x mean adaptive board power (estimate)"
+    },
+    "tokens_per_request": 74.56666666666666,
+    "adaptive_minus_fixed_j_per_request": 17.82559527392547,
+    "decision": {
+      "buy": false,
+      "hurdle_cost_j": 10.908191184326682,
+      "expected_future_benefit_j": -178.2559527392547,
+      "net_expected_gain_j": -189.16414392358138
+    },
+    "economic_justification": false
+  },
+  "recommendation": "Retain the development-selected fixed baseline as deployment choice; adaptive selector overhead exceeds its benefit.",
+  "environment_provenance": {
+    "timestamp_utc": "2026-12-06T08:37:50.785341+00:00",
+    "platform": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64",
+      "python_version": "3.13.0",
+      "python_compiler": "MSC v.1941 64 bit (AMD64)"
+    },
+    "git": {
+      "commit": "723cbe67a07da1d10409164fdb3c7c2c1ca977a1",
+      "dirty": true,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_files_count": 17,
+      "untracked_files": {
+        "hardware_aware_selective_feedback/results/review/rtx4060/cpu_probe.json": "2d06b3c221e6dc72cca1f21c01b4353b95abe15f13176ffffa630820b13b4d08",
+        "hardware_aware_selective_feedback/results/review/rtx4060/decision_commit.txt": "cecd498130a8d61c205629af30173866d9191304d6fc82c2db4756cdcc32c50d",
+        "hardware_aware_selective_feedback/results/review/rtx4060/frozen_fixed_baseline.json": "d59d5577d79d85f44e116ef38232c8d4d8865e51a61aaeee72c6627186200218",
+        "hardware_aware_selective_feedback/results/review/rtx4060/frozen_primary.json": "79c5c82b7d97eef31bf057bb4000b0f5df232269bc8c26634564cd10f3501388",
+        "hardware_aware_selective_feedback/results/review/rtx4060/margins.json": "8f3a78bacf79aa222404370ca78d209e33a003fd28668a1b779228771b653d62",
+        "hardware_aware_selective_feedback/results/review/rtx4060/micro.md": "bec9bfaf33ae9b2a3e3f919f7cfc133075b2c3ad8013815a5b018d4598d19d17",
+        "hardware_aware_selective_feedback/results/review/rtx4060/p4_sweep.json": "2948348c2867d91b1a8660ecd330f63b7f4c20f2ca01e7fdc3ecd8eff405f892",
+        "hardware_aware_selective_feedback/results/review/rtx4060/p4_sweep.md": "3861529b166b2812d8aac5de5bc631f79bb85708955aa025a04c140c3e002981",
+        "hardware_aware_selective_feedback/results/review/rtx4060/p5_live.json": "d592ba8ee49b64e3ae962b6b4d7fe0d11d470f8b221721264058b760152cce44",
+        "hardware_aware_selective_feedback/results/review/rtx4060/p5_live.md": "7bd9ddc137ebc73eaf5ceec102a06f628113e41aef1e13fa87bb45c9ab595154",
+        "hardware_aware_selective_feedback/results/review/rtx4060/phase0.json": "5c65bc0d5cb0f8b161a2f0ee351de92f35ef769077970408d8a162cac79be323",
+        "hardware_aware_selective_feedback/results/review/rtx4060/phase0.md": "be500369e95435bae420cf449ca5ff832b09c38031583bd2f8ba1d8e68ec7500",
+        "hardware_aware_selective_feedback/results/review/rtx4060/team_transcript.txt": "0f98d8c87e271887f3ebd1eb46e26a4676219f648985a75c364b8137058adf9f",
+        "hardware_aware_selective_feedback/results/smoke/local-check.json": "49ec469244678161d68f744e79c8e5ef5bc3dd3a6ec6b95b73bb8796a53981cd",
+        "hardware_aware_selective_feedback/results/smoke/local-check.md": "f83f77cd31bc67db2a249e6bdddbf8786edb5d35258174365cdf9d2de7057030",
+        "hardware_aware_selective_feedback/results/smoke/local-venv-check.json": "22574c5f3bed46b8206943c9a8e7b06c38a505588a17bff07ea43c50ec184ab8",
+        "hardware_aware_selective_feedback/results/smoke/local-venv-check.md": "fce00afbd9dd746b39f79d43940524289390203b07b44c857313abf519302ba4"
+      },
+      "working_tree_sha256": "f02ec12edb628efc6a19ee9bd3817ceed82926007ac18f47accdf6fae32681c3",
+      "status_summary": [
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/cpu_probe.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/decision_commit.txt",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/frozen_fixed_baseline.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/frozen_primary.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/margins.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/micro.md",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/p4_sweep.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/p4_sweep.md",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/p5_live.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/p5_live.md",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/phase0.json",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/phase0.md",
+        "?? hardware_aware_selective_feedback/results/review/rtx4060/team_transcript.txt",
+        "?? hardware_aware_selective_feedback/results/smoke/local-check.json",
+        "?? hardware_aware_selective_feedback/results/smoke/local-check.md",
+        "?? hardware_aware_selective_feedback/results/smoke/local-venv-check.json",
+        "?? hardware_aware_selective_feedback/results/smoke/local-venv-check.md"
+      ]
+    },
+    "torch": {
+      "version": "2.11.0+cu128",
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "device_count": 1,
+      "gpu_device": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "total_memory_bytes": 8585216000,
+        "total_memory_mb": 8187.5,
+        "major": 8,
+        "minor": 9,
+        "multi_processor_count": 24
+      }
+    },
+    "transformers": {
+      "version": "5.21.0"
+    }
+  },
+  "arguments": {
+    "experiment_file": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p5_live.json",
+    "output": "hardware_aware_selective_feedback\\results\\review\\rtx4060\\p6_controller.json"
+  }
+}

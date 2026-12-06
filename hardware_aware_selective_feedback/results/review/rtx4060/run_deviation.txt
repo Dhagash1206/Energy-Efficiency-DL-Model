@@ -1,0 +1,3 @@
+﻿The original 512-token comparison stopped because the CLI tried to select an exact-output baseline on the held-out split. The local baseline_selection.py change uses the existing measurement-only path for held-out comparisons, records mismatches, and uses calibration for baseline selection. The 512-token comparison is rerun. Prior stages remain in this package with their original measurements.
+On resume, analysis was updated to reuse the completed controller and paired-analysis reports because their writers reject existing outputs.
+The resume guard also reuses the completed micro-versus-sweep report, whose writer likewise requires an unused path.

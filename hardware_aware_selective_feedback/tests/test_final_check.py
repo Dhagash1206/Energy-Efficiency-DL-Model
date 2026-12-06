@@ -29,5 +29,5 @@ def test_prospective_scores_committed_prediction(tmp_path, monkeypatch):
     rtx = [r for r in rows if r["target"] == "RTX 3050 Laptop"][0]
     assert rtx["predicted_best"] == "d4_k2"
     assert rtx["status"] in ("PASS", "FAIL") and rtx["regret"] >= 0
-    assert [r for r in rows if r["target"] == "RTX 4050 Laptop"][0]["status"] == "not measured yet"
+    assert [r for r in rows if r["target"] == "RTX 4060 Laptop"][0]["status"] == "not measured yet"
     json.dumps(rows)

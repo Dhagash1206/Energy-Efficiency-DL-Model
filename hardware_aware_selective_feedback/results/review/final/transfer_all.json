@@ -1,0 +1,213 @@
+{
+  "own_acceptance": {
+    "T4 1B": {
+      "configs": 12,
+      "mae": 0.035649414595915,
+      "spearman": 0.9440559440559441,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k3",
+      "regret": 0.004471365087691748,
+      "predicted_ratio_of_pick": 0.7594761907636881,
+      "measured_ratio_of_pick": 0.7269317643934761
+    },
+    "Arc iGPU 1B": {
+      "configs": 12,
+      "mae": 0.034856284253797616,
+      "spearman": 0.9790209790209791,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k2",
+      "regret": 0.005433387246109644,
+      "predicted_ratio_of_pick": 0.7310515623176284,
+      "measured_ratio_of_pick": 0.7522140110031061
+    },
+    "CPU 1B": {
+      "configs": 6,
+      "mae": 0.16765761531837367,
+      "spearman": 0.6,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k3",
+      "regret": 0.007927112162733785,
+      "predicted_ratio_of_pick": 0.8175584281093607,
+      "measured_ratio_of_pick": 1.003450678411604
+    },
+    "RTX 4060 1B": {
+      "configs": 12,
+      "mae": 0.02982905688634252,
+      "spearman": 0.9790209790209791,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k2",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.7589151773229913,
+      "measured_ratio_of_pick": 0.7205319028439079
+    },
+    "T4 Llama2-7B": {
+      "configs": 7,
+      "mae": 0.3051428805926116,
+      "spearman": 0.8928571428571428,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.5350362484876551,
+      "measured_ratio_of_pick": 0.23537614908095847
+    },
+    "T4 CodeLlama-7B": {
+      "configs": 9,
+      "mae": 0.027975940436216443,
+      "spearman": 0.9999999999999999,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.5601882775453253,
+      "measured_ratio_of_pick": 0.6023231989488711
+    }
+  },
+  "transfer": {
+    "T4 1B -> Arc iGPU 1B": {
+      "configs": 12,
+      "mae": 0.03174158099002977,
+      "spearman": 0.986013986013986,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k2",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.7594761907636881,
+      "measured_ratio_of_pick": 0.7481490276182557
+    },
+    "T4 1B -> CPU 1B": {
+      "configs": 6,
+      "mae": 0.21929259123762423,
+      "spearman": 0.7714285714285715,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k3",
+      "regret": 0.007927112162733785,
+      "predicted_ratio_of_pick": 0.7594761907636881,
+      "measured_ratio_of_pick": 1.003450678411604
+    },
+    "T4 1B -> RTX 4060 1B": {
+      "configs": 12,
+      "mae": 0.03261096485147997,
+      "spearman": 0.986013986013986,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k2",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.7594761907636881,
+      "measured_ratio_of_pick": 0.7205319028439079
+    },
+    "Arc iGPU 1B -> T4 1B": {
+      "configs": 12,
+      "mae": 0.022691200243680876,
+      "spearman": 0.951048951048951,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.7310515623176284,
+      "measured_ratio_of_pick": 0.7236958560088111
+    },
+    "Arc iGPU 1B -> CPU 1B": {
+      "configs": 6,
+      "mae": 0.23872460834455111,
+      "spearman": 0.9428571428571428,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k3",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.7310515623176284,
+      "measured_ratio_of_pick": 0.9955587723585243
+    },
+    "Arc iGPU 1B -> RTX 4060 1B": {
+      "configs": 12,
+      "mae": 0.023488540444934702,
+      "spearman": 0.965034965034965,
+      "predicted_best": "d4_k3",
+      "measured_best": "d4_k2",
+      "regret": 0.026197894292942614,
+      "predicted_ratio_of_pick": 0.7310515623176284,
+      "measured_ratio_of_pick": 0.7394083214693055
+    },
+    "CPU 1B -> T4 1B": {
+      "configs": 6,
+      "mae": 0.07996674192935825,
+      "spearman": 0.7714285714285715,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k3",
+      "regret": 0.004471365087691748,
+      "predicted_ratio_of_pick": 0.8175584281093607,
+      "measured_ratio_of_pick": 0.7269317643934761
+    },
+    "CPU 1B -> Arc iGPU 1B": {
+      "configs": 6,
+      "mae": 0.03961526076051145,
+      "spearman": 0.9428571428571428,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k2",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.8175584281093607,
+      "measured_ratio_of_pick": 0.7481490276182557
+    },
+    "CPU 1B -> RTX 4060 1B": {
+      "configs": 6,
+      "mae": 0.08206485214222788,
+      "spearman": 0.9428571428571428,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k2",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.8175584281093607,
+      "measured_ratio_of_pick": 0.7205319028439079
+    },
+    "RTX 4060 1B -> T4 1B": {
+      "configs": 12,
+      "mae": 0.032916297678828234,
+      "spearman": 0.9370629370629371,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k3",
+      "regret": 0.004471365087691748,
+      "predicted_ratio_of_pick": 0.7589151773229913,
+      "measured_ratio_of_pick": 0.7269317643934761
+    },
+    "RTX 4060 1B -> Arc iGPU 1B": {
+      "configs": 12,
+      "mae": 0.030640545248945262,
+      "spearman": 0.972027972027972,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k2",
+      "regret": 0.0,
+      "predicted_ratio_of_pick": 0.7589151773229913,
+      "measured_ratio_of_pick": 0.7481490276182557
+    },
+    "RTX 4060 1B -> CPU 1B": {
+      "configs": 6,
+      "mae": 0.21899738095924848,
+      "spearman": 0.7714285714285715,
+      "predicted_best": "d4_k2",
+      "measured_best": "d4_k3",
+      "regret": 0.007927112162733785,
+      "predicted_ratio_of_pick": 0.7589151773229913,
+      "measured_ratio_of_pick": 1.003450678411604
+    }
+  },
+  "iid_tokens_per_cycle": {
+    "T4 1B": {
+      "mean_relative_error": -0.10693887259818737,
+      "max_abs_relative_error": 0.32203485519587927
+    },
+    "Arc iGPU 1B": {
+      "mean_relative_error": -0.10225211952746038,
+      "max_abs_relative_error": 0.3345229906759027
+    },
+    "CPU 1B": {
+      "mean_relative_error": -0.08150193830723128,
+      "max_abs_relative_error": 0.22562956869857248
+    },
+    "RTX 4060 1B": {
+      "mean_relative_error": -0.10807609041128606,
+      "max_abs_relative_error": 0.3241673108524801
+    },
+    "T4 Llama2-7B": {
+      "mean_relative_error": -0.14652687031093944,
+      "max_abs_relative_error": 0.2892266191261866
+    },
+    "T4 CodeLlama-7B": {
+      "mean_relative_error": -0.18213936674922063,
+      "max_abs_relative_error": 0.35523621242759423
+    }
+  },
+  "note": "existing pairs are post hoc; new points are predicted before results are opened"
+}

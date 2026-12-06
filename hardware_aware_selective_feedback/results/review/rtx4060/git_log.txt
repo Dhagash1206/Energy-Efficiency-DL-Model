@@ -1,0 +1,8 @@
+﻿723cbe6 Pre-registered decision for RTX 4060 Laptop (rtx4060)
+dfb33fa iGPU FP32 margin replay: all 14 held-out mismatches are FP16 near-ties, exact in FP32
+e67a7f1 Run C margin JSONs; iGPU dv rerun results; CodeLlama HumanEval rescored without the extra leading space (6/30 for every policy)
+449649a Overnight laptop results (iGPU fair/cap/base, CPU base/dv), run C margin summary; clock summary compares policies and skips idle samples; held-out requests keep timestamps
+1cb3961 review_runs.ps1: fix dv stage path (form-feed characters in place of \f broke Test-Path)
+8fb729c HumanEval pass@1 for run B held-out reports: identical across policies
+c522855 Kaggle run C: FP32 margin replay of the 1B held-out mismatches (full and 8k draft head)
+85af321 Kaggle run B results: 1B held-out with 8k draft head, CodeLlama-7B, Llama3-8B int8, controllers with priors
