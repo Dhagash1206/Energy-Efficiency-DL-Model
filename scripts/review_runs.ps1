@@ -42,6 +42,12 @@ param(
 $ErrorActionPreference = "Stop"
 $out = if ($Device -eq "cuda") { "hardware_aware_selective_feedback\results\review\$Tag" } else { "hardware_aware_selective_feedback\results\review\$Tag`_$Device" }
 New-Item -ItemType Directory -Force $out | Out-Null
+# Optional stages can be dropped on a slow machine, even while a team run is going: create
+# "$out\skip_<stage>.txt" (with the reason) before the stage starts. Allowed: fair, cap, headroom.
+if (($Stage -in "fair", "cap", "headroom") -and (Test-Path "$out\skip_$Stage.txt")) {
+    Write-Host "== $Stage skipped: $out\skip_$Stage.txt exists" -ForegroundColor Yellow
+    exit 0
+}
 
 # Per-device protocol (docs/two_day_plan.md section 2).
 $Precision = if ($Device -eq "cpu") { "fp32" } else { "fp16" }

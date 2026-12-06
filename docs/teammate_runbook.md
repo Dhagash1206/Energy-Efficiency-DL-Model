@@ -91,6 +91,23 @@ If you cannot do the battery part, just close the window: the zip from step 9 is
 
 One file from the repo folder: **`team_results_rtx3050.zip`** or **`team_results_rtx4050.zip`**. It contains your results, the decision bundle (proves the decision was committed before the sweep), `nvidia_smi_q.txt`, `git_log.txt` and the run transcript.
 
+## Shortening a slow run (6 Dec, e.g. the RTX 3050)
+
+The prediction test needs only the sweep and the decision commit; `fair`, `cap` and `headroom` are
+optional (already measured on the T4 and the iGPU), and so is the battery part. To drop them **without
+stopping the run**, open a second PowerShell window in the repo folder and type:
+
+```powershell
+git fetch origin
+git checkout origin/review_fixes -- scripts/review_runs.ps1
+foreach ($s in 'fair','cap','headroom') { Set-Content "hardware_aware_selective_feedback\results\review\rtx3050\skip_$s.txt" "skipped 6 Dec: run too long on this laptop" }
+```
+
+(Use `rtx4050` in the path on the RTX 4050.) A stage that has already started finishes normally; the
+others print `skipped` and the run goes on to `base`, `dv` and the zip. The second line also brings
+the `dv` path fix (1cb3961). Do **not** `git pull`: it can change the hash of your decision commit.
+When the window prints MAINS PART FINISHED, close it and send the zip (no battery part).
+
 ## If something goes wrong
 
 | Symptom | What to do |
