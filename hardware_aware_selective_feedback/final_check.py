@@ -35,6 +35,9 @@ SOURCES = {
             "headroom_heldout.json"], []),
     "t4_7b": ("t4_7b", "llama2-7b", "Tesla T4 (Llama2-7B)",
               ["p4_sweep_7b.json", "heldout_7b_analysis.json"], []),
+    # E4 rerun of the 7B against the lean ordinary loop; E3 (t4_7b) ran ordinary at low clocks, not used
+    "t4_diag": ("t4_diag", "llama2-7b", "Tesla T4 (Llama2-7B, lean baseline)",
+                ["p4_sweep_7b_hf.json", "heldout_7b_hf_analysis.json"], []),
     "t4_improve": ("t4_improve", "llama3.2-1b", "Tesla T4 final Kaggle run",
                    ["diag_1b_dv.json", "heldout_large.json", "heldout_large_analysis.json",
                     "p4_sweep_codellama7b.json", "heldout_codellama7b_analysis.json"],
@@ -63,7 +66,7 @@ SWEEPS = [
     ("CPU 1B", "cpu", "p4_sweep.json", "llama3.2-1b"),
     ("RTX 3050 1B", "rtx3050", "p4_sweep.json", "llama3.2-1b"),
     ("RTX 4060 1B", "rtx4060", "p4_sweep.json", "llama3.2-1b"),
-    ("T4 Llama2-7B", "t4_7b", "p4_sweep_7b.json", "llama2-7b"),
+    ("T4 Llama2-7B", "t4_diag", "p4_sweep_7b_hf.json", "llama2-7b"),
     ("T4 CodeLlama-7B", "t4_improve", "p4_sweep_codellama7b.json", "codellama-7b"),
 ]
 # Prospective predictions (h1/prediction_h7.json key) -> measured sweeps they are scored on.

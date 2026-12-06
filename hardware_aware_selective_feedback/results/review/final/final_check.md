@@ -6,6 +6,7 @@
 |---|---|---|
 | Tesla T4 | none | none |
 | Tesla T4 (Llama2-7B) | none | none |
+| Tesla T4 (Llama2-7B, lean baseline) | none | none |
 | Tesla T4 final Kaggle run | none | none |
 | Intel Arc iGPU | none | none |
 | Intel Core Ultra CPU | none | none |

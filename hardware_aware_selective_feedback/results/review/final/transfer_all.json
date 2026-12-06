@@ -42,13 +42,13 @@
     },
     "T4 Llama2-7B": {
       "configs": 7,
-      "mae": 0.3051428805926116,
-      "spearman": 0.8928571428571428,
+      "mae": 0.016516451237893328,
+      "spearman": 0.9999999999999999,
       "predicted_best": "d4_k3",
       "measured_best": "d4_k3",
       "regret": 0.0,
       "predicted_ratio_of_pick": 0.5350362484876551,
-      "measured_ratio_of_pick": 0.23537614908095847
+      "measured_ratio_of_pick": 0.5346879157914607
     },
     "T4 CodeLlama-7B": {
       "configs": 9,

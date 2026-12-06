@@ -82,19 +82,19 @@ Pass: MAE <= 0.05 and Spearman >= 0.8. Zero-parameter model: verification costs 
 
 ## T4 Llama2-7B (llama2-7b; LM head = 2.0% of a pass)
 
-- Zero-parameter: MAE 0.305, Spearman 0.89, pass False; predicted best d4_k3 vs measured d4_k3 (regret 0.0%)
-- Per drafted token (beta -0.319): MAE 0.052, Spearman 0.82, pass False; predicted best d4_k3 (regret 0.0%)
-- Per-cycle, post hoc (gamma -0.939 passes): MAE 0.040, Spearman 0.96, pass True; predicted best d4_k3 (regret 0.0%)
+- Zero-parameter: MAE 0.017, Spearman 1.00, pass True; predicted best d4_k3 vs measured d4_k3 (regret 0.0%)
+- Per drafted token (beta -0.016): MAE 0.011, Spearman 1.00, pass True; predicted best d4_k3 (regret 0.0%)
+- Per-cycle, post hoc (gamma -0.047 passes): MAE 0.011, Spearman 0.96, pass True; predicted best d4_k3 (regret 0.0%)
 
 | Config | Acceptance | Tokens/cycle | Draft step (passes) | Ideal | +beta | +gamma | Measured |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| d4_k3 | 0.56 | 2.66 | 0.142 | 0.535 | 0.163 | 0.170 | 0.235 |
-| d8_k3 | 0.70 | 3.07 | 0.265 | 0.583 | 0.275 | 0.280 | 0.264 |
-| d8_k2 | 0.74 | 2.46 | 0.265 | 0.620 | 0.373 | 0.230 | 0.271 |
-| d8_k4 | 0.65 | 3.53 | 0.265 | 0.581 | 0.210 | 0.320 | 0.276 |
-| d12_k3 | 0.79 | 3.33 | 0.387 | 0.649 | 0.369 | 0.374 | 0.314 |
-| d16_k3 | 0.84 | 3.48 | 0.510 | 0.724 | 0.454 | 0.458 | 0.428 |
-| d24_k3 | 0.91 | 3.67 | 0.755 | 0.885 | 0.623 | 0.626 | 0.653 |
+| d4_k3 | 0.56 | 2.66 | 0.142 | 0.535 | 0.513 | 0.513 | 0.535 |
+| d8_k4 | 0.65 | 3.53 | 0.265 | 0.581 | 0.562 | 0.568 | 0.570 |
+| d8_k3 | 0.70 | 3.07 | 0.265 | 0.583 | 0.567 | 0.567 | 0.572 |
+| d8_k2 | 0.74 | 2.46 | 0.265 | 0.620 | 0.607 | 0.599 | 0.606 |
+| d12_k3 | 0.79 | 3.33 | 0.387 | 0.649 | 0.635 | 0.635 | 0.630 |
+| d16_k3 | 0.84 | 3.48 | 0.510 | 0.724 | 0.712 | 0.712 | 0.698 |
+| d24_k3 | 0.91 | 3.67 | 0.755 | 0.885 | 0.874 | 0.874 | 0.851 |
 
 ## T4 CodeLlama-7B (codellama-7b; LM head = 2.0% of a pass)
 

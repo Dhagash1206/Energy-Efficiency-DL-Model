@@ -23,6 +23,15 @@
         "heldout_7b_analysis.json"
       ]
     },
+    "t4_diag": {
+      "label": "Tesla T4 (Llama2-7B, lean baseline)",
+      "missing_required": [],
+      "missing_optional": [],
+      "present": [
+        "p4_sweep_7b_hf.json",
+        "heldout_7b_hf_analysis.json"
+      ]
+    },
     "t4_improve": {
       "label": "Tesla T4 final Kaggle run",
       "missing_required": [],

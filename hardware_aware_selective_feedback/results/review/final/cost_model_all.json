@@ -724,30 +724,30 @@
     ]
   },
   "T4 Llama2-7B": {
-    "sweep": "D:\\SEM5\\Energy-Efficiency-DL-Model\\hardware_aware_selective_feedback\\results\\review\\t4_7b\\p4_sweep_7b.json",
+    "sweep": "D:\\SEM5\\Energy-Efficiency-DL-Model\\hardware_aware_selective_feedback\\results\\review\\t4_diag\\p4_sweep_7b_hf.json",
     "arch": "llama2-7b",
     "head_share_of_pass": 0.01983812093318521,
     "layer_share_of_pass": 0.030630058720837964,
-    "beta_full_fit": -0.3185445541793494,
-    "gamma_full_fit": -0.9385425812448258,
+    "beta_full_fit": -0.016139728961067978,
+    "gamma_full_fit": -0.04742269646054573,
     "zero_param": {
-      "mae": 0.3051428805926116,
-      "spearman": 0.8928571428571428,
-      "pass": false,
+      "mae": 0.016516451237893328,
+      "spearman": 0.9999999999999999,
+      "pass": true,
       "predicted_best": "d4_k3",
       "measured_best": "d4_k3",
       "regret": 0.0
     },
     "beta_loo": {
-      "mae": 0.05183197456440426,
-      "spearman": 0.8214285714285713,
-      "pass": false,
+      "mae": 0.011187015838656509,
+      "spearman": 0.9999999999999999,
+      "pass": true,
       "predicted_best": "d4_k3",
       "measured_best": "d4_k3",
       "regret": 0.0
     },
     "gamma_loo": {
-      "mae": 0.04036806929168952,
+      "mae": 0.011058471729264345,
       "spearman": 0.9642857142857142,
       "pass": true,
       "predicted_best": "d4_k3",
@@ -764,10 +764,10 @@
         "acceptance": 0.5648584905660378,
         "draft_cost": 0.14235835581653705,
         "draft_cost_without_head": 0.12252023488335186,
-        "measured": 0.23537614908095847,
+        "measured": 0.5346879157914607,
         "ideal": 0.5350362484876551,
-        "beta_loo": 0.16310190181231882,
-        "gamma_loo": 0.17048080948663902
+        "beta_loo": 0.5125039795517343,
+        "gamma_loo": 0.5131325104080118
       },
       {
         "config": "d8_k2",
@@ -778,10 +778,10 @@
         "acceptance": 0.7448896156991006,
         "draft_cost": 0.26487859069988895,
         "draft_cost_without_head": 0.2450404697667037,
-        "measured": 0.27078563708749886,
+        "measured": 0.6060883508558754,
         "ideal": 0.6200837302620543,
-        "beta_loo": 0.37281710066099566,
-        "gamma_loo": 0.23030704762178544
+        "beta_loo": 0.6071278858692906,
+        "gamma_loo": 0.5993417228099128
       },
       {
         "config": "d8_k3",
@@ -792,10 +792,10 @@
         "acceptance": 0.7047619047619048,
         "draft_cost": 0.26487859069988895,
         "draft_cost_without_head": 0.2450404697667037,
-        "measured": 0.26386518594439246,
+        "measured": 0.572064000768686,
         "ideal": 0.5833034601779198,
-        "beta_loo": 0.2750796549607202,
-        "gamma_loo": 0.2800211305513479
+        "beta_loo": 0.5668169108507355,
+        "gamma_loo": 0.567157982731859
       },
       {
         "config": "d8_k4",
@@ -806,10 +806,10 @@
         "acceptance": 0.6472663139329806,
         "draft_cost": 0.26487859069988895,
         "draft_cost_without_head": 0.2450404697667037,
-        "measured": 0.2759069228693605,
+        "measured": 0.5698478635055019,
         "ideal": 0.5814417490274727,
-        "beta_loo": 0.20955419347381543,
-        "gamma_loo": 0.3204290819522066
+        "beta_loo": 0.5616260389891735,
+        "gamma_loo": 0.567784939017655
       },
       {
         "config": "d12_k3",
@@ -820,10 +820,10 @@
         "acceptance": 0.7901325478645066,
         "draft_cost": 0.3873988255832408,
         "draft_cost_without_head": 0.3675607046500556,
-        "measured": 0.3142056587795471,
+        "measured": 0.630283397011407,
         "ideal": 0.6486350795116088,
-        "beta_loo": 0.369389102403757,
-        "gamma_loo": 0.3739365744282134
+        "beta_loo": 0.6346923768246395,
+        "gamma_loo": 0.6349574686924916
       },
       {
         "config": "d16_k3",
@@ -834,10 +834,10 @@
         "acceptance": 0.8424710424710424,
         "draft_cost": 0.5099190604665926,
         "draft_cost_without_head": 0.4900809395334074,
-        "measured": 0.42822524819638386,
+        "measured": 0.6978073102130872,
         "ideal": 0.7242522722066429,
-        "beta_loo": 0.4542668796635284,
-        "gamma_loo": 0.45800274960388027
+        "beta_loo": 0.7120759172236109,
+        "gamma_loo": 0.7122432528919819
       },
       {
         "config": "d24_k3",
@@ -848,10 +848,10 @@
         "acceptance": 0.9142857142857143,
         "draft_cost": 0.7549595302332963,
         "draft_cost_without_head": 0.7351214093001112,
-        "measured": 0.653116511049253,
+        "measured": 0.8510874803444037,
         "ideal": 0.8847289374823216,
-        "beta_loo": 0.6233906734437868,
-        "gamma_loo": 0.6261004758134234
+        "beta_loo": 0.8740266187038227,
+        "gamma_loo": 0.8741157921351895
       }
     ]
   },

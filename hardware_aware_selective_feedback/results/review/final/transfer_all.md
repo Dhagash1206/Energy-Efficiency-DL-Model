@@ -10,7 +10,7 @@ Cost model with zero fitted parameters; acceptance from the sweep named on the l
 | Arc iGPU 1B | 12 | 0.035 | 0.98 | d4_k3 | d4_k2 | 0.5% |
 | CPU 1B | 6 | 0.168 | 0.60 | d4_k2 | d4_k3 | 0.8% |
 | RTX 4060 1B | 12 | 0.030 | 0.98 | d4_k2 | d4_k2 | 0.0% |
-| T4 Llama2-7B | 7 | 0.305 | 0.89 | d4_k3 | d4_k3 | 0.0% |
+| T4 Llama2-7B | 7 | 0.017 | 1.00 | d4_k3 | d4_k3 | 0.0% |
 | T4 CodeLlama-7B | 9 | 0.028 | 1.00 | d4_k3 | d4_k3 | 0.0% |
 
 ## Transfer: acceptance from one device, energy ratios predicted on another (post hoc)
