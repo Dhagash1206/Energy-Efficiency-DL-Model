@@ -2,6 +2,8 @@
 \usepackage[margin=0.75in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{graphicx}
 \usepackage[hyphens]{url}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -158,11 +160,12 @@ Figure~\ref{fig:breakeven} tests the break-even rule. The sign of the saving agr
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Predictions committed to version control before the corresponding measurement. Regret is the extra energy of the predicted configuration over the measured best. The RTX prediction was written for an RTX 3050/4050 laptop; the laptop that ran it has an RTX 4060, and the prediction uses no data from the target device.}
+\caption{Predictions committed to version control before the corresponding measurement (Date: commit date, December 2026). Regret is the extra energy of the predicted configuration over the measured best. The RTX prediction was written for an RTX 3050/4050 laptop; the laptop that ran it has an RTX 4060, and the prediction uses no data from the target device.}
 \label{tab:prospective}
-\begin{tabular}{p{0.9cm}p{3.3cm}p{2.5cm}p{1.6cm}p{2.6cm}p{2.3cm}p{1.5cm}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{1.0cm}L{3.6cm}L{2.6cm}L{1.6cm}L{2.6cm}L{2.4cm}L{1.4cm}}
 \toprule
-Committed & Basis & Target & Predicted & Measured best & Regret, MAE, Spearman & Verdict \\
+Date & Basis & Target & Predicted & Measured best & Regret / MAE / Spearman & Verdict \\
 \midrule
 4 Dec & depth-fraction heuristic from the 1B T4 sweep & Llama2-7B, T4 & \cfg{8}{3} & \cfg{4}{3} 0.535; \cfg{8}{3} 0.572 & 7.0\,\% & fail ($>2\,\%$) \\
 5 Dec & cost model, acceptance from T4 and Arc iGPU & 1B, RTX 4060 Laptop & \cfg{4}{2}, 0.751 & \cfg{4}{2}, 0.721 & 0.0\,\%, 0.027, 0.99 & pass \\
