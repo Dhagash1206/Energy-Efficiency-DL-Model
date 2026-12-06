@@ -2,8 +2,8 @@
 
 Source: `margins_log.txt` of Kaggle notebook version 11 ("Run C FP32 margin replay retry"), read on
 the Kaggle output page 6 Dec 2026 ~01:15 IST. The full JSON files (`margins_heldout_large.json`,
-`margins_heldout_large_dv.json`) are in that version's `results_margins.zip`; copy them here when
-downloaded. Every stage OK (pip, hf_login, datasets, m1_full_head, m2_8k_head).
+`margins_heldout_large_dv.json`), `margins_log.txt`, `margins_status.txt` and `nvidia_smi_q.txt` are
+from that version's `results_margins.zip` (copied 6 Dec; the table below was checked against the JSONs). Every stage OK (pip, hf_login, datasets, m1_full_head, m2_8k_head).
 
 Method: `exactness_margins.py` replays every (configuration, prompt) pair that differed from
 ordinary decoding in `t4_improve/heldout_large*.json` (200 held-out prompts x 2 repeats, FP16,

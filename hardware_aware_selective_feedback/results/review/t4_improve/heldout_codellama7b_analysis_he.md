@@ -19,6 +19,6 @@ Exploratory. Token cap 256; energy = `dynamic_energy_j`. Ratio = J/token of the 
 
 | Policy | Requests | Capped | Mismatches | J/token | GSM8K accuracy | HumanEval pass@1 | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---|
-| d0_k0 | 60 | 16 | 0 | 2.6192 | 0.167 (30) | 0.033 (30) | gsm8k 169, humaneval 58 |
-| d4_k3 | 60 | 16 | 3 | 1.7414 | 0.167 (30) | 0.033 (30) | gsm8k 169, humaneval 59 |
-| d4_km6 | 60 | 17 | 3 | 1.7233 | 0.167 (30) | 0.033 (30) | gsm8k 174, humaneval 58 |
+| d0_k0 | 60 | 16 | 0 | 2.6192 | 0.167 (30) | 0.200 (30) | gsm8k 169, humaneval 58 |
+| d4_k3 | 60 | 16 | 3 | 1.7414 | 0.167 (30) | 0.200 (30) | gsm8k 169, humaneval 59 |
+| d4_km6 | 60 | 17 | 3 | 1.7233 | 0.167 (30) | 0.200 (30) | gsm8k 174, humaneval 58 |
