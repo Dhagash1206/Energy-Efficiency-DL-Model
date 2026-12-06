@@ -173,6 +173,7 @@ The strongest evidence for a decision method is a prediction that was fixed befo
 \small
 \caption{Held-out energy ratio of the frozen configuration to ordinary decoding, 95\,\% CI. Top: lean ordinary loop, 256-token cap (CPU: 128). Bottom: engine ordinary path, 512-token cap.}
 \label{tab:heldout}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
 Setting (config) & All requests & Below the cap \\
@@ -189,7 +190,7 @@ T4, 1B, 512 cap (\cfg{4}{2}) & 0.738 (0.695--0.809) & 0.918 (0.881--0.956) \\
 RTX 4060, 1B, 512 cap (\cfg{4}{2}) & 0.755 (0.705--0.834) & 0.892 (0.854--0.934) \\
 Arc iGPU, 1B, 512 cap (\cfg{4}{2}) & 0.781 (0.711--0.898) & 0.884 (0.807--0.977) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Figure~\ref{fig:heldout} and Table~\ref{tab:heldout} report the held-out results. Against the lean loop, the configuration frozen on development data saves energy on every GPU setting: 11--18\,\% for the 1B model and 33--35\,\% for the 7B models. On the CPU the interval includes no difference, as the sweep predicted.
@@ -207,6 +208,7 @@ Task accuracy was the same for ordinary and speculative decoding wherever the ou
 \caption{Held-out dynamic energy per token of each policy relative to the frozen fixed configuration (first row: fixed relative to ordinary), 95\,\% CI. All policies may use every configuration admitted by the margin rule. T4 and RTX 4060: 60 prompts $\times$ 2 repeats; Arc iGPU: 30 prompts $\times$ 2 repeats.}
 \label{tab:controllers}
 \setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
 Policy & T4 & RTX 4060 & Arc iGPU \\
@@ -221,7 +223,7 @@ In-request $k$ & 0.970 {\scriptsize (0.95--0.99)} & 1.029 {\scriptsize (1.00--1.
 Context selector & 1.063 {\scriptsize (1.01--1.11)} & 1.170 {\scriptsize (1.14--1.20)} & 1.116 {\scriptsize (1.02--1.19)} \\
 DEL-style exit & 1.082 {\scriptsize (1.05--1.12)} & 1.127 {\scriptsize (1.06--1.19)} & 1.153 {\scriptsize (1.08--1.25)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 We ran seven adaptive policies next to the frozen fixed configuration on every held-out prompt, in randomised order: a cost-aware feedback selector that schedules observer exits, a UCB bandit (as BanditSpec's UCBSpec~\cite{hou2025banditspec}), Thompson sampling (as in EESD~\cite{liu2024eesd}), EXP3 (as EXP3Spec), in-request adaptation of $k$ at the frozen depth, an offline context-feature selector, and a port of DEL's per-context exit and length selection~\cite{zarch2025del}. Every policy pays for its own decisions, probes and exploration inside the measured energy.
